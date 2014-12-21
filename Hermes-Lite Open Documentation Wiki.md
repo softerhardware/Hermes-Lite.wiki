@@ -5,11 +5,11 @@
  
 ## Revision Notes
  * 1.20
- * 1.21
+ * [1.21][hardware/v1.21 Notes]
  
 # Firmware 
 ## How To
- * Setup Quartus II
+ * [Setup Quartus II][firmware/Quartus Setup]
  * Program a bitfile on to a BeMicro
  * Configure, synthesize, place and route the RTL
  * Convert a .sof file to .jic for programming
