@@ -8,3 +8,11 @@ The directory myhdl contains [myhdl](http://myhdl.org) python code. Use ad9866_c
 
 See the GitHub issues for this project for more details.
 
+Questions for this page to address - AC9HY
+
+1. Assuming that a person does not want to establish a local git repository, how can you download the firmware so that it can be compiled in Quartus.
+2. How do you compile it, then how do you load it into the FPGA.
+3. How do you test it?
+
+John
+
