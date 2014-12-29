@@ -7,13 +7,13 @@
   * Basic RF front end [schematic](https://github.com/softerhardware/Hermes-Lite/blob/master/frontend/basic/frontend.pdf), [BOM](https://github.com/softerhardware/Hermes-Lite/blob/master/frontend/basic/bom.xls) and [PCB](https://www.oshpark.com/shared_projects/gq1Qig3Q).
  * [GitHub Issues](https://github.com/softerhardware/Hermes-Lite/issues) to track all bugs, feature requests and planning.
 
-## [Hardware|Hardware]
+## Hardware
 
 ### Revision Notes
  * 1.20
- * [1.21|Hardware v1.21 Notes]
+ * [1.21](Hardware-v1.21-Notes.md)
  
-## [Firmware|Firmware]
+## [Firmware](Firmware.md)
 
  
 ## Software
