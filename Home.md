@@ -11,9 +11,9 @@
 
 ### Revision Notes
  * 1.20
- * [1.21](Hardware-v1.21-Notes.md)
+ * [1.21](Hardware-v1.21-Notes)
  
-## [Firmware](Firmware.md)
+## [Firmware](Firmware)
 
  
 ## Software
