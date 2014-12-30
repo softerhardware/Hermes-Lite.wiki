@@ -58,6 +58,45 @@ It is possible to program the BeMicro's FPGA or EEPROM via USB while the Hermes-
 
 # RTL Compilation
 
+Please download a copy of the RTL if you plan to compile the RTL. The easiest way is to download a zip file by clicking the "Download ZIP" button on the [Hermes-Lite main github page](https://github.com/softerhardware/Hermes-Lite). If you plan to develop code, you can clone the git repository. In Linux, git is a standard tool and package. On windows, I use [cygwin](https://www.cygwin.com/) for a Linux-like shell-based git. Github also has [tools](https://windows.github.com/) and [help](https://help.github.com/).
+
+## Open the Quartus Project
+
+The Hermes-Lite RTL is organized as a Quartus project. Start Quartus 14.1 and use File->Open Project to navigate to and open the Hermes-Lite/rtl/Hermes_Lite.qpf project file. Within the Quartus project, variations to target differnet BeMicro boards (SDK or CV) and Hermes-Lite boards (v0.9 and v1.2) are organized as revisions. Use Project->Revisions to open the Revisions selection window and select and Set Current the revision you would like to work on. If you plan to make major changes or use an experimental Hermes-Lite, you can create your own revision based on one of these provided revisions.
+
+![QuartusRevisions](pictures/revisions1.png)
+
+## Configuration
+
+Before compiling the RTL, you can set certain configuration parameters. This is done by editing the wrappers files Hermes-Lite/rtl/Hermes_Lite_CV.v or Hermes-Lite/rtl/Hermes_Lite_SDK.v depending on your target BeMicro. These wrapper files contain RTL specific to the target BeMicro as well as top-level Verilog parameters. You can open the file directly from Quartus (Files tab in Project Navigator then double click file name) or with your favorite code editor. Below is relevant code from Hermes_Lite_CV.v starting around line 50 of Hermes_Lite_CV.v.
+
+```
+// PARAMETERS
+
+// Ethernet Interface
+parameter MAC = {8'h00,8'h1c,8'hc0,8'ha2,8'h22,8'h5c};
+parameter IP = {8'd0,8'd0,8'd0,8'd0};
+
+// ADC Oscillator
+//61440000 or 73728000
+parameter CLK_FREQ = 61440000;
+
+// Number of Receivers
+parameter NR = 2; // number of receivers to implement
+```
+
+This is where you can change your MAC address (6 hexadecimal values) or specify a fixed IP (4 decimal values). If the IP parameter is set to all zeros as in this default case, the Hermes-Lite will obtain an IP address via DHCP. You can also specify the Hermes-Lite onboard clock frequency. This is to suppot older versions and should normally be left to 61440000 Hz. Finally, you can specify the number of receivers, currently 1 or 2. One receiver is useful to shorten the compile time if you are building the project frequently during development.
+
+If you add new features to the RTL, please include a parameter to enable/disable/configure it in this portion of Hermes_Lite_CV.v and Hermes_Lite_SDK.v.
+
+People familiar with Quartus might wonder why the Quartus GUI is not used to set Verilog parameters. Editing the parameters directly in the Verilog is preferred as the Quartus GUI has no readable way to specify the Verilog concatenation used for the MAC and IP parameters.
+
+## Compilation
+
+Once you've made your changes, save all changed files and start compilation by clicking on the icon shown below. After 5-60 minutes depending on your computer,  
+
+
+
 
 
 
