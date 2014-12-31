@@ -16,7 +16,7 @@ The Hermes-Lite project currently uses [Altera's Quartus II Web Edition 14.1](ht
 
 If the your BeMicro's serial EEPROM has not been programmed with any Hermes-Lite firmware, or is corrupted, please follow these instructions.
 
- 1. Make sure you have the desired firmware in the .jic format, JTAG indirect configuration file. You can find .jic files [on github](https://github.com/softerhardware/Hermes-Lite/tree/master/rtl/bitfiles) or you can [create your own](Firmware#Convert-to-JIC).
+ 1. Make sure you have the desired firmware in the .jic format, JTAG indirect configuration file. You can find .jic files [on github](https://github.com/softerhardware/Hermes-Lite/tree/master/rtl/bitfiles) or you can [create your own](#convert-to-jic).
  1. Connect your BeMicro with **no Hermes-Lite attached** to your computer via USB. 
  1. Open the Quartus programmer, *Tools->Programmer*m and make sure it says "USB-Blaster" via the Hardware Setup button. If it doesn't, click the *Hardware Setup* button and select a USB-Blaster from the "Available hardware items" list. If there are no USB-Blaster available, verify that you have installed the required drivers.
  ![Quartus Programmer](pictures/quartus1.png)
@@ -25,14 +25,14 @@ If the your BeMicro's serial EEPROM has not been programmed with any Hermes-Lite
  ![Quartus Programmer](pictures/quartus2.png)
  1. Click *Start*. After a few minutes, you should see "100% (Successful)" in the Progress status box.
 
- As seen in the picture, this procedure programs the BeMicro's onboard EPCS16 16 kbit EEPROM indirectly through the FPGA via JTAG. The EEPROM is nonvolatile and will retain the Hermes-Lite firmware after power down. Everytime the BeMicro is powered up, it loads firmware from this EEPROM.
+As seen in the picture, this procedure programs the BeMicro's onboard EPCS16 16 kbit EEPROM indirectly through the FPGA via JTAG. The EEPROM is nonvolatile and will retain the Hermes-Lite firmware after power down. Everytime the BeMicro is powered up, it loads firmware from this EEPROM.
 
 ## Update Programming
 
 Once your BeMicro has working Hermes-Lite firmware, it is possible to update the firmware over ethernet using the [HPSDRProgrammer](http://openhpsdr.org/download.php). 
 
  1. Make sure you have the desired firmware in the .rbf format, raw binary file.
-You can find .rbf files [on github](https://github.com/softerhardware/Hermes-Lite/tree/master/rtl/bitfiles) or you can [create your own](Firmware#Compilation).
+You can find .rbf files [on github](https://github.com/softerhardware/Hermes-Lite/tree/master/rtl/bitfiles) or you can [create your own](#compilation).
  1. Connect to ethernet and power up your BeMicro with or without a Hermes-Lite attached. This works best with a wired ethernet connection.
  1. Start the HPSDRProgrammer.
  1. Click the *Discover* button and the program should find your Hermes-Lite on the network as shown below.
@@ -42,10 +42,10 @@ You can find .rbf files [on github](https://github.com/softerhardware/Hermes-Lit
  ![HPSDRProgrammer](pictures/hpsdrprogrammer2.png)
  1. After a minute or two, it will rediscover your Hermes-Lite. Open *Tools->Status* or click on the box (status) tool to check for success. 
 
- This procedure is also nonvoltile and programs the BeMicro's onboard EPCS16. Please note the following limitations when using the Hermes HPSDRProgrammer with a Hermes-Lite.
+This procedure is also nonvoltile and programs the BeMicro's onboard EPCS16. Please note the following limitations when using the Hermes HPSDRProgrammer with a Hermes-Lite.
 
- 1. This procedure only works with the BeMicro SDK. BeMicro CV users must always use the [Initial or Rescue programming](Firmware#Initial-or-Rescue-Programming) procedure until this is fixed.
- 2. You can not program a static IP address from this program yet. You must [edit the RTL](Firmware#Configuration).
+ 1. This procedure only works with the BeMicro SDK. BeMicro CV users must always use the [Initial or Rescue programming](#initial-or-rescue-programming) procedure until this is fixed.
+ 2. You can not program a static IP address from this program yet. You must [edit the RTL](#configuration).
  3. You must power cycle or reset your Hermes-Lite for this firmware to take effect.
 
 ## Advanced Programming
@@ -91,11 +91,11 @@ People familiar with Quartus might wonder why the Quartus GUI is not used to set
 
 ## Compilation
 
-Once you've made your changes, save all changed files and start compilation by clicking on the *Start compilatoin* icon as shown below. After 5-60 minutes depending on your computer, the flow will complete with green check marks on the left side for all steps. There will be warnings but should not be any errors that stop the flow. 
+Once you've made your changes, save all changed files and start compilation by clicking on the *Start compilation* icon as shown below. After 5-60 minutes depending on your computer, the flow will complete with green check marks on the left side for all steps. There will be warnings but should not be any errors that stop the flow. 
 
 ![QuartusCompilation](pictures/quartuscompilation1.png)
 
-The results of the compilation flow are in `Hermes-Lite/rtl/build`. All files in this directory are named after the revision that was built, e.g. Hermes_Lite12CV, and multiple builds may be in this directory. There are various report (`*.rpt`) and summary (`*.summary`) files. There are also FPGA programming files, `*.sof` and `*.rbf`. The `*.rbf` files can be used to program the BeMicro via the [update programming](Firmware#Update-Programming) procedure. Please follow the instructions in the next section if you need to create a `*.jic` programming file.
+The results of the compilation flow are in `Hermes-Lite/rtl/build`. All files in this directory are named after the revision that was built, e.g. Hermes_Lite12CV, and multiple builds may be in this directory. There are various report (`*.rpt`) and summary (`*.summary`) files. There are also FPGA programming files, `*.sof` and `*.rbf`. The `*.rbf` files can be used to program the BeMicro via the [update programming](#update-programming) procedure. Please follow the instructions in the next section if you need to create a `*.jic` programming file.
 
 ## Convert to JIC
 
@@ -115,7 +115,7 @@ In the "Convert Programming File" window that pops up, make these settings:
  1. The last step causes the file to be listed under "SOF Data" in the "Input files to convert" area. Click on the `.sof` file name. This causes a "Properties" button to appear on the right. Click that button and check the *Compression* check box in the small pop-up window.
  1. Click *Generate* to generate your `.jic` file.
 
- This `.jic` can be used to program your BeMicro as described in [initial or rescue programming](#initial-or-rescue-programming).
+This `.jic` can be used to program your BeMicro as described in [initial or rescue programming](#initial-or-rescue-programming).
 
 
 
