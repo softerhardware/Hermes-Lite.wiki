@@ -115,7 +115,7 @@ In the "Convert Programming File" window that pops up, make these settings:
  1. The last step causes the file to be listed under "SOF Data" in the "Input files to convert" area. Click on the `.sof` file name. This causes a "Properties" button to appear on the right. Click that button and check the *Compression* check box in the small pop-up window.
  1. Click *Generate* to generate your `.jic` file.
 
- This `.jic` can be used to program your BeMicro as described in [initial or rescue programmin](Firmware#Initial-or-Rescue-Programming).
+ This `.jic` can be used to program your BeMicro as described in [initial or rescue programming](#initial-or-rescue-programming).
 
 
 
