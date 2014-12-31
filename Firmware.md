@@ -18,7 +18,7 @@ If the your BeMicro's serial EEPROM has not been programmed with any Hermes-Lite
 
  1. Make sure you have the desired firmware in the .jic format, JTAG indirect configuration file. You can find .jic files [on github](https://github.com/softerhardware/Hermes-Lite/tree/master/rtl/bitfiles) or you can [create your own](#convert-to-jic).
  1. Connect your BeMicro with **no Hermes-Lite attached** to your computer via USB. 
- 1. Open the Quartus programmer, *Tools->Programmer*m and make sure it says "USB-Blaster" via the Hardware Setup button. If it doesn't, click the *Hardware Setup* button and select a USB-Blaster from the "Available hardware items" list. If there are no USB-Blaster available, verify that you have installed the required drivers.
+ 1. Open the Quartus programmer, *Tools->Programmer* and make sure it says "USB-Blaster" via the Hardware Setup button. If it doesn't, click the *Hardware Setup* button and select a USB-Blaster from the "Available hardware items" list. If there are no USB-Blaster available, verify that you have installed the required drivers.
  ![Quartus Programmer](pictures/quartus1.png)
  1. Click *Add File* and select your .jic file to program. You should see a screen similar to the one below.
  1. Check the lower *Program/Configure* checkbox to match what is seen below.
