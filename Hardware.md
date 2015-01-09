@@ -3,9 +3,13 @@
 
 ## Partially Assembled Kits
 
-Currently, the easiest way to obtain a Hermes-Lite is to buy one of the partially assembled kits. These kits are only made available when there is enough interest. Check and post to the [google groups](https://groups.google.com/forum/#!forum/hermes-lite) to inquire about partial kit availability. Here is the [BOM](https://github.com/softerhardware/Hermes-Lite/tree/master/kit) for the kit.
+Currently, the easiest way to obtain a Hermes-Lite is to buy one of the partially assembled kits. These kits are only made available when there is enough interest. Check and post to the [google groups](https://groups.google.com/forum/#!forum/hermes-lite) to inquire about partially assembled kit availability. Here is the [BOM](https://github.com/softerhardware/Hermes-Lite/tree/master/kit) for the kit.
 
-The partially assembled kits have the most difficult to solder on surface mount componented presoldered. You must complete the kit which requires soldering of 0805 size SMT components and winding your own components. Please read over the instructions starting from MISSINGLINK on before ordering a kit to make sure you feel comfortable with the assembly requirements.
+The partially assembled kits have the most difficult to solder on surface mount componented presoldered. You must complete the kit which requires soldering of 0805 size SMT components and winding your baluns. Please read over the instructions starting from [C19 and C20](#c19-and-c20) and on before ordering a kit to make sure you feel comfortable with the assembly requirements.
+
+Below is a picture of what comes in a partially assembled kit. All parts except the BeMicro, Computer and WaveShare ethernet card (if needed) are included.
+
+![Kit](pictures/IMG_0465.JPG)
 
 
 ## DIY
@@ -76,7 +80,7 @@ The BeMicro connector, PCIe connector, AD9866 and Oscillator are presoldered on 
 
 In the picture below, note the orientation of the AD9866 and oscillator. The AD9866 is oriented so that the printing is rightside up as seen below. Pin 1 of the AD9866 should be in the upper left corner and is marked with an asterisk. The oscillator is oriented so that pin 1, marked with a dot, is in the upper right corner, with writing upside down as seen in the picture.
 
-![HL361](pictures/IMG_0361.JPG)
+![HL361](pictures/IMG_0371.JPG)
 
 Note the solder connection to the AD9866 thermal pad.
 
