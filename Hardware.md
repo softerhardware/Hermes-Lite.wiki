@@ -119,6 +119,49 @@ At the top of the last picture, you can see two copper wire jumpers. These can b
 
 ![HL379](pictures/IMG_0379.JPG) 
 
+## J4 or J3 and J6
+
+At the top of the last picture, you can see the size 0805 0 Ohm resistors used for jumpers. They are in white paper tape with a yellow stripe. At this point, you must decide whether your Hermes-Lite will connect to a BeMicro CV or SDK. These jumpers are route clocks to different dedicated clock pins on the CV and SDK. Unfortunately, the CV and SDK do not share dedicated clock pins. For a BeMicro CV, only J4 must me soldered as shown below.
+
+![HL385](pictures/IMG_0385.JPG)
+
+For a BeMicro SDK, jumpers J3 and J6 but not J4 must be installed. The example board is built for a BeMicro CV, but the locations for J3 and J6 are identified in the picture below. 
+
+![HL385](pictures/IMG_0385.JPG)
+
+### v1.2 Builders
+
+If you are building a v1.2 Hermes-Lite, there is no J6 for the BeMicro SDK. Instead, you must run a wire from the pad of R4 around the board to TP1 as seen in the two pictures below.
+
+![HL340](pictures/IMG_0340.JPG)
+
+![HL345](pictures/IMG_0345.JPG)
+
+## C5,C6,C7,C8,C12,C13,C14,C21,C26,C27,C30
+
+The strip of 1 uF size 0805 capacitors in the longer clear tape is seen at the top of pictures in the previous section. These are primarily used as decoupling capacitors for the AD9866. The picture below shows where these 11 capacitors should be placed on the bottom side of the Hermes-Lite. Note that the large hole to solder the thermal pad removed the silksreen for C5 and C8. These are labeled in red on the photo.
+
+![HL388](pictures/IMG_0388.JPG)
+
+## C17 and C18
+
+These are also 1 uF capacitors as in the last step but placed on the top side of the Hermes-Lite as seen below.
+
+![HL393](pictures/IMG_0393.JPG)
+
+## C15,C16,C23,C24,C31,C32
+
+These are 0.1 uF decoupling capacitors as seen at the top of the last picture. They are in the longest white tape strip with no color marking. The placement on the top side of the Hermes-Lite is shown below.
+
+![HL400](pictures/IMG_0400.JPG)
+
+## C1,C2,C3,C4,C9,C10,C11,C22,C28,C29,C34,C35,C36
+
+These are also 0.1 uF capacitors as in the last step. There placement on the bottom side of the Hermes-Lite is shown below. The silkscreen for C9 and C11 is missing but labeled in red in the photo.
+
+![HL400](pictures/IMG_0407.JPG)
+
+
 
 
 
