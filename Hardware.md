@@ -80,7 +80,7 @@ The BeMicro connector, PCIe connector, AD9866 and Oscillator are presoldered on 
 
 In the picture below, note the orientation of the AD9866 and oscillator. The AD9866 is oriented so that the printing is rightside up as seen below. Pin 1 of the AD9866 should be in the upper left corner and is marked with an asterisk. The oscillator is oriented so that pin 1, marked with a dot, is in the upper right corner, with writing upside down as seen in the picture.
 
-![HL361](pictures/IMG_0371.JPG)
+![HL361](pictures/IMG_0471.JPG)
 
 Note the solder connection to the AD9866 thermal pad.
 
