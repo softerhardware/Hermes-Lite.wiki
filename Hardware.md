@@ -159,7 +159,58 @@ These are 0.1 uF decoupling capacitors as seen at the top of the last picture. T
 
 These are also 0.1 uF capacitors as in the last step. There placement on the bottom side of the Hermes-Lite is shown below. The silkscreen for C9 and C11 is missing but labeled in red in the photo.
 
-![HL400](pictures/IMG_0407.JPG)
+![HL407](pictures/IMG_0407.JPG)
+
+## FB5,FB6,FB7,FB8
+
+At the top of the last picture ferrite beads are shown in white tape with a black stripe. These are used for noise suppression. The picture below shows where four of these beads are placed on the bottom side of the Hermes-Lite.
+
+![HL410](pictures/IMG_0410.JPG)
+
+## FB1,FB2,FB3,FB4
+
+Before soldering the last four ferrite beads on the top side, there are a few simple tests to make. With an ohmmeter, make certain that there are no shorts between the top pad of FB1, FB2, FB3 and FB4 to GND. The top pad is the pad nearest to the silkscreen lettering. Any of the three through holes near the GND on the silkscreen may be used as GND. Next, make sure there is no short between any two of the top pads of FB1, FB2, FB3 and FB4. This checks that all power supplies are indeed separate and not shorted to ground. If you do find a short, use the [schematic](https://github.com/softerhardware/Hermes-Lite/raw/master/frontend/basic/frontend.pdf) and the still supposedly isolated power supplies to help find the short.
+
+The picture belows shows the top pads and placement of FB1, FB2, FB3 and FB4.
+
+![HL417](pictures/IMG_0417.JPG)
+
+## Power Supply
+
+To power the Hermes-Lite, you must supply 3.3V. If you are powering the BeMicro from the Hermes-Lite, you must also supply 5V. Future power amplifiers will use the 12V. Here are three common ways to power your Hermes-Lite.
+
+### Power Hermes-Lite from BeMicro CV
+
+The BeMicro CV has a 5V barrel connector and onboard switching regulator for 3.3V. This can be used to power both the BeMicro CV and Hermes-Lite as the BeMicro is designed to power peripherals via the GPIO expansions ports. Unrotunately, the BeMicro SDK does not supply enough current to power itself and the Hermes-Lite. To power the Hermes-Lite from the BeMicro CV, add J7 as shown below.
+
+![HL418](pictures/IMG_0418.JPG)
+
+### Power BeMicro from Hermes-Lite
+
+The Hermes-Lite has through holes for GND, 3.3V, 5V and 12V as seen in the previous picture. You can directly solder wires to these holes. I like to use [Anderson powerpole connectors](http://www.google.com/search?q=Anderson+powerpole+connector) or a cut [SATA power Y splitter](http://www.google.com/search?q=SATA+power+Y+splitter) to connect to my power supplies. 
+
+The Hermes-Lite supports an edge-mounted 6x2 0.1 inch spaced standard header. You can add a male or female connector using this. All connections on the bottom side are GND, and the two pads per voltage can be visually traced on the top side. 
+
+When powering the BeMicro from the Hermes-Lite, J8 must be shorted as described in the build process so that the Hermes-Lite 5V is connected to the BeMicro's 5V. **Do not short** J7 which connects the two 3.3V supplies if powering from the Hermes-Lite. The Hermes-Lite will have its own 3.3V and the BeMicro will generate 3.3V from its onboard regulator from the 5V.
+
+### Power Hermes-Lite and BeMicro Separately
+
+Remove J8 and J7 if you want to power the Hermes-Lite and BeMicro separately. If you are using a BeMicro SDK, also remove J5.
+
+## Unpopulated
+
+The following components may be unpopulated in a standard Hermes-Lite build but are included in the kit if needed.
+
+ * R2 and R3 are termination resistors for the AD9866's balanced RX and TX respectively. 200 Ohm resistors are supplied with the kit.
+ * J1 and J2 are 0805 jumpers (0 Ohm resistors supplied in kit) to experiment with a higher power but linearly degraded mode of the AD9866. See the [AD9866 datasheet](http://www.analog.com/en/broadband-products/broadband-codecs/ad9866/products/product.html) for details. 
+ * R4 and R5 are termination resistors for the AD9866's digital clocks. 47 Ohm resistors are supplied with the kit. 
+ * J3 and J6 or J4 select clocking for the BeMicro CV or BeMicro SDK. Either J3 and J6 (BeMicro SDK) or J4 (BeMicro CV) should be shorted but never all.
+ * C33 and U2 are an extra serial EEPROM to support IP address storage. This is included as a backup in case the IP can not be stored on the main BeMicro EEPROM. Currently the firmware does not support C33 and U2. They are included with the kit.
+
+ 
+
+
+
 
 
 
