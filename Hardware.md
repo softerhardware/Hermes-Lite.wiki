@@ -207,7 +207,89 @@ The following components may be unpopulated in a standard Hermes-Lite build but 
  * J3 and J6 or J4 select clocking for the BeMicro CV or BeMicro SDK. Either J3 and J6 (BeMicro SDK) or J4 (BeMicro CV) should be shorted but never all.
  * C33 and U2 are an extra serial EEPROM to support IP address storage. This is included as a backup in case the IP can not be stored on the main BeMicro EEPROM. Currently the firmware does not support C33 and U2. They are included with the kit.
 
- 
+
+# Basic Frontend Assembly
+
+The [basic frontend BOM](https://github.com/softerhardware/Hermes-Lite/raw/master/frontend/basic/bom.xls) lists the required components for the basic frontend. These components are included with the kit.
+
+## T1 and T2
+
+The binocular core baluns on the basic frontend are wound exactly as those found in the softrock kits. Please see [here](http://www.wb5rvz.org/common/Common_Component_Mounting#inductors), [here](http://www.wb5rvz.org/ensemble_rxtx/index?projectId=14) and [here](http://wb5rvz.com/sdr/common/ToroidWindingHints.htm) for more help.
+
+As the [basic frontend schematic](https://github.com/softerhardware/Hermes-Lite/raw/master/frontend/basic/frontend.pdf) indicates, T1 is wound on a BN-61-2402. Use ~10 inches of the included enamel wire for the 6 turn unifilar winding and 2X6 inches for the 4T bifilar winding. The 4T bifilar winding results in 8 total windings. Scrape or melt some enamel off the wire ends to identify the unifilar pair and the two bifilar pairs. Below is T1 with the 3 pairs identified, a pair on the left, a pair in the middle and a pair on the right.
+
+![HL429](pictures/IMG_0429.JPG)
+
+For both T1 and T2, the unifilar pair is nearest the BNC connector as shown below. The two bifilar pairs follow in any order. When inserting the balun, there should be crossing of wires from one side to another. All the wires on one side feed through holes on one side of the footprint. 
+
+![HL430](pictures/IMG_0430.JPG)
+
+The enamel wire included in the kit has insulation that will melt when soldered. Solder the wires before they are trimmed. Once soldered, flex the wire back and forth until it breaks at the solder joint. Reheat the solder joint and apply abrasion to the wire with the tip of the soldering iron. Check with an Ohmmeter that each pair is a short. 
+
+T2 is wound like T1. Use ~6 inches for the 4T unifilar winding and 2X8 inches for the 6T bifilar winding. Shown below is a top view of T1 and T2 in place. 
+
+![HL435](pictures/IMG_0435.JPG)
+
+## J1 and J2
+
+If desired, the shields for the TX or RX connector can be isolated from the system ground by leaving J1 and J2 open. The default is to short J1 and J2 as seen below.
+
+![HL437](pictures/IMG_0437.JPG)
+
+## D1
+
+In the last picture, note the short piece of black tape with a single TVD diode. This is easy to lose so you may have to look carefully in your package to find it. D1 one is soldered at the location shown below without regard to orientation.
+
+![HL440](pictures/IMG_0440.JPG)
+
+## FB1
+
+In the last picture, the white tape with black stripe identifies the ferrite beads, also used in the Hermes-Lite. FB1 is soldered in place as seen below.
+
+![HL443](pictures/IMG_0443.JPG)
+
+## R1
+
+In the previous picture, 0 Ohm jumpers are identified in white paper tape with a yellow stripe. Install R1 as shown below. This resistor is provided to limit the current used by the TX if desired.
+
+## C1,C2,C3,C4
+
+The previous picture identifies 0.1 uF capacitors in white paper tape with no stripe. Install four capacitors as seen below.
+
+![HL448](pictures/IMG_0448.JPG)
+
+## P1 and P2
+
+Solder P1 and P2 to the frontend board as shown below. It can take some time for the soldering iron to heat the shell so that solder flows. The shell can get quite hot.
+
+![HL453](pictures/IMG_0453.JPG)
+
+## Unpopulated
+
+The following are unpopulated on a standard basic frontend build.
+
+ * CN2 is a breakout connector for power and 8 digital signals from the Hermes-Lite.
+ * CN3 is the alternate low power TX output. This should have better linearity than the default TX output.
+ * CN4 and CN5 are extra connections to analog ground.
+
+The basic frontend includes prototyping area including places for standard edge mounted 0.1 in spaced dual row headers on two sides.
+
+# WaveShare2BeMicroCV Swizzle Board Assembly
+
+The BOM and schematic for the WaveShare2BeMicroCV swizzle board are found [here](https://github.com/softerhardware/Hermes-Lite/tree/master/interface/waveshare).
+
+The WaveShare ethernet board and CN1 (included in kit) are soldered to the swizzle board as shown in the following two pictures.
+
+![HL422](pictures/IMG_0422.JPG)
+
+![HL424](pictures/IMG_0424.JPG)
+
+# Final Modular Assembly
+
+![HL460](pictures/IMG_0460.JPG)
+
+
+
 
 
 
