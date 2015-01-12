@@ -9,14 +9,19 @@
 
 ## [Hardware](Hardware)
 
+The [Hardware](Hardware) page describes how to procure parts and build your own Hermes-Lite.
+
 ### Revision Notes
- * 1.20
+ * [1.20](Hardware-v1.20-Notes)
  * [1.21](Hardware-v1.21-Notes)
  
 ## [Firmware](Firmware)
 
- 
-## Software
+The [Firmware](Firmware) page describes how to install and use Quartus to compile the Hermes-Lite RTL as well as program the Hermes-Lite.
+
+## [Software](Software)
+
+The [Software](Software) page describes how to use the Hermes-Lite with existing Windows, Linux and Android software. 
 
 
 
