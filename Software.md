@@ -1,6 +1,6 @@
 # Debug with Software
 
->>>> Steve - did this to see if I could make updates, hope I did not step on any toes... <<<<
+> Steve - did this to see if I could make updates, hope I did not step on any toes...
 
 After completion of the build, you need to determine which software platform to use for testing. There are both Windows and Linux/Android applications available. 
 
