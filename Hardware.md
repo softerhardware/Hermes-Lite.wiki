@@ -3,9 +3,9 @@
 
 ## Partially Assembled Kits
 
-Currently, the easiest way to obtain a Hermes-Lite is to buy one of the partially assembled kits. These kits are only made available when there is enough interest. Check and post to the [google groups](https://groups.google.com/forum/#!forum/hermes-lite) to inquire about partially assembled kit availability. Here is the [BOM](https://github.com/softerhardware/Hermes-Lite/tree/master/kit) for the kit.
+Currently, the easiest way to obtain a Hermes-Lite is to buy one of the partially assembled kits. These kits are only made available when there is enough interest. Check and post to the [google groups](https://groups.google.com/forum/#!forum/hermes-lite) to inquire about partially assembled kit availability. Here is the [BOM](https://github.com/softerhardware/Hermes-Lite/blob/master/kit/kit.xls) for the kit.
 
-The partially assembled kits have the most difficult to solder on surface mount componented presoldered. You must complete the kit which requires soldering of 0805 size SMT components and winding your baluns. Please read over the instructions starting from [C19 and C20](#c19-and-c20) and on before ordering a kit to make sure you feel comfortable with the assembly requirements.
+The partially assembled kits have the most difficult to solder on surface mount components presoldered. You must complete the kit which requires soldering of 0805 size SMT components and winding your baluns. Please read over the instructions starting from [C19 and C20](#c19-and-c20) and on before ordering a kit to make sure you feel comfortable with the assembly requirements.
 
 Below is a picture of what comes in a partially assembled kit. All parts except the BeMicro, Computer and WaveShare ethernet card (if needed) are included.
 
@@ -14,13 +14,13 @@ Below is a picture of what comes in a partially assembled kit. All parts except 
 
 ## DIY
 
-The Hermes-Lite is completely open hardware and open source. All the information you need to make a Hermes-Lite is available on the internet. Beware that there are some fine pitched SMT components that can be difficult for a hobbyist to solder. 
+The Hermes-Lite is completely open hardware and open source. All the information you need to make a Hermes-Lite is available on this [github site](https://github.com/softerhardware/Hermes-Lite/). Beware that there are some fine pitched SMT components that can be difficult for a hobbyist to solder. 
 
 ### BeMicro CV or SDK
 
-The Hermes-Lite requires an [Altera](http://www.altera.com/) [FPGA](http://en.wikipedia.org/wiki/Field-programmable_gate_array) [BeMicro CV or SDK](http://www.arrow.com/bemicro/) for digital signal processing and ethernet interface. These cards are heavily subsidized by Altera and Arrow and are currently the most cost effective solution. They can be purchased directly from [Arrow](http://www.arrow.com/bemicro/) and found sometimes on [ebay](http://www.ebay.com).
+The Hermes-Lite requires an [Altera](http://www.altera.com/) [FPGA](http://en.wikipedia.org/wiki/Field-programmable_gate_array) [BeMicro CV or SDK](http://www.arrow.com/bemicro/) card for digital signal processing and ethernet interface. These cards are heavily subsidized by Altera and Arrow and are currently the most cost effective solution. They can be purchased directly from [Arrow](http://www.arrow.com/bemicro/) and found sometimes on [ebay](http://www.ebay.com).
 
-Unlike the BeMicro SDK, the BeMicro CV does not have a built-in ethernet interface. The BeMicro CV is less expensive, utilizes a newer Cyclone part and has additional IO. To use a BeMicro CV with the Hermes-Lite, you must also purchase a [Waveshare DP83848 Ethernet Board](http://www.wvshare.com/product/DP83848-Ethernet-Board.htm). These are available directly from the manufacturer or on [amazon](http://www.amazon.com) or [ebay](http://www.ebay.com). If you need this board quickly, check where it will be shipped from. To connect the ethernet interface to the BeMicro CV, you will need a [WaveShare2BeMicroCV swizzle board](https://www.oshpark.com/shared_projects/7bWrHa38).
+Unlike the BeMicro SDK, the BeMicro CV does not have a built-in ethernet interface. The BeMicro CV is less expensive, utilizes a newer Cyclone part and has additional IO. To use a BeMicro CV with the Hermes-Lite, you must also purchase a [Waveshare DP83848 Ethernet Board](http://www.wvshare.com/product/DP83848-Ethernet-Board.htm). These are available directly from the manufacturer or on [amazon](http://www.amazon.com) or [ebay](http://www.ebay.com). If you need this board quickly, check where it will be shipped from. To connect the ethernet interface to the BeMicro CV, you will need a [WaveShare2BeMicroCV swizzle board](https://www.oshpark.com/shared_projects/7bWrHa38). This board is included in the partially assembled kit.
 
 Note that there are other members in the BeMicro family. Currently, only the CV and SDK are tested to work with the Hermes-Lite. The MAX10 does not have enough programmable resources. The CVA9 is more expensive and more powerful but not yet available for purchase.
 
@@ -30,23 +30,23 @@ Printed circuit board sets are available to purchase when there is enough intere
 
 ![BoardSet](pictures/IMG_0353.JPG)
 
-Printed circuit board sets are also available from [OshPark](http://www.oshpark.com). You will at least need a [Hermes-Lite board v1.21](https://www.oshpark.com/shared_projects/x3Bsq2i3) and a [basic frontend v1.0](https://www.oshpark.com/shared_projects/gq1Qig3Q). If you will be using a WaveShare ethernet interface, then you might need a [WaveShare2BeMicroCV swizzle board](https://www.oshpark.com/shared_projects/7bWrHa38). 
+Printed circuit board sets are also available from [OshPark](http://www.oshpark.com). You will at least need a [Hermes-Lite board v1.21](https://www.oshpark.com/shared_projects/x3Bsq2i3) and a [basic frontend v1.0](https://www.oshpark.com/shared_projects/gq1Qig3Q). If you will be using a WaveShare ethernet interface, then you will need a [WaveShare2BeMicroCV swizzle board](https://www.oshpark.com/shared_projects/7bWrHa38).
 
 The Hermes-Lite was designed with the open source [KiCad EDA Software](http://www.kicad-pcb.org/display/KICAD/KiCad+EDA+Software+Suite). Schematics and PCB layout files are shared on [github](https://github.com/softerhardware/Hermes-Lite/tree/master/pcb). Gerber files are also hosted on [github](https://github.com/softerhardware/Hermes-Lite/tree/master/pcb) and may be submitted directly to [iTead Studio](http://imall.iteadstudio.com/), [Hackvana](http://www.hackvana.com/store/) or [Elecrow](http://www.elecrow.com/) for manufacturing.
 
-The Hermes-Lite has a modular design. Various RF frontends are possible. To get you started with your own frontend, take a look a the template or basic frontend designs again on [github](https://github.com/softerhardware/Hermes-Lite/tree/master/frontend).
+The Hermes-Lite has a modular design. Various RF frontends are possible. To get you started with your own frontend, take a look at the template or basic frontend designs again on [github](https://github.com/softerhardware/Hermes-Lite/tree/master/frontend).
 
 ### Discrete Components
 
-All the necessary discrete components to build a Hermes-Lite are listed in the [bom.xls](https://github.com/softerhardware/Hermes-Lite/tree/master/pcb) file. Most parts are available from a single supplier, [Digi-Key](http://www.digikey.com/). An alternative supplier is [Mouser](http://www.mouser.com/). International builders may consider [LittleDiode](http://www.littlediode.com/). If some parts are hard to find, or you want to check for alternate sources of main ADC, the [AD9866](http://www.analog.com/en/broadband-products/broadband-codecs/ad9866/products/product.html), search on [FindChips](http://www.findchips.com/). 
+All the necessary discrete components to build a Hermes-Lite are listed in the [Hermes-Lite BOM](https://github.com/softerhardware/Hermes-Lite/raw/master/pcb/bom.xls) file. Most parts are available from a single supplier, [Digi-Key](http://www.digikey.com/). An alternative supplier is [Mouser](http://www.mouser.com/). International builders may consider [LittleDiode](http://www.littlediode.com/). A good resource to find stock of some components is [FindChips](http://www.findchips.com/). 
 
 The [SamTec](http://www.samtec.com/) MEC6-140-02-L-D-RA1 connector that connects the BeMicro to the Hermes-Lite is often the hardest part to obtain. You can request a sample or purchase this part directly from [SamTec](http://www.samtec.com/). Search for "MEC6-140-02-L-D-RA1" on the [SamTec](http://www.samtec.com/) site.
 
 Sometimes you can receive a sample of the [AD9866](http://www.analog.com/en/broadband-products/broadband-codecs/ad9866/products/product.html) directly from [Analog Devices](http://www.analog.com/en/index.html). Click on the "Sample & Buy" button found on [this](http://www.analog.com/en/broadband-products/broadband-codecs/ad9866/products/product.html) page.
 
-The discrete components required for the basic frontend are listed in this [bom.xls](https://github.com/softerhardware/Hermes-Lite/tree/master/frontend/basic) file. A good source for the binocular cores is [Kits and Parts](http://www.kitsandparts.com/).
+The discrete components required for the basic frontend are listed in this [basic frontend BOM](https://github.com/softerhardware/Hermes-Lite/raw/master/frontend/basic/bom.xls). A good source for the binocular cores is [Kits and Parts](http://www.kitsandparts.com/).
 
-The single discrete component required for the WaveShare2BeMicroCV swizzle board is listd in this [bom.xls](https://github.com/softerhardware/Hermes-Lite/tree/master/interface/waveshare). Two commonly available 6-pin Arduino headers will also work.
+The single discrete component required for the WaveShare2BeMicroCV swizzle board is listd in this [BOM](https://github.com/softerhardware/Hermes-Lite/raw/master/interface/waveshare/bom.xls). Two commonly available single-row 6-pin Arduino headers will also work.
 
 
 ## Tools
@@ -63,7 +63,7 @@ Many hobbyist use modified toaster ovens to do reflow surface mount assembly. If
 
 ## Partially Assembled Parts
 
-The BeMicro connector, PCIe connector, AD9866 and Oscillator are presoldered on to the Hermes-Lite in the partially assembled kit. You must solder these on if you are are building the entire Hermes-Lite. Unfortunately, I have always found the two connectors and AD9866 extremely difficult to solder. If can be done by hand, but most of the time is spent making sure you have solid solder joints and no shorts. I do not have much good advice to share here and hope that we will gather best known practices as more people build a Hermes-Lite. There is a wealth of examples of people soldering surface mount components on [youtube](http://www.youtube.com). It is helpful to watch some of these before starting. Below is a collection of tips.
+The BeMicro connector, PCIe connector, AD9866 and Oscillator are presoldered on to the Hermes-Lite in the partially assembled kit. You must solder these on if you are are building the entire Hermes-Lite. Unfortunately, these two connectors and AD9866 can be extremely difficult to solder. It can be done by hand, but most of the time is spent making sure you have solid solder joints and no shorts. I do not have much good advice to share here and hope that we will gather best known practices as more people build a Hermes-Lite. There are many examples of people soldering surface mount components on [youtube](http://www.youtube.com). It is helpful to watch some of these before starting. Below is a collection of tips.
 
  1. Copious amounts of flux makes it easier to solder. As you can see in later pictures, the AD9866 is covered in flux. The flux is then hard to clean off.
  1. Dragging a ball of melted solder with a fine tipped soldering iron across the pins can work.
@@ -115,19 +115,19 @@ You may have noticed that resistor R1 is already soldered. The wiki assembly ord
 
 ## J5 and J8
 
-At the top of the last picture, you can see two copper wire jumpers. These can be used for J5 and J8 or standard 0.1mil jumpers will fit. J5 connects `PWREN#` to ground which signals the BeMicro SDK to disable the USB and take power from the Hermes-Lite. It has no effect on the BeMicro CV. J8 connects the Hermes-Lite 5V to the BeMicro 5V. This is the typical configuration. 
+At the top of the last picture, you can see two copper wire jumpers. These can be used for J5 and J8 or standard 0.1 inch jumpers will fit. J5 connects `PWREN#` to ground which signals the BeMicro SDK to disable the USB and take power from the Hermes-Lite. It has no effect on the BeMicro CV. J8 connects the Hermes-Lite 5V to the BeMicro 5V. This is the typical configuration. 
 
 ![HL379](pictures/IMG_0379.JPG) 
 
 ## J4 or J3 and J6
 
-At the top of the last picture, you can see the size 0805 0 Ohm resistors used for jumpers. They are in white paper tape with a yellow stripe. At this point, you must decide whether your Hermes-Lite will connect to a BeMicro CV or SDK. These jumpers are route clocks to different dedicated clock pins on the CV and SDK. Unfortunately, the CV and SDK do not share dedicated clock pins. For a BeMicro CV, only J4 must me soldered as shown below.
+At the top of the last picture, you can see the size 0805 0 Ohm resistors used for jumpers. They are in white paper tape with a yellow stripe. At this point, you must decide whether your Hermes-Lite will connect to a BeMicro CV or SDK. These jumpers route clocks to different dedicated clock pins on the CV and SDK. Unfortunately, the CV and SDK do not share all dedicated clock pins. For a BeMicro CV, only J4 must me soldered as shown below.
 
 ![HL385](pictures/IMG_0385.JPG)
 
 For a BeMicro SDK, jumpers J3 and J6 but not J4 must be installed. The example board is built for a BeMicro CV, but the locations for J3 and J6 are identified in the picture below. 
 
-![HL385](pictures/IMG_0385.JPG)
+![HL386](pictures/IMG_0386.JPG)
 
 ### v1.2 Builders
 
@@ -139,7 +139,7 @@ If you are building a v1.2 Hermes-Lite, there is no J6 for the BeMicro SDK. Inst
 
 ## C5,C6,C7,C8,C12,C13,C14,C21,C26,C27,C30
 
-The strip of 1 uF size 0805 capacitors in the longer clear tape is seen at the top of pictures in the previous section. These are primarily used as decoupling capacitors for the AD9866. The picture below shows where these 11 capacitors should be placed on the bottom side of the Hermes-Lite. Note that the large hole to solder the thermal pad removed the silksreen for C5 and C8. These are labeled in red on the photo.
+The strip of 1 uF size 0805 capacitors in the longer clear tape is seen at the top of pictures in the previous section. These are primarily used as decoupling capacitors for the AD9866. The picture below shows where these 11 capacitors should be placed on the bottom side of the Hermes-Lite. Note that the large hole to solder the thermal pad removed the silkscreen for C5 and C8. These are labeled in red on the photo.
 
 ![HL388](pictures/IMG_0388.JPG)
 
@@ -181,17 +181,17 @@ To power the Hermes-Lite, you must supply 3.3V. If you are powering the BeMicro 
 
 ### Power Hermes-Lite from BeMicro CV
 
-The BeMicro CV has a 5V barrel connector and onboard switching regulator for 3.3V. This can be used to power both the BeMicro CV and Hermes-Lite as the BeMicro is designed to power peripherals via the GPIO expansions ports. Unrotunately, the BeMicro SDK does not supply enough current to power itself and the Hermes-Lite. To power the Hermes-Lite from the BeMicro CV, add J7 as shown below.
+The BeMicro CV has a 5V barrel connector and onboard switching regulator for 3.3V. This can be used to power both the BeMicro CV and Hermes-Lite as the BeMicro CV is designed to power peripherals via the GPIO expansion headers. Unrotunately, the BeMicro SDK does not supply enough current to power itself and the Hermes-Lite. To power the Hermes-Lite from the BeMicro CV, add J7 as shown below.
 
 ![HL418](pictures/IMG_0418.JPG)
 
 ### Power BeMicro from Hermes-Lite
 
-The Hermes-Lite has through holes for GND, 3.3V, 5V and 12V as seen in the previous picture. You can directly solder wires to these holes. I like to use [Anderson powerpole connectors](http://www.google.com/search?q=Anderson+powerpole+connector) or a cut [SATA power Y splitter](http://www.google.com/search?q=SATA+power+Y+splitter) to connect to my power supplies. 
+The Hermes-Lite has through holes for GND, 3.3V, 5V and 12V as seen in the previous picture. You can directly solder wires to these holes. [Anderson powerpole connectors](http://www.google.com/search?q=Anderson+powerpole+connector) or a cut [SATA power Y splitter](http://www.google.com/search?q=SATA+power+Y+splitter) can be used to connect to various power supplies. 
 
-The Hermes-Lite supports an edge-mounted 6x2 0.1 inch spaced standard header. You can add a male or female connector using this. All connections on the bottom side are GND, and the two pads per voltage can be visually traced on the top side. 
+The Hermes-Lite v1.21 supports an edge-mounted 6x2 0.1 inch spaced standard header. You can add a male or female connector for power with this. All connections on the bottom side are GND, and the two pads per voltage can be visually traced on the top side. 
 
-When powering the BeMicro from the Hermes-Lite, J8 must be shorted as described in the build process so that the Hermes-Lite 5V is connected to the BeMicro's 5V. **Do not short** J7 which connects the two 3.3V supplies if powering from the Hermes-Lite. The Hermes-Lite will have its own 3.3V and the BeMicro will generate 3.3V from its onboard regulator from the 5V.
+When powering the BeMicro from the Hermes-Lite, J8 must be shorted as described in the build process so that the Hermes-Lite 5V is connected to the BeMicro's 5V. **Do not short** J7 which connects the two 3.3V supplies if powering from the Hermes-Lite. The Hermes-Lite will have its own 3.3V and the BeMicro will generate 3.3V from its onboard switching regulator.
 
 ### Power Hermes-Lite and BeMicro Separately
 
@@ -202,7 +202,7 @@ Remove J8 and J7 if you want to power the Hermes-Lite and BeMicro separately. If
 The following components may be unpopulated in a standard Hermes-Lite build but are included in the kit if needed.
 
  * R2 and R3 are termination resistors for the AD9866's balanced RX and TX respectively. 200 Ohm resistors are supplied with the kit.
- * J1 and J2 are 0805 jumpers (0 Ohm resistors supplied in kit) to experiment with a higher power but linearly degraded mode of the AD9866. See the [AD9866 datasheet](http://www.analog.com/en/broadband-products/broadband-codecs/ad9866/products/product.html) for details. 
+ * J1 and J2 are 0805 0 Ohm jumpers to experiment with a higher power but linearly degraded TX mode of the AD9866. See the [AD9866 datasheet](http://www.analog.com/en/broadband-products/broadband-codecs/ad9866/products/product.html) for details. 
  * R4 and R5 are termination resistors for the AD9866's digital clocks. 47 Ohm resistors are supplied with the kit. 
  * J3 and J6 or J4 select clocking for the BeMicro CV or BeMicro SDK. Either J3 and J6 (BeMicro SDK) or J4 (BeMicro CV) should be shorted but never all.
  * C33 and U2 are an extra serial EEPROM to support IP address storage. This is included as a backup in case the IP can not be stored on the main BeMicro EEPROM. Currently the firmware does not support C33 and U2. They are included with the kit.
@@ -220,7 +220,7 @@ As the [basic frontend schematic](https://github.com/softerhardware/Hermes-Lite/
 
 ![HL429](pictures/IMG_0429.JPG)
 
-For both T1 and T2, the unifilar pair is nearest the BNC connector as shown below. The two bifilar pairs follow in any order. When inserting the balun, there should be crossing of wires from one side to another. All the wires on one side feed through holes on one side of the footprint. 
+For both T1 and T2, the unifilar pair is nearest the BNC connector as shown below. The two bifilar pairs follow in any order. When installing the balun on the PCB, there should be no crossing of wires from one side to another. All the wires on one side feed through holes on one side of the footprint. If one of the bifilar pairs is reversed, it can result in no power out as canceling occurs. 
 
 ![HL430](pictures/IMG_0430.JPG)
 
@@ -238,7 +238,7 @@ If desired, the shields for the TX or RX connector can be isolated from the syst
 
 ## D1
 
-In the last picture, note the short piece of black tape with a single TVD diode. This is easy to lose so you may have to look carefully in your package to find it. D1 one is soldered at the location shown below without regard to orientation.
+In the last picture, note the short piece of black tape with a single TVS diode. This is easy to lose so you may have to look carefully in your package to find it. D1 is soldered at the location shown below without regard to orientation.
 
 ![HL440](pictures/IMG_0440.JPG)
 
@@ -251,6 +251,8 @@ In the last picture, the white tape with black stripe identifies the ferrite bea
 ## R1
 
 In the previous picture, 0 Ohm jumpers are identified in white paper tape with a yellow stripe. Install R1 as shown below. This resistor is provided to limit the current used by the TX if desired.
+
+![HL446](pictures/IMG_0446.JPG)
 
 ## C1,C2,C3,C4
 
@@ -272,7 +274,7 @@ The following are unpopulated on a standard basic frontend build.
  * CN3 is the alternate low power TX output. This should have better linearity than the default TX output.
  * CN4 and CN5 are extra connections to analog ground.
 
-The basic frontend includes prototyping area including places for standard edge mounted 0.1 in spaced dual row headers on two sides.
+The basic frontend includes prototyping area including places for standard edge mounted 0.1 inch dual-row headers on two sides.
 
 # WaveShare2BeMicroCV Swizzle Board Assembly
 
