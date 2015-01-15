@@ -10,6 +10,14 @@ For Linux we have QTRadio, which is built from source. See for instructions - <h
 
 Another is g0orx.openhpsdr x86, is running on X86/Android in VirtualBox. Then there is KissKonsole, which runs native but has to be built from source on Linux, using Mono. 
 
+## How to start ghpsdr3-alex servers
+
+hpsdr-server --hermes 0 --samplerate 96000 (but I think the recommended rate is 192000)
+
+and
+
+dspserver --hpsdr --lo 0 --nocorrectiq
+
 <<< more to be added here >>>
 
 ## Transceiver Controls
