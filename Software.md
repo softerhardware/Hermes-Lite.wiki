@@ -1,0 +1,36 @@
+# Debug with Software
+
+After completion of the build, you need to determine which software platform to use for testing. There are both Windows and Linux/Android applications available. 
+
+For Windows we have a PowerSDR version available on the TAPR web site called Open Hpsdr mRX PS v3.2.17.
+
+For Linux we have QTRadio, which is built form source. Another is g0orx.openhpsdr x86, is running on X86/Android in VirtualBox. Then there is KissKonsole, which runs native but has to be built from source on Linux, using Mono. Another is is running native, built with Mono on x86_64 Kubuntu 14.10 and openSUSE. 
+
+<<< more to be added here >>>
+
+## Transceiver Controls
+
+Fr the 20141228 firmware, new controls are available using existing Hermes switches:
+
+AGC ON: HPSDR Setup->HPSDR->Random Disabled
+AGC OFF: HPSDR Setup->HPSDR->Random Enabled
+
++32 dB gain: HPSDR Setup->HPSDR->Dither Disabled
++0 dB gain: HPSDR Setup->HPSDR->Dither Enabled
+
+Gain Slider: HPSDR Setup->Options->Hermes Step Attenuator Enabled
+31 is the minimum and 0 is the maximum, each change in value is 1 dB. (It is this way to work with QtRadio...)
+
+## TX Not Working but RX working fine? Checkout procedure using PowerSDR for Open Hpsdr mRX PS v3.2.17.
+
+Verify in the following order. Known to work at 48kHz and 192 kHz.
+
+1. You are testing at the TX balun/connector, T1 and P2, for transmit.
+2. You have adequate 5V and measure 5V DC on leads 6 and 3 of T1 according to the schematic. https://github.com/softerhardware/Hermes-Lite/raw/master/frontend/basic/frontend.pdf
+3. You have not swapped one of the bifilar pairs, 6 swapped with 5. If incorrect it results in no power out as there is cancelling.
+4. Verify your balun is equivalent to the one specified in the frontend schematic.  
+5. There is no short between TXP and TXN.
+6. There is no termination resistor, R2 on Hermes-Lite schematic, between TXP and TXN.
+7. J1 and J2 on the Hermes-Lite schematic are open.
+8. PureSignal is disabled in PowerSDR.
+9. The DA values are large enough to be turning on LEDs. The four LEDs farthest from the heartbeat indicate the amplitude of the signal. The two outermost of these LEDs indicate + and - clip respectively. The two inner LEDs indicate that the levels are good, near clip but not clipping. When I do tune on PowerSDR, I see only the two inner LEDs lighting.
