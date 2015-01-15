@@ -1,5 +1,7 @@
 # Debug with Software
 
+>>>> Steve - did this to see if I could make updates, hope I did not step on any toes... <<<<
+
 After completion of the build, you need to determine which software platform to use for testing. There are both Windows and Linux/Android applications available. 
 
 For Windows we have a PowerSDR version available on the TAPR web site called Open Hpsdr mRX PS v3.2.17.
