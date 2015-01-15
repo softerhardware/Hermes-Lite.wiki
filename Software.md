@@ -8,7 +8,7 @@ For Windows we have a PowerSDR version available on the TAPR web site called Ope
 
 For Linux we have QTRadio, which is built from source. See for instructions - <http://napan.ca/ghpsdr3/index.php/Main_Page>
 
-Another is g0orx.openhpsdr x86, is running on X86/Android in VirtualBox. Then there is KissKonsole, which runs native but has to be built from source on Linux, using Mono. Another is is running native, built with Mono on x86_64 Kubuntu 14.10 and openSUSE. 
+Another is g0orx.openhpsdr x86, is running on X86/Android in VirtualBox. Then there is KissKonsole, which runs native but has to be built from source on Linux, using Mono. 
 
 <<< more to be added here >>>
 
