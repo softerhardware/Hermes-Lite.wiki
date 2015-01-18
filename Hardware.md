@@ -65,17 +65,18 @@ Many hobbyist use modified toaster ovens to do reflow surface mount assembly. If
 
 The BeMicro connector, PCIe connector, AD9866 and Oscillator are presoldered on to the Hermes-Lite in the partially assembled kit. You must solder these on if you are are building the entire Hermes-Lite. Unfortunately, these two connectors and AD9866 can be extremely difficult to solder. It can be done by hand, but most of the time is spent making sure you have solid solder joints and no shorts. I do not have much good advice to share here and hope that we will gather best known practices as more people build a Hermes-Lite. There are many examples of people soldering surface mount components on [youtube](http://www.youtube.com). It is helpful to watch some of these before starting. Below is a collection of tips.
 
- 1. Copious amounts of flux makes it easier to solder. As you can see in later pictures, the AD9866 is covered in flux. The flux is then hard to clean off.
- 1. Dragging a ball of melted solder with a fine tipped soldering iron across the pins can work.
+ 1. Copious amounts of flux makes it easier to solder. As you can see in later pictures, the AD9866 is covered in flux.
+ 1. Dragging a ball of melted solder with a fine tipped soldering iron or a hoof tip across the pins can work. This is called drag soldering. Search google or YouTube for examples.
  1. Hot air can be used to reheat a section of pins and clean things up.
- 1. Desoldering braid is useful when you have shorts.
+ 1. Desoldering braid is useful when you have shorts or to remove excess solder from SMT components.
  1. A jewler's loupe can help you spot shorts. 
  1. Solder will wick up the BeMicro connector pins so look for shorts farther away than just the pads.
  1. Beware of thermal shock. Don't heat or cool the AD9866 too quickly. Take a look at [reflow temperature profiles](http://en.wikipedia.org/wiki/Reflow_soldering) online to see what is recommended.
- 1. For the AD9866, try to keep the surface as flat as possible. Do not tin one pad and then solder on as the AD9866 might not be flat. Position the AD9866 and then solder a few pins.
- 1. Hot air can be too forceful and blow the AD9866 out of position.
+ 1. For the AD9866, try to keep the surface as flat as possible. Do not tin one pad and then solder on as the AD9866 might not be flat. Position the AD9866 and then solder a few pins to tack it in place before dragging a side.
+ 1. Hot air can be too forceful and blow the AD9866 out of position. A pointer weight can be constructed to hold the chip to the board during reflow with a hot air hand tool.
  1. The large hole on the back and seen in the picture below is very helpful to solder the AD9866's thermal pad. It can take a bit of time for a soldering iron to heat this pad up. When doing so, make sure you do not get the AD9866 too hot or hot too quickly as the actual silicon chip inside the package is about at this location.
- 1. If you are not starting from the partially assembled kit, it may be easier to solder on the PCIe connector last as then the board will lie flat during assembly. 
+1. If you are not starting from the partially assembled kit, it may be easier to solder on the PCIe connector last as then the board will lie flat during assembly.
+1. Cleaning flux residue from the assembled board is recommended even if you have used a "no-clean" flux. An easy way to do this is to use a soft bristled toothbrush and anhydrous isopropanol (99% isopropyl alcohol). You can usually find this at a pharmacy, but it is hard to find in some states. The fuel antifreeze product "Iso-Heet" is available at most auto parts stores and is the same thing. Regular Heet is methanol and will also work. Alternate with an alcohol scrub and water rinses until the board is clean. Give the board a final rinse with distilled water or alcohol and dry thoroughly before applying power.
 
 
 In the picture below, note the orientation of the AD9866 and oscillator. The AD9866 is oriented so that the printing is rightside up as seen below. Pin 1 of the AD9866 should be in the upper left corner and is marked with an asterisk. The oscillator is oriented so that pin 1, marked with a dot, is in the upper right corner, with writing upside down as seen in the picture.
@@ -289,7 +290,6 @@ The WaveShare ethernet board and CN1 (included in kit) are soldered to the swizz
 # Final Modular Assembly
 
 ![HL460](pictures/IMG_0460.JPG)
-
 
 
 
