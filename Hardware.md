@@ -26,7 +26,7 @@ Note that there are other members in the BeMicro family. Currently, only the CV 
 
 ### Printed Circuit Boards
 
-Printed circuit board sets are available to purchase when there is enough interest. Check and post to the [google groups](https://groups.google.com/forum/#!forum/hermes-lite) to inquire about printed circuit board set availability.
+When in stock, you can purchase printed circuit board sets from [Tindie](https://www.tindie.com/products/SofterHardware/hermes-lite-sdr-amateur-radio-printed-circuit-board-set-pcb/). These sets are lead free. The smallest board uses is HASL finish and the two larger boards are ENIG finish.
 
 ![BoardSet](pictures/IMG_0353.JPG)
 
