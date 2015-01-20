@@ -1,14 +1,18 @@
 # Debug with Software
 
-> Steve - did this to see if I could make updates, hope I did not step on any toes...
-
 After completion of the build, you need to determine which software platform to use for testing. There are both Windows and Linux/Android applications available. 
 
-For Windows we have a PowerSDR version available on the TAPR web site called Open Hpsdr mRX PS v3.2.17.
+For Windows we have a PowerSDR version available on the TAPR web site called Open Hpsdr mRX PS v3.2.17. This is a normal windows install and there is documentation on how to run it available on the TAPR web site.
 
 For Linux we have QTRadio, which is built from source. See for instructions - <http://napan.ca/ghpsdr3/index.php/Main_Page>
 
-Another is g0orx.openhpsdr x86, is running on X86/Android in VirtualBox. Then there is KissKonsole, which runs native but has to be built from source on Linux, using Mono. 
+Another is g0orx.openhpsdr x86, is running on X86/Android in Oracle VirtualBox. You must install Oracle Virtualbox first. Then from within the VirtualBox application, you install x86/Android as a guest OS in a virtual disk partition (which is actually a large file in the windows file system). Here is a tutorial on how to install x86/Android. 
+
+http://www.fixedbyvonnie.com/2014/02/install-android-4-4-kitkat-windows-using-virtualbox/
+
+I (John AC9HY) installed 4.4 and it ran well. You then boot Android and go thru the initial configuration steps. You can then install g0orx.openhdsdr from the play store. Running the app immediately starts looking for your hermes lite. Give it the IP address and you are off to the races...
+
+Then there is KissKonsole, which runs native but has to be built from source on Linux, using Mono. Sid Boyce knows how to build this.
 
 ## How to start ghpsdr3-alex servers
 
