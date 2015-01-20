@@ -22,10 +22,10 @@ dspserver --hpsdr --lo 0 --nocorrectiq
 
 ## Transceiver Controls
 
-Fr the 20141228 firmware, new controls are available using existing Hermes switches:
+F0r the 20150115 and later firmware, new controls are available using existing Hermes switches:
 
-* AGC ON: HPSDR Setup->HPSDR->Random Disabled
-* AGC OFF: HPSDR Setup->HPSDR->Random Enabled
+* AGC OFF: HPSDR Setup->HPSDR->Random Disabled
+* AGC ON: HPSDR Setup->HPSDR->Random Enabled
 
 * +32 dB gain: HPSDR Setup->HPSDR->Dither Disabled
 * +0 dB gain: HPSDR Setup->HPSDR->Dither Enabled
