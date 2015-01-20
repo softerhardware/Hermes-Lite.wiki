@@ -6,7 +6,7 @@ For Windows we have a PowerSDR version available on the TAPR web site called Ope
 
 For Linux we have QTRadio, which is built from source. See for instructions - <http://napan.ca/ghpsdr3/index.php/Main_Page>
 
-Another is g0orx.openhpsdr x86, is running on X86/Android in Oracle VirtualBox. You must install Oracle Virtualbox first. Then from within the VirtualBox application, you install x86/Android as a guest OS in a virtual disk partition (which is actually a large file in the windows file system). Here is a tutorial on how to install x86/Android. 
+Another is g0orx.openhpsdr x86, is running on X86/Android in Oracle VirtualBox. You must install Oracle Virtualbox first. It is available for both Windows and Linux. Launch VirtualBox and then from within the VirtualBox application, install x86/Android as a guest OS in a virtual disk partition (which is actually a large file in the windows file system). Here is a tutorial on how to install x86/Android. 
 
 http://www.fixedbyvonnie.com/2014/02/install-android-4-4-kitkat-windows-using-virtualbox/
 
