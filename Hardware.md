@@ -213,21 +213,21 @@ The following components may be unpopulated in a standard Hermes-Lite build but 
 
 The [basic frontend BOM](https://github.com/softerhardware/Hermes-Lite/raw/master/frontend/basic/bom.xls) lists the required components for the basic frontend. These components are included with the kit.
 
-## T1 and T2
+## T2 and T1
 
 The binocular core baluns on the basic frontend are wound exactly as those found in the softrock kits. Please see [here](http://www.wb5rvz.org/common/Common_Component_Mounting#inductors), [here](http://www.wb5rvz.org/ensemble_rxtx/index?projectId=14) and [here](http://wb5rvz.com/sdr/common/ToroidWindingHints.htm) for more help.
 
-As the [basic frontend schematic](https://github.com/softerhardware/Hermes-Lite/raw/master/frontend/basic/frontend.pdf) indicates, T1 is wound on a BN-61-2402. Use ~10 inches of the included enamel wire for the 6 turn unifilar winding and 2X6 inches for the 4T bifilar winding. The 4T bifilar winding results in 8 total windings. Scrape or melt some enamel off the wire ends to identify the unifilar pair and the two bifilar pairs. Below is T1 with the 3 pairs identified, a pair on the left, a pair in the middle and a pair on the right.
+As the [basic frontend schematic](https://github.com/softerhardware/Hermes-Lite/raw/master/frontend/basic/frontend.pdf) indicates, T2 is wound on a BN-61-2402. Use ~6 inches of the included enamel wire for the 4 turn unifilar winding and 2X8 inches for the 6 turn bifilar winding. The 6 turn bifilar winding results in 12 total windings. Scrape or melt some enamel off the wire ends to identify the unifilar pair and the two bifilar pairs. Below is T2 with the 3 pairs identified, a pair on the left, a pair in the middle and a pair on the right.
 
 ![HL429](pictures/IMG_0429.JPG)
 
-For both T1 and T2, the unifilar pair is nearest the BNC connector as shown below. The two bifilar pairs follow in any order. When installing the balun on the PCB, there should be no crossing of wires from one side to another. All the wires on one side feed through holes on one side of the footprint. If one of the bifilar pairs is reversed, it can result in no power out as canceling occurs. 
+For both T1 and T2, the unifilar pair is nearest the BNC connector as shown below. The two bifilar pairs follow in any order. When installing the balun on the PCB, there should be no crossing of wires from one side to another. All the wires on one side feed through holes on one side of the footprint. If one of the bifilar pairs is reversed, it can result in no power transferred as canceling occurs. 
 
 ![HL430](pictures/IMG_0430.JPG)
 
 The enamel wire included in the kit has insulation that will melt when soldered. Solder the wires before they are trimmed. Once soldered, flex the wire back and forth until it breaks at the solder joint. Reheat the solder joint and apply abrasion to the wire with the tip of the soldering iron. Check with an Ohmmeter that each pair is a short. 
 
-T2 is wound like T1. Use ~6 inches for the 4T unifilar winding and 2X8 inches for the 6T bifilar winding. Shown below is a top view of T1 and T2 in place. 
+T1 is also wound on a BN-61-2402. Use ~10 inches of the included enamel wire for the 6 turn unifilar winding and 2X6 inches for the 4 turn bifilar winding. 
 
 ![HL435](pictures/IMG_0435.JPG)
 
