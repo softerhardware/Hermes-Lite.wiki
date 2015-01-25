@@ -6,7 +6,11 @@ The Hermes-Lite project currently uses [Altera's Quartus II Web Edition 14.1](ht
  * You must sign up for a free Altera account to download software. You can download and install multiple versions of Quartus with no worries.
  * A "Combined Files" download works well. If you want to download individual files, be sure to download support for Cyclone V (BeMicro CV) and/or Cyclone IV (BeMicro SDK).
   * If you never intend to compile the firmware, but only intend to program the binary firmware [bitfiles](https://github.com/softerhardware/Hermes-Lite/tree/master/rtl/bitfiles), you can download just the "Programming Software" available from the "Software Selector" near the bottom of [Altera's download page](https://www.altera.com/download/sw/dnl-sw-index.jsp).
- * You must setup Altera's USB programming interface (USB-Blaster) driver. The USB-Blaster hardware is built-in to the BeMicros. For Linux driver setup, good instructions are [here](http://www.fpga-dev.com/altera-usb-blaster-with-ubuntu/) and [here](http://www.altera.com/download/drivers/dri-usb_b-lnx.html). For Windows, the driver install is part of the entire software install.
+ * You must setup Altera's USB programming interface (USB-Blaster) driver. The USB-Blaster hardware is built-in to the BeMicros. For Linux driver setup, good instructions are [here](http://www.fpga-dev.com/altera-usb-blaster-with-ubuntu/) and [here](http://www.altera.com/download/drivers/dri-usb_b-lnx.html). For Windows, the driver install is part of the entire software install.  With newer versions of Windows, you may have to force the driver install.
+  * Go into the Windows device manager 
+  * Find the usb device with a warning sign
+  * Force it to install the driver. 
+  * The driver was placed on the disk during the Quartus install but not actually installed. When you click install driver, have it look on the C drive (or wherever you installed Quartus) then it will find it.
  * It can take a significant amount of time to synthesize, place and route the Hermes-Lite RTL. Install Quartus on your most capable computer. Also, after Quartus is installed, go to *Tools->Options->Internet Connectivity->TalkBack Options* and *Enable sending TalkBack data to Altera*. This trick enables use of multiple processors in the free web edition to speed up some steps.
  * To learn more about Quartus, take a look at the "Getting Started" links at the bottom of [Altera's download page](https://www.altera.com/download/sw/dnl-sw-index.jsp).
 

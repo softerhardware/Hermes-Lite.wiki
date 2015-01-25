@@ -23,7 +23,9 @@ The [Firmware](Firmware) page describes how to install and use Quartus to compil
 
 ## [Software](Software)
 
-The [Software](Software) page describes how to use the Hermes-Lite with existing Windows, Linux and Android software. 
+The [Software](Software) page describes how to test and use the Hermes-Lite with existing Windows, Linux and Android software. 
+
+### [Protocol Coverage](Protocol-Coverage)
 
 
 
