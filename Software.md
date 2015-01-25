@@ -145,15 +145,32 @@ TX Not Working but RX working fine? Checkout procedure using PowerSDR. Verify in
 8. PureSignal is disabled in PowerSDR.
 9. The DA values are large enough to be turning on LEDs. The four LEDs farthest from the heartbeat indicate the amplitude of the signal. The two outermost of these LEDs indicate + and - clip respectively. The two inner LEDs indicate that the levels are good, near clip but not clipping. When I do tune on PowerSDR, I see only the two inner LEDs lighting.
 
+## Virtual Audio Cables
+
+PowerSDR can be used with WSPR, PSK, JT-65 and JT-9 via virtual audio cables. [VB-Audio](http://vb-audio.pagesperso-orange.fr/Cable/index.htm) is a source of free virtual audio cables. 
 
 
-# OpenHPSDR Android
+# OpenHPSDR Android Application
 
-Another is g0orx.openhpsdr x86, is running on X86/Android in Oracle VirtualBox. You must install Oracle Virtualbox first. It is available for both Windows and Linux. Launch VirtualBox and then from within the VirtualBox application, install x86/Android as a guest OS in a virtual disk partition (which is actually a large file in the windows file system). Here is a tutorial on how to install x86/Android. 
+It is also possible to use your Hermes-Lite with the OpenHPSDR Android application. John Melton describes this application in his [January 7, 2015 blog entry](http://g0orx.blogspot.com/). You can find this free application at the Google Play Store if you search for openHPSDR. 
 
-http://www.fixedbyvonnie.com/2014/02/install-android-4-4-kitkat-windows-using-virtualbox/
+## Configuration
 
-I (John AC9HY) installed 4.4 and it ran well. You then boot Android and go thru the initial configuration steps. You can then install g0orx.openhdsdr from the play store. Running the app immediately starts looking for your hermes lite. Give it the IP address and you are off to the races...
+Discovery should find your Hermes-Lite and list a Hermes. As the instruction say, hold your finger on the listed Hermes device to configure. Configuration is limited with this application. In particular, there is no way to make fine adjustments to the LNA gain settings.
+
+ * Set radio to "Hermes board only"
+ * Set Dither on
+  * Dither off will add +32dB which is too much
+ * Set Random on for AGC or off for no AGC
+ * Set Preamp on 
+  * Preamp has no effect on the Hermes-Lite, but does appear to alter the gain settings of the application itself
+ * If you experience audio distortion while running, tap configure and reduce the AF gain
+  * For strong AM stations, you may need to reduce this all the way down to 3%
+
+## VirtualBox
+
+It is possible to run this Android application within a virtual machine on a regular Windows or Linux PC. You must install [VirtualBox](https://www.virtualbox.org/) and then install x86/Android as a guest OS in a virtual disk partition. Follow [this tutorial](http://www.fixedbyvonnie.com/2014/02/install-android-4-4-kitkat-windows-using-virtualbox/) to install Android KitKat.
+
 
 
 # Ghpsdr3-alex and QtRadio
