@@ -1,7 +1,8 @@
 
 # Test Mode
 
-To be added.
+You can run any of the software listed below with only a BeMicro CV or SDK (no connected Hermes-Lite) in test mode. The BeMicro CV or SDK senses when there is no Hermes-Lite connected and automatically enters test mode. In test mode, you should see a pure CW tone at approximately 3.840 MHz and all multiples of 3.840 MHz. This is a good way to debug and test your setup in pieces.
+
 
 # PowerSDR
 
@@ -117,7 +118,7 @@ If the AGC is off, "Random" unchecked in *Setup->General->HPSDR*, you can contro
 
 ## Main Dual RX Display
 
-To enable the second receiver, click on the "RX2" button in the top left corner. To hear the second receiver, you must enable "VAC2" near the bottom left. You can enable/disable "VAC1" or "VAC2" to listen to either receiver, or you can adjust the each receiver's AF gain on the left of the main display.
+To enable the second receiver, click on the "RX2" button in the top left corner. To hear the second receiver, you must enable "VAC2" near the bottom left. You can enable/disable "VAC1" or "VAC2" to listen to either receiver, or you can adjust each receiver's AF gain on the left of the main display.
 
 ![PowerSDR6](pictures/main2.png)
 
@@ -156,7 +157,7 @@ It is also possible to use your Hermes-Lite with the OpenHPSDR Android applicati
 
 ## Configuration
 
-Discovery should find your Hermes-Lite and list a Hermes. As the instruction say, hold your finger on the listed Hermes device to configure. Configuration is limited with this application. In particular, there is no way to make fine adjustments to the LNA gain settings.
+Discovery should find your Hermes-Lite and list a Hermes. As the instructions say, hold your finger on the listed Hermes device to configure. Configuration is limited with this application. In particular, there is no way to make fine adjustments to the LNA gain settings via a step attenuator.
 
  * Set radio to "Hermes board only"
  * Set Dither on
@@ -173,21 +174,75 @@ It is possible to run this Android application within a virtual machine on a reg
 
 
 
-# Ghpsdr3-alex and QtRadio
+# Ghpsdr3-Alex
 
+[Ghpsdr3-alex](http://napan.ca/ghpsdr3/index.php/Main_Page) allows you to use your Hermes-Lite locally as well as share it with others over the internet. It is a client-server model where a client GUI application (QtRadio for Windows or Linux, glSDR for Android) connects to servers (hpsdr-server and dspserver) running on a Linux machine. This software can be a challenge to setup and configure, but once done, it can be very satisfying to use and share your Hermes-Lite over the internet. This page only covers Hermes-Lite specific information. Please refer to [Ghpsdr3-alex](http://napan.ca/ghpsdr3/index.php/Main_Page) for installation instructions.
 
-For Linux we have QTRadio, which is built from source. See for instructions - <http://napan.ca/ghpsdr3/index.php/Main_Page>
+## hpsdr-server
 
-hpsdr-server --hermes 0 --samplerate 96000 (but I think the recommended rate is 192000)
+After compilation and installation, the first server to start on your Linux machine is `hpsdr-server`. Depending on how you installed ghpsdr3-alex, this program may or may not be in your path. The executable may be found at `ghpsdr3-alex/trunk/src/server`. It is a command line server. The following demonstrates several common configurations to use with the Hermes-Lite. Look at the README file found in the same directory, or type `./hpsdr-server -h` for more usage details.
 
-and
+### Single Receiver, 96kHz Bandwidth
 
-dspserver --hpsdr --lo 0 --nocorrectiq
+`./hpsdr-server --hermes 0 --samplerate 96000 --receivers 1`
+
+### Dual Receivers, 384kHz Bandwidth
+
+`./hpsdr-server --hermes 0 --samplerate 384000 --receivers 2`
+
+## dspserver
+
+The second server is `dspserver` found in `ghpsdr3-alex/trunc/src/dspserver`. You must execute an instance of `dspserver` for each receiver you are running.
+
+### First Receiver
+
+`./dspserver --lo 0  --hpsdr --nocorrectiq --receiver 0`
+
+### Second Receiver
+
+`./dspserver --lo 0  --hpsdr --nocorrectiq --receiver 1`
+
+## QtRadio
+
+### Start
+
+Start QtRadio via the gui or command line with `QtRadio`. A picture of the main QtRadio window is shown below.
+
+![QtRadio1](pictures/qtradio1.png)
+
+### Setup
+
+In the *Receiver->Configure->Setup* tab, use your loop back address `127.0.0.1` if you are running QtRadio on the same machine as your servers. Also specify which receiver you wish to connect to. Shown below is a local setup for receiver 0. 
+
+![QtRadio1](pictures/qtradio2.png)
+
+### Audio
+
+In the *Receiver->Configure->Audio* tab, you can setup which audio devices to use for input and output. An audio sampling rate of 8000 Hz as shown below works well.
+
+![QtRadio1](pictures/qtradio3.png)
+
+### Connect
+
+Once everything is configured, you can connect with *Receiver->Connect* and the window shown below should also pop up. This window allows you to adjust the gain and turn the AGC on or off. 
+
+When Random is checked, the AGC is on and the gain slider has no effect. Maximum gain with the AGC on is +28 dB, but it will back off to just the amount of gain to achieve occasional ADC clipping. When Random is unchecked the AGC is off and you can manually adjust the gain with Dither and the slider.
+
+With the slider completely up and Dither checked, the LNA gain is set to +19 dB which closely matches the default gain of the Hermes. With the slider completely down and Dither checked, the LNA gain is set to -12 dB. With Dither checked the slider adjusts gain from -12 dB to +19 dB. With Dither unchecked the slider adjusts gain from +20 dB to +48 dB. 
+
+![QtRadio1](pictures/qtradio4.png)
+
+### Connect to Other Receivers
+
+You can see the other receivers that you can connect to via *Receiver->Quick Server List*. You can edit your `~/dspserver.conf` file to share your own receiver. See the [ghpsdr3-alex site](http://napan.ca/ghpsdr3/index.php/Main_Page) for more details.
+
+![QtRadio1](pictures/qtradio4.png)
 
 
 # Other Software
 
+There is other software that will work with the Hermes such as KissKonsole and cuSDR, but these send all audio over ethernet to the Hermes. You will need to add direct audio out hardware to your Hermes-Lite to use this software.
 
-Then there is KissKonsole, which runs native but has to be built from source on Linux, using Mono. Sid Boyce knows how to build this.
+
 
 

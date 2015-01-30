@@ -122,11 +122,27 @@ In the "Convert Programming File" window that pops up, make these settings:
 This `.jic` can be used to program your BeMicro as described in [initial or rescue programming](#initial-or-rescue-programming).
 
 
+# BeMicro Usage
 
+One your BeMicro CV or SDK is programmed, it can be used in test mode even without a Hermes-Lite connected. See the [Software](Software) wiki page for more details. The BeMicro CV and SDK contain some user LEDs, buttons and switches which are used in the Hermes-Lite. The 8 User LEDS have the following meaning.
 
+ * **LED1:** ADC Positive Clip
+ * **LED2:** ADC Near Positive Clip
+ * **LED3:** ADC Near Negative Clip
+ * **LED4:** ADC Negative Clip
+ * **LED5:** Ethernet RX for this MAC
+ * **LED6:** Ethernet TX active
+ * **LED7:** Hermes-Lite in Sync
+ * **LED8:** Heartbeat with period just over 1 second
 
+## BeMicro SDK
 
+The *User* button on the BeMicro SDK will trigger an AD9866 reset when pressed. 
 
+![BeMicroSDK1](pictures/bemicrosdk1.png)
 
+## BeMicro CV
 
+The LEDs are not numbered on the BeMicro CV, but follow the same order as the BeMicro SDK. The BeMicro CV also has a jumper to select between 2.5V and 3.3V IO. When connected to the Hermes-Lite, it should be in the 3.3V position as shown.
 
+![BeMicroCV1](pictures/bemicrocv1.png)
