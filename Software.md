@@ -192,7 +192,7 @@ After compilation and installation, the first server to start on your Linux mach
 
 ## dspserver
 
-The second server is `dspserver` found in `ghpsdr3-alex/trunc/src/dspserver`. You must execute an instance of `dspserver` for each receiver you are running.
+The second server is `dspserver` found in `ghpsdr3-alex/trunk/src/dspserver`. You must execute an instance of `dspserver` for each receiver you are running.
 
 ### First Receiver
 
