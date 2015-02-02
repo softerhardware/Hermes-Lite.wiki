@@ -11,6 +11,7 @@ The Hermes-Lite project currently uses [Altera's Quartus II Web Edition 14.1](ht
   * Find the usb device with a warning sign
   * Force it to install the driver. 
   * The driver was placed on the disk during the Quartus install but not actually installed. When you click install driver, have it look on the C drive (or wherever you installed Quartus) then it will find it.
+ * For windows, you may need to install the Microsoft 2010 redistributable. 
  * It can take a significant amount of time to synthesize, place and route the Hermes-Lite RTL. Install Quartus on your most capable computer. Also, after Quartus is installed, go to *Tools->Options->Internet Connectivity->TalkBack Options* and *Enable sending TalkBack data to Altera*. This trick enables use of multiple processors in the free web edition to speed up some steps.
  * To learn more about Quartus, take a look at the "Getting Started" links at the bottom of [Altera's download page](https://www.altera.com/download/sw/dnl-sw-index.jsp).
 
@@ -92,6 +93,10 @@ This is where you can change your MAC address (6 hexadecimal values) or specify 
 If you add new features to the RTL, please include a parameter to enable, disable or configure it in this top section of `Hermes_Lite_CV.v` and `Hermes_Lite_SDK.v`.
 
 People familiar with Quartus might wonder why the Quartus GUI is not used to set Verilog parameters. Editing the parameters directly in the Verilog is preferred as the Quartus GUI has no readable way to specify the Verilog concatenation used for the MAC and IP parameters.
+
+## Pin Assignments
+
+You may need to alter the default FPGA pin assignments used. You can either edit the *.qsf file when not open in Quartus or from the Quartus GUI use *Assignments->Pin Planner*. There are several levels of name indirection to determine the final pin number you need. You will have to refer to the Hermes-Lite schematic as well as the [BeMicro CV documentation and schematics](http://www.alterawiki.com/wiki/Bemicro_cv) or the [BeMicro SDK documentation and schematics](http://www.alterawiki.com/wiki/BeMicro_SDK).
 
 ## Compilation
 

@@ -146,6 +146,10 @@ TX Not Working but RX working fine? Checkout procedure using PowerSDR. Verify in
 8. PureSignal is disabled in PowerSDR.
 9. The DA values are large enough to be turning on LEDs. The four LEDs farthest from the heartbeat indicate the amplitude of the signal. The two outermost of these LEDs indicate + and - clip respectively. The two inner LEDs indicate that the levels are good, near clip but not clipping. When I do tune on PowerSDR, I see only the two inner LEDs lighting.
 
+## TX Power Level
+
+Currently, the TX drive slider is not enabled. Use the VAC level control to adjust the audio input to the Hermes-Lite so that the power output is altered. 
+
 ## Virtual Audio Cables
 
 PowerSDR can be used with WSPR, PSK, JT-65 and JT-9 via virtual audio cables. [VB-Audio](http://vb-audio.pagesperso-orange.fr/Cable/index.htm) is a source of free virtual audio cables. 

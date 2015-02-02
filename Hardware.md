@@ -292,6 +292,15 @@ The WaveShare ethernet board and CN1 (included in kit) are soldered to the swizz
 ![HL460](pictures/IMG_0460.JPG)
 
 
+# Debug
+
+## No Heartbeat 
+
+No heartbeat LED flashing when the Hermes-Lite is connected to your BeMicro and the firmware is installed indicates that the Hermes-Lite is not supplying a clock to the BeMicro. (When no Hermes-Lite is present, the BeMicro switches to a synthetic clock.) Use an osilliscope or even a voltmeter to check that there is a clock at pin 3 of X1 and the command pad for J3 and J4. A DC voltage of ~1.6V on a voltmeter indicates a reasonable clock. If you do not see a clock, check the soldering of the AD9866 and X1.
+
+## No DHCP
+
+If DHCP fails and no static IP is assigned, the Hermes-Lite will default to "IPIPA" and us the address {8'd169, 8'd254, This_MAC[15:0]}. This probably indicates that DHCP on your network is not compatible with the Hermes-Lite. The Hermes-Lite and Hermes usually work well with DHCP. More reports of this problem are needed to determine what the incompatibility is.
 
 
 
