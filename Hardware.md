@@ -3,7 +3,7 @@
 
 ## Partially Assembled Kits
 
-Currently, the easiest way to obtain a Hermes-Lite is to buy one of the partially assembled kits. These kits are only made available when there is enough interest. Check and post to the [google groups](https://groups.google.com/forum/#!forum/hermes-lite) to inquire about partially assembled kit availability. Here is the [BOM](https://github.com/softerhardware/Hermes-Lite/blob/master/kit/kit.xls) for the kit.
+Currently, the easiest way to obtain a Hermes-Lite is to buy one of the partially assembled kits. These kits are only made available when there is enough interest. Check and post to the [google groups](https://groups.google.com/forum/#!forum/hermes-lite) to inquire about partially assembled kit availability or for builders to help build your Hermes-Lite. Here is the [BOM](https://github.com/softerhardware/Hermes-Lite/blob/master/kit/kit.xls) for the kit.
 
 The partially assembled kits have the most difficult to solder on surface mount components presoldered. You must complete the kit which requires soldering of 0805 size SMT components and winding your baluns. Please read over the instructions starting from [C19 and C20](#c19-and-c20) and on before ordering a kit to make sure you feel comfortable with the assembly requirements.
 
