@@ -12,7 +12,13 @@ I tried to be consistent in numbering of the per band values assuming they will 
 
 My heat sink is a 60x60 sink with a 10mm height bought on ebay. Position the board with the top up on the heatsink and mark each hole. Use a center punch to mark the hole center. Use a #43 drill to drill 5 holes. Tap the holes with a 4-40 tap. Be slow and careful to not break the tap in the hole. I use WD-40 to lubricate the tap. You need to have around 1/8 to 1/4 in of the hole tapped. You could also use self tapping screws of appropriate size. The 4 corners use a 1/2in 4-40 screw and the center uses a 1/4in 4-40 screw. The corners also use a 1/4in nylon standoff of appropriate size. 
 
+![Heatsink](pictures/Heatsink-marked.JPG)
+
+![Heatsink](pictures/Heatsink-drilled-tapped.JPG)
+
 ## Place Top of Board SMT components
+
+![Board](pictures/Superband-Top.JPG)
 
 Place R2 - 270 ohm, R3,R13 - 4.99k ohm and R8 - 10k ohm resistors. 
 
@@ -29,6 +35,8 @@ Place U1, the LD2951 regulator. Note orientation for pin 1 nearest the L10 writi
 Place U2, the LTV827 Opto-isolator. Note that the small o on the silkscreen is pin 1. 
 
 ## Place Bottom of Board SMT components
+
+![Board](pictures/Superband-Bottom.JPG)
 
 Place 0.1uF capacitors C1,C2,C3,C4,C12,C15,C16,C19,C20,C26,C29,C30,C31. 
 
@@ -49,6 +57,8 @@ Place C23 - 270pf capacitor.
 Place C5, C6, C8, C9, C10, C11, C13, C14 according to the selected bands per the chart in the Band Configuration spreadsheet. For stacked values, solder one of the capacitors first, then position the second one on top, and touch each side with the soldering iron, spreading the solder up to the second capacitor.
 
 ## Wind Transformers and Install
+
+![Board](pictures/Superband-Top-XFMR.JPG)
 
 Wind T1 using a BN-61-2402 with 4 turns bifilar #32 wire. separate the primary from the secondary and use an ohm meter to determine primary from secondary. Place the primary in holes 1 and 2 and the secondary in holes 3 and 4. Hole one is the square one and hole 2 is clockwise from hole 1 looking from the top. Hole 2 is next to the BNC connector position. 
 
@@ -76,6 +86,8 @@ Wind the 8 band filter toroids, per the directions in the Ban Configuration spre
 
 Cut 3 inches of Rg-316 or RG-174 coax. Split 3/4 in of each end such that there is a 1.5 in center section of uncut coax. Separate the braid from the center, orienting the braids 180 degrees on opposite sides. Bend the coax in the middle and insert into the BN43-202 binocular toroid. Align such that the braid and center of one side goes into the corresponding holes on the top of the board - braid in large hole, center in small hole. Do the same with the other side. Solder. Be careful that some whiskers of the braid do not short out with the center conductor. See picture below. 
 
+![Board](pictures/Superband-T4.JPG)
+
 ## Transistor and Heatsink install
 
 Holding the transistor with the tab down flat on a table, bend the pins up by 90 degrees. Bend on the wide part, not the narrow part, allowing about 3/6 of the tab to be flat before the bend. See picture below. 
@@ -88,7 +100,7 @@ Take the board and install the transistor under the board, oriented so the tab i
 
 Filters are selected using the J16 screen in PowerSDR. You have to place a 1 in the 5 column to turn on band 1.  Thus, here is the screen with all of the bands configured. 
 
-<<< insert J16 image here. 
+![PowerSDR J16](pictures/Mega-Super-J16.JPG) 
 
 ## Filter configuration in QtRadio
 
