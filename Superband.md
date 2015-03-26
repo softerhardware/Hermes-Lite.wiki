@@ -8,6 +8,8 @@ The bom name is bom-superband v1.2.xls. The file named Band Configuration V1.2.x
 
 I tried to be consistent in numbering of the per band values assuming they will be grouped as 160,80/75; 60/40,30/20 and 17/15,12/10. This makes it easier to install on the board. However, there is no reason you cannot make a 30/20, 17/15, for instance, you will just have to translate the filter positions accordingly. 
 
+My heat sink is a 60x60 sink with a 10mm height bought on ebay. Position the board on the heatsink and mark each hole. Use a center punch to mark the hole center. Use a #43 drill to drill 5 holes. Tap the holes with a 4-40 tap. Be slow and careful to not break the tap in the hole. I use WD-40 to lubricate the tap. You need to have around 1/8 to 1/4 in of the hole tapped. You could also use self tapping screws of appropriate size. The 4 corners use a 1/2in 4-40 screw and the center uses a 1/4in 4-40 screw. The corners also use a 1/4in nylon standoff of appropriate size. 
+
 ## Place Top of Board SMT components
 
 Place R2 - 270 ohm, R3,R13 - 4.99k ohm and R8 - 10k ohm resistors. 
@@ -54,13 +56,31 @@ Wind T3 with 6 turns of #32 wire for the primary, and 4 turns bifilar for the se
 
 ## Place Top of Board Thru Hole Components
 
-Install K1 and K2. Orient such that the bar on the relay is on the same side as the square hole. 
+Install K1 and K2. Orient such that the bar on the relay is on the same side as the square hole. The 2 relays will be oriented opposite of each other. 
 
 Install P2, P3 and P4. 
 
+Install VR1 - bias potentiometer, with the screw oriented nearest T3. This is a 25 turn potentiometer. Use a screwdriver and rotate the screw clockwise until you hear some faint clicking. The bias will be set later.
 
+Install the BNC connector. You may need more wattage to solder the heavy posts. Be careful to not heat it too much or you will melt the interior white insulator.
 
 ## Wind Toroids and Install
+
+Wind L10, the FT43-37 black toroid with 11 turns of #26 wire. A turn is one pass thru the hole. Scrape off the ends and tin them. Install the toroid erect in the L10 position. 
+
+Wind 2 T37-6 yellow toroids with 9 turns of #26 per the Band Configuration spreadsheet. Scrape and Tin. Install in positions L9 and L11 in an erect orientation. 
+
+Wind the 8 band filter toroids, per the directions in the Ban Configuration spreadsheet, noting that the lower bands use T37-2 red toroids vs. the 37-6 yellow toroids. Scrape and Tin. Install.
+
+Cut 3 inches of Rg-316 or RG-174 coax. Split 3/4 in of each end such that there is a 1.5 in center section of uncut coax. Separate the braid from the center, orienting the braids 180 degrees on opposite sides. Bend the coax in the middle and insert into the BN43-202 binocular toroid. Align such that the braid and center of one side goes into the corresponding holes on the top of the board - braid in large hole, center in small hole. Do the same with the other side. Solder. Be careful that some whiskers of the braid do not short out with the center conductor. See picture below. 
+
+## Transistor and Heatsink install
+
+Holding the transistor with the tab down flat on a table, bend the pins up by 90 degrees. Bend on the wide part, not the narrow part, allowing about 3/6 of the tab to be flat before the bend. See picture below. 
+
+Place some heatsink compound on the transistor tab.
+
+Take the board and install the transistor under the board, oriented so the tab is visible in the large hole. Mount 2 of the corners on the heasink, on opposite corners. Use the short screw and mount the transistor on the heat sink. Only then can you solder the transistor pins. Install the other 2 corner screws.
 
 ## Filter configuration in PowerSDR
 
@@ -69,3 +89,17 @@ Filters are selected using the J16 screen in PowerSDR. You have to place a 1 in 
 <<< insert J16 image here. 
 
 ## Filter configuration in QtRadio
+
+QtRadio needs to be recompiled to allow for J16 filter switching. Contact AC9HY for more info. 
+
+## Testing the board
+
+Remove the basic frontend board if present. Plug the board into the hermes lite PCI-E connector. Attach an antenna to the BNC connector. Place a jumper on P2. (On my board, I saw excessive noise on the panadapter with P2 open).
+
+Attach the 12V power to P4. Pay close attention to orientation of +12. Put an ammeter on the 12v power. 
+
+Power up the Hermes and the PA. The green LED should light. Note the amount of power being used. It should be minimal. A few milliamps. If not, shut off and look for power shorts. 
+
+Launch PowerSDR and start it. You should see signals on the bands you selected for the build. When tuning to the lower band pair, you should see the yellow LED light. 
+
+To set the bias, install a dummy load on the BNC. You may also install a RF power meter if desired. Go into setup and select the transmit screen. On the left is a box to set tun to drive power. Select that option.  Press Tun on the PowerSDR screen and the red PTT light should illuminate. Rotate the VR1 screw counter clockwise until the current rises by 300-350ma. Shut off Tun. Set the drive slider to 100. Press Tun and observe the power output. Depending on voltage used (12 or 13.8) you should see around 5-8 watts of power.
