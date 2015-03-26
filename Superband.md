@@ -128,4 +128,4 @@ Press Tun on the PowerSDR screen and the red PTT light should illuminate. Rotate
 
 Have fun on the bands!
 
-BTW, on my config, I intend to power the whole radio with 12V off of the PA, using the 12V fed from the PA to the Hermes Lite. I will take that 12V out to a converter, where I will derive 5V and 3.3V to power the other 2 rails. I plan to use Dave Miller's converter for now, but we are working on a different converter that will be available shortly.
+BTW, on my config, I intend to power the whole radio with 13.8V off of the PA, using the 13.8 fed from the PA to the Hermes Lite 12v output. Hermes Lite does not use 12v, it is just a pass-thru. I will take that voltage out to a converter, where I will derive 5V and 3.3V to power the other 2 rails. I plan to use Dave Miller's converter for now, but we are working on a different converter that will be available shortly.
