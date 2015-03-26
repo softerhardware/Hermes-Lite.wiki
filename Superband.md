@@ -8,6 +8,8 @@ The bom name is bom-superband v1.2.xls. The file named Band Configuration V1.2.x
 
 I tried to be consistent in numbering of the per band values assuming they will be grouped as 160,80/75; 60/40,30/20 and 17/15,12/10. This makes it easier to install on the board. However, there is no reason you cannot make a 30/20, 17/15, for instance, you will just have to translate the filter positions accordingly. 
 
+## Heat Sink Preparation
+
 My heat sink is a 60x60 sink with a 10mm height bought on ebay. Position the board on the heatsink and mark each hole. Use a center punch to mark the hole center. Use a #43 drill to drill 5 holes. Tap the holes with a 4-40 tap. Be slow and careful to not break the tap in the hole. I use WD-40 to lubricate the tap. You need to have around 1/8 to 1/4 in of the hole tapped. You could also use self tapping screws of appropriate size. The 4 corners use a 1/2in 4-40 screw and the center uses a 1/4in 4-40 screw. The corners also use a 1/4in nylon standoff of appropriate size. 
 
 ## Place Top of Board SMT components
