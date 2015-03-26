@@ -12,7 +12,11 @@ I tried to be consistent in numbering of the per band values assuming they will 
 
 My heat sink is a 60x60 sink with a 10mm height bought on ebay. Position the board with the top up on the heatsink and mark each hole. Use a center punch to mark the hole center. Use a #43 drill to drill 5 holes. Tap the holes with a 4-40 tap. Be slow and careful to not break the tap in the hole. I use WD-40 to lubricate the tap. You need to have around 1/8 to 1/4 in of the hole tapped. You could also use self tapping screws of appropriate size. The 4 corners use a 1/2in 4-40 screw and the center uses a 1/4in 4-40 screw. The corners also use a 1/4in nylon standoff of appropriate size. 
 
+This picture is the board with the top up positioned on the heat sink and what it looks like after marking.
+
 ![Heatsink](pictures/Heatsink-marked.JPG)
+
+This picture is a drilled and tapped board and what it looks like with the screws and standoffs.
 
 ![Heatsink](pictures/Heatsink-drilled-tapped.JPG)
 
@@ -109,6 +113,8 @@ QtRadio needs to be recompiled to allow for J16 filter switching. Contact AC9HY 
 ## Testing the board
 
 Remove the basic frontend board if present. Plug the board into the hermes lite PCI-E connector. Attach an antenna to the BNC connector. Place a jumper on P2. (On my board, I saw excessive noise on the panadapter with P2 open).
+
+![Board](pictures/Superband-finished.JPG)
 
 Attach the 12V power to P4. Pay close attention to orientation of +12. Put an ammeter on the 12v power. 
 
