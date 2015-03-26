@@ -10,7 +10,7 @@ I tried to be consistent in numbering of the per band values assuming they will 
 
 ## Heat Sink Preparation
 
-My heat sink is a 60x60 sink with a 10mm height bought on ebay. Position the board on the heatsink and mark each hole. Use a center punch to mark the hole center. Use a #43 drill to drill 5 holes. Tap the holes with a 4-40 tap. Be slow and careful to not break the tap in the hole. I use WD-40 to lubricate the tap. You need to have around 1/8 to 1/4 in of the hole tapped. You could also use self tapping screws of appropriate size. The 4 corners use a 1/2in 4-40 screw and the center uses a 1/4in 4-40 screw. The corners also use a 1/4in nylon standoff of appropriate size. 
+My heat sink is a 60x60 sink with a 10mm height bought on ebay. Position the board with the top up on the heatsink and mark each hole. Use a center punch to mark the hole center. Use a #43 drill to drill 5 holes. Tap the holes with a 4-40 tap. Be slow and careful to not break the tap in the hole. I use WD-40 to lubricate the tap. You need to have around 1/8 to 1/4 in of the hole tapped. You could also use self tapping screws of appropriate size. The 4 corners use a 1/2in 4-40 screw and the center uses a 1/4in 4-40 screw. The corners also use a 1/4in nylon standoff of appropriate size. 
 
 ## Place Top of Board SMT components
 
@@ -60,7 +60,7 @@ Wind T3 with 6 turns of #32 wire for the primary, and 4 turns bifilar for the se
 
 Install K1 and K2. Orient such that the bar on the relay is on the same side as the square hole. The 2 relays will be oriented opposite of each other. 
 
-Install P2, P3 and P4. 
+Install P2, P3 and P4. P2 can be replaced by a wire jumper if you intend to always have the antenna grounded.
 
 Install VR1 - bias potentiometer, with the screw oriented nearest T3. This is a 25 turn potentiometer. Use a screwdriver and rotate the screw clockwise until you hear some faint clicking. The bias will be set later.
 
@@ -82,7 +82,7 @@ Holding the transistor with the tab down flat on a table, bend the pins up by 90
 
 Place some heatsink compound on the transistor tab.
 
-Take the board and install the transistor under the board, oriented so the tab is visible in the large hole. Mount 2 of the corners on the heasink, on opposite corners. Use the short screw and mount the transistor on the heat sink. Only then can you solder the transistor pins. Install the other 2 corner screws.
+Take the board and install the transistor under the board, oriented so the tab is visible in the large hole. Mount 2 of the corners on the heasink, on opposite corners. Use the short screw and mount the transistor on the heat sink and tighten. Only then can you solder the transistor pins. Install the other 2 corner screws.
 
 ## Filter configuration in PowerSDR
 
@@ -104,4 +104,8 @@ Power up the Hermes and the PA. The green LED should light. Note the amount of p
 
 Launch PowerSDR and start it. You should see signals on the bands you selected for the build. When tuning to the lower band pair, you should see the yellow LED light. 
 
-To set the bias, install a dummy load on the BNC. You may also install a RF power meter if desired. Go into setup and select the transmit screen. On the left is a box to set tun to drive power. Select that option.  Press Tun on the PowerSDR screen and the red PTT light should illuminate. Rotate the VR1 screw counter clockwise until the current rises by 300-350ma. Shut off Tun. Set the drive slider to 100. Press Tun and observe the power output. Depending on voltage used (12 or 13.8) you should see around 5-8 watts of power.
+To set the bias, install a dummy load on the BNC. You may also install a RF power meter if desired. Go into setup and select the transmit screen. On the left is a box to set tun to drive power. Select that option. Press apply then close the setup dialog.
+
+Press Tun on the PowerSDR screen and the red PTT light should illuminate. Rotate the VR1 screw counter clockwise until the current rises by 300-350ma. This may take 15 to 20 turns. Shut off Tun. Set the drive slider to 100. Press Tun and observe the power output. Depending on voltage used (12 or 13.8) you should see around 5-8 watts of power.
+
+Have fun on the bands!
