@@ -118,7 +118,7 @@ Remove the basic frontend board if present. Plug the board into the hermes lite 
 
 Attach the 12V power to P4. Pay close attention to orientation of +12. Put an ammeter on the 12v power. 
 
-Power up the Hermes and the PA. The green LED should light. Note the amount of power being used. It should be minimal. A few milliamps. If not, shut off and look for power shorts. 
+Power up the Hermes and the PA. The green LED should light. Note the amount of power being used. It should be minimal. A few milliamps. If not, shut off and look for power shorts. Would be a really good idea to put a fuse of around 2A on the power line.
 
 Launch PowerSDR and start it. You should see signals on the bands you selected for the build. When tuning to the lower band pair, you should see the yellow LED light. 
 
@@ -127,3 +127,5 @@ To set the bias, install a dummy load on the BNC. You may also install a RF powe
 Press Tun on the PowerSDR screen and the red PTT light should illuminate. Rotate the VR1 screw counter clockwise until the current rises by 300-350ma. This may take 15 to 20 turns. Shut off Tun. Set the drive slider to 100. Press Tun and observe the power output. Depending on voltage used (12 or 13.8) you should see around 5-8 watts of power.
 
 Have fun on the bands!
+
+BTW, on my config, I intend to power the whole radio with 12V off of the PA, using the 12V fed from the PA to the Hermes Lite. I will take that 12V out to a converter, where I will derive 5V and 3.3V to power the other 2 rails. I plan to use Dave Miller's converter for now, but we are working on a different converter that will be available shortly.
