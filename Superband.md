@@ -28,9 +28,37 @@ Place U2, the LTV827 Opto-isolator. Note that the small o on the silkscreen is p
 
 Place 0.1uF capacitors C1,C2,C3,C4,C12,C15,C16,C19,C20,C26,C29,C30,C31. 
 
+Place R1 - 270, R4 - 0, R5 - 6.8, R6 - 10k, R7 - 270, R9 - 4.99k, R11 - 0, R14 - 4.99k
+
+Do not place R10 or R12. DNI denotes Do Not Install. These are placeholders for an attenuator if needed later. 
+
+Place FB1, the ferite bead.
+
+Place C7 - 47uf Tantalum, C22 - 10uF Tantalum with bar oriented to plus sign on silkscreen.
+
+Place C21 - 4700pf capacitor.
+
+Place C18 and C24 - 150pf capacitor. 
+
+Place C23 - 270pf capacitor.
+
+Place C5, C6, C8, C9, C10, C11, C13, C14 according to the selected bands per the chart in the Band Configuration spreadsheet. For stacked values, solder one of the capacitors first, then position the second one on top, and touch each side with the soldering iron, spreading the solder up to the second capacitor.
+
 ## Wind Transformers and Install
 
+Wind T1 using a BN-61-2402 with 4 turns bifilar #32 wire. separate the primary from the secondary and use an ohm meter to determine primary from secondary. Place the primary in holes 1 and 2 and the secondary in holes 3 and 4. Hole one is the square one and hole 2 is clockwise from hole 1 looking from the top. Hole 2 is next to the BNC connector position. 
+
+Wind T2 with 4 turns of #32 wire for the primary, and 6 turns bifilar for the secondaries. Separate them out in 3 pair groups, with primary as one, one of the secondaries in the middle and the other secondary on the other side. Place the transformer in the T2 position with the primary in hole 1 and 2. Hole 1 is the square hole and hole 2 is to the left (see picture below). Place the secondary pairs in corresponding next holes. See the Basic Frontend build instructions for more details. 
+
+Wind T3 with 6 turns of #32 wire for the primary, and 4 turns bifilar for the secondaries. Separate them out in 3 pair groups, with primary as one pair, one of the secondaries in the middle pair and the other secondary on the other side. Place the transformer in the T3 position with the primary in hole 1 and 2, the secondaries in corresponding next holes. See the Basic Frontend build instructions for more details.  
+
 ## Place Top of Board Thru Hole Components
+
+Install K1 and K2. Orient such that the bar on the relay is on the same side as the square hole. 
+
+Install P2, P3 and P4. 
+
+
 
 ## Wind Toroids and Install
 
