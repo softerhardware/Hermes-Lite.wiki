@@ -104,7 +104,7 @@ Take the board and install the transistor under the board, oriented so the tab i
 
 Filters are selected using the J16 screen in PowerSDR. You have to place a 1 in the 5 column to turn on band 1.  Thus, here is the screen with all of the bands configured. 
 
-![PowerSDR J16](pictures/Mega-Super-J16.jpg) 
+![PowerSDR J16](pictures/Mega-Super-j16.jpg) 
 
 ## Filter configuration in QtRadio
 
@@ -122,9 +122,9 @@ Power up the Hermes and the PA. The green LED should light. Note the amount of p
 
 Launch PowerSDR and start it. You should see signals on the bands you selected for the build. When tuning to the lower band pair, you should see the yellow LED light. 
 
-To set the bias, install a dummy load on the BNC. You may also install a RF power meter if desired. Go into setup and select the transmit screen. On the left is a box to set tun to drive power. Select that option. Press apply then close the setup dialog.
+To set the bias, install a dummy load on the BNC. You may also install a RF power meter in-line if desired. Go into SETUP and select the transmit screen. On the left is a box to set tun to drive power. Select that option. Press apply then close the setup dialog.
 
-Press Tun on the PowerSDR screen and the red PTT light should illuminate. Rotate the VR1 screw counter clockwise until the current rises by 300-350ma. This may take 15 to 20 turns. Shut off Tun. Set the drive slider to 100. Press Tun and observe the power output. Depending on voltage used (12 or 13.8) you should see around 5-8 watts of power.
+Set Drive to 0. Press Tun on the PowerSDR screen and the red PTT light should illuminate. Rotate the VR1 screw counter clockwise until the current rises by 300-350ma. This may take 15 to 20 turns. Shut off Tun. Set the drive slider to 100. Press Tun and observe the power output. Depending on voltage used (12 or 13.8) you should see around 5-8 watts of power.
 
 Have fun on the bands!
 
