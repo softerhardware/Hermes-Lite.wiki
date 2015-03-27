@@ -18,11 +18,11 @@ This picture is the board with the top up positioned on the heat sink and what i
 
 This picture is a drilled and tapped board and what it looks like with the screws and standoffs.
 
-![Heatsink](pictures/Heatsink-drilled-tapped.JPG)
+![Heatsink](pictures/Heatsink-drilled-tapped.jpg)
 
 ## Place Top of Board SMT components
 
-![Board](pictures/Superband-Top.JPG)
+![Board](pictures/Superband-Top.jpg)
 
 Place R2 - 270 ohm, R3,R13 - 4.99k ohm and R8 - 10k ohm resistors. 
 
@@ -40,7 +40,7 @@ Place U2, the LTV827 Opto-isolator. Note that the small o on the silkscreen is p
 
 ## Place Bottom of Board SMT components
 
-![Board](pictures/Superband-Bottom.JPG)
+![Board](pictures/Superband-Bottom.jpg)
 
 Place 0.1uF capacitors C1,C2,C3,C4,C12,C15,C16,C19,C20,C26,C29,C30,C31. 
 
@@ -62,7 +62,7 @@ Place C5, C6, C8, C9, C10, C11, C13, C14 according to the selected bands per the
 
 ## Wind Transformers and Install
 
-![Board](pictures/Superband-Top-XFMR.JPG)
+![Board](pictures/Superband-Top-XFMR.jpg)
 
 Wind T1 using a BN-61-2402 with 4 turns bifilar #32 wire. separate the primary from the secondary and use an ohm meter to determine primary from secondary. Place the primary in holes 1 and 2 and the secondary in holes 3 and 4. Hole one is the square one and hole 2 is clockwise from hole 1 looking from the top. Hole 2 is next to the BNC connector position. 
 
@@ -90,7 +90,7 @@ Wind the 8 band filter toroids, per the directions in the Ban Configuration spre
 
 Cut 3 inches of Rg-316 or RG-174 coax. Split 3/4 in of each end such that there is a 1.5 in center section of uncut coax. Separate the braid from the center, orienting the braids 180 degrees on opposite sides. Bend the coax in the middle and insert into the BN43-202 binocular toroid. Align such that the braid and center of one side goes into the corresponding holes on the top of the board - braid in large hole, center in small hole. Do the same with the other side. Solder. Be careful that some whiskers of the braid do not short out with the center conductor. See picture below. 
 
-![Board](pictures/Superband-T4.JPG)
+![Board](pictures/Superband-T4.jpg)
 
 ## Transistor and Heatsink install
 
@@ -104,7 +104,7 @@ Take the board and install the transistor under the board, oriented so the tab i
 
 Filters are selected using the J16 screen in PowerSDR. You have to place a 1 in the 5 column to turn on band 1.  Thus, here is the screen with all of the bands configured. 
 
-![PowerSDR J16](pictures/Mega-Super-J16.JPG) 
+![PowerSDR J16](pictures/Mega-Super-J16.jpg) 
 
 ## Filter configuration in QtRadio
 
@@ -114,7 +114,7 @@ QtRadio needs to be recompiled to allow for J16 filter switching. Contact AC9HY 
 
 Remove the basic frontend board if present. Plug the board into the hermes lite PCI-E connector. Attach an antenna to the BNC connector. Place a jumper on P2. (On my board, I saw excessive noise on the panadapter with P2 open).
 
-![Board](pictures/Superband-finished.JPG)
+![Board](pictures/Superband-finished.jpg)
 
 Attach the 12V power to P4. Pay close attention to orientation of +12. Put an ammeter on the 12v power. 
 
@@ -128,4 +128,4 @@ Press Tun on the PowerSDR screen and the red PTT light should illuminate. Rotate
 
 Have fun on the bands!
 
-BTW, on my config, I intend to power the whole radio with 13.8V off of the PA, using the 13.8 fed from the PA to the Hermes Lite 12v output. Hermes Lite does not use 12v, it is just a pass-thru. I will take that voltage out to a converter, where I will derive 5V and 3.3V to power the other 2 rails. I plan to use Dave Miller's converter for now, but we are working on a different converter that will be available shortly.
+Note: On my station, I intend to power the whole radio with 13.8V through of the PA power connector, using the 13.8 fed through the PA across the PCI-E connector to the Hermes Lite 12v output pins. Hermes Lite does not use 12v, it is just a pass-thru. I will take that power out to a converter, where I will derive 5V and 3.3V to power the other 2 rails and feed it back correspondingly. I plan to use Dave Miller's converter for now, but we are working on a different converter that will be available shortly. If this is the way you have connected the station, the bias setting will have to account for the 5V and 3.3V loads.
