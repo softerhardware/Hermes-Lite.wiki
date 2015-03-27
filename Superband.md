@@ -104,7 +104,7 @@ Take the board and install the transistor under the board, oriented so the tab i
 
 Filters are selected using the J16 screen in PowerSDR. You have to place a 1 in the 5 column to turn on band 1.  Thus, here is the screen with all of the bands configured. 
 
-![PowerSDR J16](pictures/Mega-Super-j16.jpg) 
+![PowerSDR J16](pictures/mega-super-j16.jpg) 
 
 ## Filter configuration in QtRadio
 
