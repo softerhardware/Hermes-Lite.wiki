@@ -102,7 +102,9 @@ Take the board and install the transistor under the board, oriented so the tab i
 
 ## Filter configuration in PowerSDR
 
-Filters are selected using the J16 screen in PowerSDR. You have to place a 1 in the 5 column to turn on band 1.  Thus, here is the screen with all of the bands configured. 
+Filters are selected using the J16 screen in PowerSDR. You have to place a 1 in the 5 column to turn on band 1.  The same data needs to be in both the receive and transmit sections. Thus, here is the screen with all of the bands configured for receive. I should have also taken the screenshot with the transmit section filled it. I will correct this screenshot shortly. 
+
+The data in columns 1 thru 4 is not needed for this amp.
 
 ![PowerSDR J16](pictures/mega-super-j16.jpg) 
 
