@@ -14,7 +14,7 @@ My heat sink is a 60x60 sink with a 10mm height bought on ebay. Position the boa
 
 This picture is the board with the top up positioned on the heat sink and what it looks like after marking.
 
-![Heatsink](pictures/Heatsink-marked.JPG)
+![Heatsink](pictures/Heatsink-marked.jpg)
 
 This picture is a drilled and tapped board and what it looks like with the screws and standoffs.
 
