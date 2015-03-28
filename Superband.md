@@ -98,7 +98,7 @@ Holding the transistor with the tab side down flat on a table, bend the pins up 
 
 Place some heatsink compound on the transistor tab.
 
-Take the board and insert the transistor under the board, oriented so the tab is visible in the large hole, and position it over the heatsink with the 4 corners aligned, and the middle hole visible thru the tab. Mount 2 of the corners on the heatsink, on opposite corners, using the 1/2in 4-40 screws and 1/4in spacers, leave loose. Use the short screw and mount the transistor on the heat sink and tighten. You may need to align the hole with the tab with a toothpick or scribe. Then can you solder the transistor pins. Install the other 2 corner screws and tighten all 4 screws.
+Take the board and insert the transistor under the board, oriented so the tab is visible in the large hole, and position it over the heatsink with the 4 corners aligned, and the middle hole visible thru the tab. Mount 2 of the corners on the heatsink, on opposite corners, using the 1/2in 4-40 screws and 1/4in spacers, leave loose. Use the short screw and mount the transistor on the heat sink and tighten. You may need to align the hole with the tab with a toothpick or scribe. Install the other 2 corner screws and tighten all 4 screws. You can now solder the transistor pins and trim.
 
 ## Filter configuration in PowerSDR
 
