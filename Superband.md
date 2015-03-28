@@ -6,7 +6,9 @@ The BOM is on my github fork under the Softrock branch - https://github.com/AC9H
 
 The bom name is bom-superband v1.2.xls. The file named Band Configuration V1.2.xls contains the per band inductor winding instructions as well as the per band capacitor values. 
 
-I tried to be consistent in numbering of the per band values assuming they will be grouped as 160,80/75; 60/40,30/20 and 17/15,12/10. This makes it easier to install on the board. However, there is no reason you cannot make a 30/20, 17/15, for instance, you will just have to translate the filter positions accordingly. 
+I tried to be consistent in numbering of the per band values assuming they will be grouped as 160,80/75; 60/40,30/20 and 17/15,12/10. This makes it easier to install on the board. However, there is no reason you cannot make a 30/20, 17/15, for instance, you will just have to translate the filter positions accordingly.
+
+Note: I will use 12V and 13.8V interchangeably, and am speaking of the same power line.  
 
 ## Heat Sink Preparation
 
