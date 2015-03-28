@@ -94,11 +94,11 @@ Cut 3 inches of Rg-316 or RG-174 coax. Split 3/4 in of each end such that there 
 
 ## Transistor and Heatsink install
 
-Holding the transistor with the tab down flat on a table, bend the pins up by 90 degrees. Bend on the wide part, not the narrow part, allowing about 3/6 of the tab to be flat before the bend. See picture below. 
+Holding the transistor with the tab side down flat on a table, bend the pins up by 45 degrees. Bend on the wide part, not the narrow part, allowing about 1/2 of the wide part to be flat before the bend. See picture below. 
 
 Place some heatsink compound on the transistor tab.
 
-Take the board and install the transistor under the board, oriented so the tab is visible in the large hole. Mount 2 of the corners on the heasink, on opposite corners. Use the short screw and mount the transistor on the heat sink and tighten. Only then can you solder the transistor pins. Install the other 2 corner screws.
+Take the board and insert the transistor under the board, oriented so the tab is visible in the large hole, and position it over the heatsink with the 4 corners aligned, and the middle hole visible thru the tab. Mount 2 of the corners on the heatsink, on opposite corners, using the 1/2in 4-40 screws and 1/4in spacers, leave loose. Use the short screw and mount the transistor on the heat sink and tighten. You may need to align the hole with the tab with a toothpick or scribe. Then can you solder the transistor pins. Install the other 2 corner screws and tighten all 4 screws.
 
 ## Filter configuration in PowerSDR
 
@@ -126,8 +126,12 @@ Launch PowerSDR and start it. You should see signals on the bands you selected f
 
 To set the bias, install a dummy load on the BNC. You may also install a RF power meter in-line if desired. Go into SETUP and select the transmit screen. On the left is a box to set tun to drive power. Select that option. Press apply then close the setup dialog.
 
-Set Drive to 0. Press Tun on the PowerSDR screen and the red PTT light should illuminate. Rotate the VR1 screw counter clockwise until the current rises by 300-350ma. This may take 15 to 20 turns. Shut off Tun. Set the drive slider to 100. Press Tun and observe the power output. Depending on voltage used (12 or 13.8) you should see around 5-8 watts of power.
+To set the bias, no signal should be present. Set Drive to 0 on the main PowerSDR screen. By setting drive to zero, we should only be turning on PTT but not actually driving the amp with RF.  Press Tun on the PowerSDR screen and the red PTT light should illuminate. You should see minimal increase in current and no indication on the RF power meter if installed. If a noticeable change in current and/or RF power is indicated, resolve it, do not set the bias if signal is being send to the amp. 
+
+Rotate the VR1 screw counter clockwise until the current rises by 300-350ma. This may take 15 to 20 turns. Shut off Tun. Set the drive slider to 100. Press Tun and observe the power output. Depending on voltage used (12 or 13.8) you should see around 5-8 watts of power.
 
 Have fun on the bands!
 
-Note: On my station, I intend to power the whole radio with 13.8V through of the PA power connector, using the 13.8 fed through the PA across the PCI-E connector to the Hermes Lite 12v output pins. Hermes Lite does not use 12v, it is just a pass-thru. I will take that power out to a converter, where I will derive 5V and 3.3V to power the other 2 rails and feed it back correspondingly. I plan to use Dave Miller's converter for now, but we are working on a different converter that will be available shortly. If this is the way you have connected the station, the bias setting will have to account for the 5V and 3.3V loads.
+Note: On my station, I will power both the PA and the Hermes Lite from the same 13.8V feed. The 13.8V going to the Hermes Lite will connect to a power converter, then the outputs will feed 5V and 3.3V to the board. No 12v connection is needed. I plan to use Dave Miller's converter for now, but we are working on a different converter that will be available shortly. 
+
+Since the bias is set with a 5V regulator, there should be no need to re-bias if changing between 12V and 13.8V.
