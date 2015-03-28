@@ -118,9 +118,11 @@ Remove the basic frontend board if present. Plug the board into the hermes lite 
 
 ![Board](pictures/Superband-finished.jpg)
 
-Attach the 12V power to P4. Pay close attention to orientation of +12. Put an ammeter on the 12v power. 
+Note: This picture is of the v1.1 board, and has a few extra wire workarounds that are corrected in the v1.2 board (power feed and Ext PTT). 
 
-Power up the Hermes and the PA. The green LED should light. Note the amount of power being used. It should be minimal. A few milliamps. If not, shut off and look for power shorts. Would be a really good idea to put a fuse of around 2A on the power line.
+Build a 2 pin female molex power connector and attach to your 12 or 13.8V power source. Attach the 12V power to P4. Pay close attention to orientation of +12. Put an ammeter in line of the +12v power line. Set the meter to allow up to 2 Amps. 
+
+Power up the Hermes and the PA. The green LED should light. Note the amount of power being used. It should be minimal. Around 10 milliamps. If not, shut off and look for power shorts. Would be a really good idea to put a fuse of around 2A on the power line.
 
 Launch PowerSDR and start it. You should see signals on the bands you selected for the build. When tuning to the lower band pair, you should see the yellow LED light. 
 
