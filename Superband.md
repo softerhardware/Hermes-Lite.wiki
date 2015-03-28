@@ -86,7 +86,7 @@ Wind L10, the FT43-37 black toroid with 11 turns of #26 wire. A turn is one pass
 
 Wind 2 T37-6 yellow toroids with 9 turns of #26 per the Band Configuration spreadsheet. Scrape and Tin. Install in positions L9 and L11 in an erect orientation. 
 
-Wind the 8 band filter toroids, per the directions in the Ban Configuration spreadsheet, noting that the lower bands use T37-2 red toroids vs. the 37-6 yellow toroids. Scrape and Tin. Install.
+Wind the 8 band filter toroids, per the directions in the Band Configuration spreadsheet, noting that the lower bands use T37-2 red toroids vs. the 37-6 yellow toroids. Scrape and Tin. Install.
 
 Cut 3 inches of Rg-316 or RG-174 coax. Split 3/4 in of each end such that there is a 1.5 in center section of uncut coax. Separate the braid from the center, orienting the braids 180 degrees on opposite sides. Bend the coax in the middle and insert into the BN43-202 binocular toroid. Align such that the braid and center of one side goes into the corresponding holes on the top of the board - braid in large hole, center in small hole. Do the same with the other side. Solder. Be careful that some whiskers of the braid do not short out with the center conductor. See picture below. 
 
