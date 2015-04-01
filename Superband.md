@@ -98,6 +98,8 @@ Cut 3 inches of Rg-316 or RG-174 coax. Split 3/4 in of each end such that there 
 
 Holding the transistor with the tab side down flat on a table, bend the pins up by 45 degrees. Bend on the wide part, not the narrow part, allowing about 1/2 of the wide part to be flat before the bend. See picture below. 
 
+![Board](pictures/Superband-trans-bend.jpg)
+
 Place some heatsink compound on the transistor tab.
 
 Take the board and insert the transistor under the board, oriented so the tab is visible in the large hole, and position it over the heatsink with the 4 corners aligned, and the middle hole visible thru the tab. Mount 2 of the corners on the heatsink, on opposite corners, using the 1/2in 4-40 screws and 1/4in spacers, leave loose. Use the short screw and mount the transistor on the heat sink and tighten. You may need to align the hole with the tab with a toothpick or scribe. Install the other 2 corner screws and tighten all 4 screws. You can now solder the transistor pins and trim.
