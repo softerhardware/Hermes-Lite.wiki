@@ -106,6 +106,8 @@ Align such that the braid and center of one side goes into the corresponding hol
 
 ![Board](pictures/Superband-T4.jpg)
 
+You can stick the binocular down on the board in the marked square if you like. I suggest a dot of hot melt glue. I usually just leave it standing, lazy I guess ... hihi 
+
 ## Transistor and Heatsink install
 
 Holding the transistor with the tab side down flat on a table, bend the pins up by 45 degrees. Bend on the wide part, not the narrow part, allowing about 1/2 of the wide part to be flat before the bend, as shown. 
@@ -146,8 +148,10 @@ To set the bias, no signal should be present. Set Drive to 0 on the main PowerSD
 
 Rotate the VR1 screw counter clockwise until the current rises by 300-350ma. This may take 15 to 20 turns. Shut off Tun. Set the drive slider to 100. Press Tun and observe the power output. Depending on voltage used (12 or 13.8) you should see around 5-8 watts of power.
 
-Have fun on the bands!
-
 Note: On my station, I will power both the PA and the Hermes Lite from the same 13.8V feed. The 13.8V going to the Hermes Lite will connect to a power converter, then the outputs will feed 5V and 3.3V to the board. No 12v connection is needed. I plan to use Dave Miller's converter for now, but we are working on a different converter that will be available shortly. 
 
 Since the bias is set with a 5V regulator, there should be no need to re-bias if changing between 12V and 13.8V.
+
+Have fun on the bands!  
+
+73s, AC9HY
