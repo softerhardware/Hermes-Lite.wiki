@@ -90,7 +90,19 @@ Wind 2 T37-6 yellow toroids with 9 turns of #26 per the Band Configuration sprea
 
 Wind the 8 band filter toroids, per the directions in the Band Configuration spreadsheet, noting that the lower bands use T37-2 red toroids vs. the 37-6 yellow toroids. Scrape and Tin. Install.
 
-Cut 3 inches of Rg-316 or RG-174 coax. Split 3/4 in of each end such that there is a 1.5 in center section of uncut coax. Separate the braid from the center, orienting the braids 180 degrees on opposite sides. Bend the coax in the middle and insert into the BN43-202 binocular toroid. Align such that the braid and center of one side goes into the corresponding holes on the top of the board - braid in large hole, center in small hole. Do the same with the other side. Solder. Be careful that some whiskers of the braid do not short out with the center conductor. See picture below. 
+Cut 3 inches of Rg-316 or RG-174 coax. Split 3/4 in of each end such that there is a 1.5 in center section of uncut coax as shown. Separate the braid from the center, orienting the braids 180 degrees on opposite sides.
+
+![Board](pictures/Superband-T4-coax1.jpg)
+
+Bend the coax in the middle as shown. 
+
+![Board](pictures/Superband-T4-coax2.jpg)
+
+Insert into the BN43-202 binocular toroid. 
+
+![Board](pictures/Superband-T4-inserted.jpg)
+
+Align such that the braid and center of one side goes into the corresponding holes on the top of the board - braid in large hole, center in small hole. Do the same with the other side. Solder. Be careful that some whiskers of the braid do not short out with the center conductor. See picture below. 
 
 ![Board](pictures/Superband-T4.jpg)
 
@@ -110,7 +122,7 @@ Filters are selected using the J16 screen in PowerSDR. You have to place a 1 in 
 
 The data in columns 1 thru 4 is not needed for this amp.
 
-![PowerSDR J16](pictures/mega-super-j16.jpg) 
+![PowerSDR J16](pictures/super-j16.jpg) 
 
 ## Filter configuration in QtRadio
 
