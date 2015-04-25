@@ -148,7 +148,7 @@ TX Not Working but RX working fine? Checkout procedure using PowerSDR. Verify in
 
 ## TX Power Level
 
-Currently, the TX drive slider is not enabled. Use the VAC level control to adjust the audio input to the Hermes-Lite so that the power output is altered. 
+The TX drive slider is now enabled. Use it to control transmitter drive. 100% gives around 100mW out on the Hermes Lite. 
 
 ## Virtual Audio Cables
 
