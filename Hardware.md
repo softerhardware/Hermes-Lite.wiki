@@ -200,7 +200,7 @@ Remove J8 and J7 if you want to power the Hermes-Lite and BeMicro separately. If
 
 ## Unpopulated
 
-The following components may be unpopulated in a standard Hermes-Lite build but are included in the kit if needed.
+The following components should be left unpopulated in a standard Hermes-Lite build but are included in the kit if needed for later modifications.
 
  * R2 and R3 are termination resistors for the AD9866's balanced RX and TX respectively. 200 Ohm resistors are supplied with the kit.
  * J1 and J2 are 0805 0 Ohm jumpers to experiment with a higher power but linearly degraded TX mode of the AD9866. See the [AD9866 datasheet](http://www.analog.com/en/broadband-products/broadband-codecs/ad9866/products/product.html) for details. 
