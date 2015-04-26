@@ -34,6 +34,8 @@ As seen in the picture, this procedure programs the BeMicro's onboard EPCS16 16 
 
 ## Update Programming
 
+**NOTE: This procedure is no longer supported for SDK and never worked for CV. Use Initial/Rescue programming procedure for all updates to the firmware.**
+
 Once your BeMicro has working Hermes-Lite firmware, it is possible to update the firmware over ethernet using the [HPSDRProgrammer](http://openhpsdr.org/download.php). 
 
  1. Make sure you have the desired firmware in the .rbf format, raw binary file.
