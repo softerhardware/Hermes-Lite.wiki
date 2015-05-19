@@ -26,7 +26,7 @@ Note that there are other members in the BeMicro family. Currently, only the CV 
 
 ### Printed Circuit Boards
 
-When in stock, you can purchase printed circuit board sets from [Tindie](https://www.tindie.com/products/SofterHardware/hermes-lite-sdr-amateur-radio-printed-circuit-board-set-pcb/). These sets are lead free. The smallest board uses is HASL finish and the two larger boards are ENIG finish.
+When in stock, you can purchase printed circuit board sets from [Tindie](https://www.tindie.com/products/SofterHardware/hermes-lite-sdr-amateur-radio-printed-circuit-board-set-pcb/). These sets are lead free. The smallest board uses a HASL finish and the two larger boards are ENIG finish.
 
 ![BoardSet](pictures/IMG_0353.JPG)
 
@@ -57,7 +57,7 @@ A toolset for surface mount rework or jewlery with fine tweezers is helpful. Sea
 
 [Flux](http://www.digikey.com/product-detail/en/SMD291NL/SMD291NL-ND/1160000) and [desoldering braid](http://www.digikey.com/product-detail/en/425/473-1062-ND/949506) is very valuable.
 
-Many hobbyist use modified toaster ovens to do reflow surface mount assembly. If you google "toaster oven" and "surface mount" you will find a wealth of information. It is possible but not required to assembly your Hermes-Lite this way. The challenge is to get the right amount of solder paste on the fine pitched pads. A [laser cut stencil](http://www.elecrow.com/laser-cut-pcb-stencil-without-frame-p-869.html) can help. Early experiences with [thin inexpensive stencils](https://www.oshstencils.com/) showed that these stencils were too thin for the fine pitch of the AD9866 or BeMicro connector.
+Many hobbyist use modified toaster ovens to do reflow surface mount assembly. If you google "toaster oven" and "surface mount" you will find a wealth of information. It is possible but not required to assemble your Hermes-Lite this way. The challenge is to get the right amount of solder paste on the fine pitched pads. A [laser cut stencil](http://www.elecrow.com/laser-cut-pcb-stencil-without-frame-p-869.html) can help. Early experiences with [thin inexpensive stencils](https://www.oshstencils.com/) showed that these stencils were too thin for the fine pitch of the AD9866 or BeMicro connector.
 
 # Hermes-Lite Assembly
 
@@ -122,7 +122,7 @@ At the top of the last picture, you can see two copper wire jumpers. These can b
 
 ## J4 or J3 and J6
 
-At the top of the last picture, you can see the size 0805 0 Ohm resistors used for jumpers. They are in white paper tape with a yellow stripe. At this point, you must decide whether your Hermes-Lite will connect to a BeMicro CV or SDK. These jumpers route clocks to different dedicated clock pins on the CV and SDK. Unfortunately, the CV and SDK do not share all dedicated clock pins. For a BeMicro CV, only J4 must me soldered as shown below.
+At the top of the last picture, you can see the size 0805 0 Ohm resistors used for jumpers. They are in white paper tape with a yellow stripe. At this point, you must decide whether your Hermes-Lite will connect to a BeMicro CV or SDK. These jumpers route clocks to different dedicated clock pins on the CV and SDK. Unfortunately, the CV and SDK do not share all dedicated clock pins. For a BeMicro CV, only J4 must be soldered as shown below.
 
 ![HL385](pictures/IMG_0385.JPG)
 
@@ -182,7 +182,7 @@ To power the Hermes-Lite, you must supply 3.3V. If you are powering the BeMicro 
 
 ### Power Hermes-Lite from BeMicro CV
 
-The BeMicro CV has a 5V barrel connector and onboard switching regulator for 3.3V. This can be used to power both the BeMicro CV and Hermes-Lite as the BeMicro CV is designed to power peripherals via the GPIO expansion headers. Unrotunately, the BeMicro SDK does not supply enough current to power itself and the Hermes-Lite. To power the Hermes-Lite from the BeMicro CV, add J7 as shown below.
+The BeMicro CV has a 5V barrel connector and onboard switching regulator for 3.3V. This can be used to power both the BeMicro CV and Hermes-Lite as the BeMicro CV is designed to power peripherals via the GPIO expansion headers. (Unfortunately, the BeMicro SDK does not supply enough current to power itself and the Hermes-Lite.) To power the Hermes-Lite from the BeMicro CV, add J7 as shown below.
 
 ![HL418](pictures/IMG_0418.JPG)
 
@@ -190,7 +190,7 @@ The BeMicro CV has a 5V barrel connector and onboard switching regulator for 3.3
 
 The Hermes-Lite has through holes for GND, 3.3V, 5V and 12V as seen in the previous picture. You can directly solder wires to these holes. [Anderson powerpole connectors](http://www.google.com/search?q=Anderson+powerpole+connector) or a cut [SATA power Y splitter](http://www.google.com/search?q=SATA+power+Y+splitter) can be used to connect to various power supplies. 
 
-The Hermes-Lite v1.21 supports an edge-mounted 6x2 0.1 inch spaced standard header. You can add a male or female connector for power with this. All connections on the bottom side are GND, and the two pads per voltage can be visually traced on the top side. 
+The Hermes-Lite v1.21 supports an edge-mounted 6x2 0.1 inch spaced standard header. You can add a male or female connector for power with this. All connections on the bottom side are GND, and the two pads per voltage can be visually traced on the top side. See [this project](https://groups.google.com/forum/#!searchin/hermes-lite/power$20supply$20/hermes-lite/zuzSbPytOEM/ugO0FpQNpZcJ) for an example.
 
 When powering the BeMicro from the Hermes-Lite, J8 must be shorted as described in the build process so that the Hermes-Lite 5V is connected to the BeMicro's 5V. **Do not short** J7 which connects the two 3.3V supplies if powering from the Hermes-Lite. The Hermes-Lite will have its own 3.3V and the BeMicro will generate 3.3V from its onboard switching regulator.
 
@@ -225,7 +225,7 @@ For both T1 and T2, the unifilar pair is nearest the BNC connector as shown belo
 
 ![HL430](pictures/IMG_0430.JPG)
 
-The enamel wire included in the kit has insulation that will melt when soldered. Solder the wires before they are trimmed. Once soldered, flex the wire back and forth until it breaks at the solder joint. Reheat the solder joint and apply abrasion to the wire with the tip of the soldering iron. Check with an Ohmmeter that each pair is a short. 
+The enamel wire included in the kit (32 AWG) has insulation that will melt when soldered. Solder the wires before they are trimmed. Once soldered, flex the wire back and forth until it breaks at the solder joint. Reheat the solder joint and apply abrasion to the wire with the tip of the soldering iron. Check with an Ohmmeter that each pair is a short. 
 
 T1 is also wound on a BN-61-2402. Use ~10 inches of the included enamel wire for the 6 turn unifilar winding and 2X6 inches for the 4 turn bifilar winding. 
 
@@ -296,11 +296,11 @@ The WaveShare ethernet board and CN1 (included in kit) are soldered to the swizz
 
 ## No Heartbeat 
 
-No heartbeat LED flashing when the Hermes-Lite is connected to your BeMicro and the firmware is installed indicates that the Hermes-Lite is not supplying a clock to the BeMicro. (When no Hermes-Lite is present, the BeMicro switches to a synthetic clock.) Use an osilliscope or even a voltmeter to check that there is a clock at pin 3 of X1 and the command pad for J3 and J4. A DC voltage of ~1.6V on a voltmeter indicates a reasonable clock. If you do not see a clock, check the soldering of the AD9866 and X1.
+No heartbeat LED flashing when the Hermes-Lite is connected to your BeMicro and the firmware is installed indicates that the Hermes-Lite is not supplying a clock to the BeMicro. (When no Hermes-Lite is present, the BeMicro switches to a synthetic clock.) Use an osilliscope or even a voltmeter to check that there is a clock at pin 3 of X1 and the common pad for J3 and J4. A DC voltage of ~1.6V on a voltmeter indicates a reasonable clock. If you do not see a clock, check the soldering of the AD9866 and X1.
 
 ## No DHCP
 
-If DHCP fails and no static IP is assigned, the Hermes-Lite will default to "IPIPA" and us the address {8'd169, 8'd254, This_MAC[15:0]}. This probably indicates that DHCP on your network is not compatible with the Hermes-Lite. The Hermes-Lite and Hermes usually work well with DHCP. More reports of this problem are needed to determine what the incompatibility is.
+If DHCP fails and no static IP is assigned, the Hermes-Lite will default to "IPIPA" and use the address {8'd169, 8'd254, This_MAC[15:0]}.
 
 
 
