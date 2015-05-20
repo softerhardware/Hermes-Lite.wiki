@@ -6,7 +6,7 @@ The Hermes-Lite project currently uses [Altera's Quartus II Web Edition 14.1](ht
  * You must sign up for a free Altera account to download software. You can download and install multiple versions of Quartus with no worries.
  * A "Combined Files" download works well. If you want to download individual files, be sure to download support for Cyclone V (BeMicro CV) and/or Cyclone IV (BeMicro SDK).
   * If you never intend to compile the firmware, but only intend to program the binary firmware [bitfiles](https://github.com/softerhardware/Hermes-Lite/tree/master/rtl/bitfiles), you can download just the "Programming Software" available from the "Software Selector" near the bottom of [Altera's download page](https://www.altera.com/download/sw/dnl-sw-index.jsp).
- * You must setup Altera's USB programming interface (USB-Blaster) driver. The USB-Blaster hardware is built-in to the BeMicros. For Linux driver setup, good instructions are [here](http://www.fpga-dev.com/altera-usb-blaster-with-ubuntu/) and [here](http://www.altera.com/download/drivers/dri-usb_b-lnx.html). For Windows, the driver install is part of the entire software install.  With newer versions of Windows, you may have to force the driver install.
+ * You must setup Altera's USB programming interface (USB-Blaster) driver. The USB-Blaster hardware is built-in to the BeMicros. For Linux driver setup, good instructions are [here](http://www.fpga-dev.com/altera-usb-blaster-with-ubuntu/) and [here](https://www.altera.com/support/support-resources/download/drivers/dri-usb_b-lnx.html). For Windows, the driver install is part of the entire software install.  With newer versions of Windows, you may have to force the driver install.
   * Go into the Windows device manager 
   * Find the usb device with a warning sign
   * Force it to install the driver. 
@@ -17,13 +17,13 @@ The Hermes-Lite project currently uses [Altera's Quartus II Web Edition 14.1](ht
 
 # BeMicro Programming
 
-## Initial or Rescue Programming
+## Programming
 
-If the your BeMicro's serial EEPROM has not been programmed with any Hermes-Lite firmware, or is corrupted, please follow these instructions.
+If your BeMicro's serial EEPROM has not been programmed with any Hermes-Lite firmware, or is corrupted, please follow these instructions.
 
  1. Make sure you have the desired firmware in the .jic format, JTAG indirect configuration file. You can find .jic files [on github](https://github.com/softerhardware/Hermes-Lite/tree/master/rtl/bitfiles) or you can [create your own](#convert-to-jic).
  1. Connect your BeMicro with **no Hermes-Lite attached** to your computer via USB. 
- 1. Open the Quartus programmer, *Tools->Programmer* and make sure it says "USB-Blaster" via the Hardware Setup button. If it doesn't, click the *Hardware Setup* button and select a USB-Blaster from the "Available hardware items" list. If there are no USB-Blaster available, verify that you have installed the required drivers.
+ 1. Open the Quartus programmer, *Tools->Programmer* and make sure it says "USB-Blaster" by the Hardware Setup button. If it doesn't, click the *Hardware Setup* button and select a USB-Blaster from the "Available hardware items" list. If there are no USB-Blaster available, verify that you have installed the required drivers.
  ![Quartus Programmer](pictures/quartus1.png)
  1. Click *Add File* and select your .jic file to program. You should see a screen similar to the one below.
  1. Check the lower *Program/Configure* checkbox to match what is seen below.
@@ -32,32 +32,9 @@ If the your BeMicro's serial EEPROM has not been programmed with any Hermes-Lite
 
 As seen in the picture, this procedure programs the BeMicro's onboard EPCS16 16 kbit EEPROM indirectly through the FPGA via JTAG. The EEPROM is nonvolatile and will retain the Hermes-Lite firmware after power down. Everytime the BeMicro is powered up, it loads firmware from this EEPROM.
 
-## Update Programming
-
-**NOTE: This procedure is no longer supported for SDK and never worked for CV. Use Initial/Rescue programming procedure for all updates to the firmware.**
-
-Once your BeMicro has working Hermes-Lite firmware, it is possible to update the firmware over ethernet using the [HPSDRProgrammer](http://openhpsdr.org/download.php). 
-
- 1. Make sure you have the desired firmware in the .rbf format, raw binary file.
-You can find .rbf files [on github](https://github.com/softerhardware/Hermes-Lite/tree/master/rtl/bitfiles) or you can [create your own](#compilation).
- 1. Connect to ethernet and power up your BeMicro with or without a Hermes-Lite attached. This works best with a wired ethernet connection.
- 1. Start the HPSDRProgrammer.
- 1. Click the *Discover* button and the program should find your Hermes-Lite on the network as shown below.
- ![HPSDRProgrammer](pictures/hpsdrprogrammer1.png)
- 1. Click the *Browse* button and select your .rbf file to program. 
- 1. Click the *Program* button.
- ![HPSDRProgrammer](pictures/hpsdrprogrammer2.png)
- 1. After a minute or two, it will rediscover your Hermes-Lite. Open *Tools->Status* or click on the box (status) tool to check for success. 
-
-This procedure is also nonvoltile and programs the BeMicro's onboard EPCS16. Please note the following limitations when using the Hermes HPSDRProgrammer with a Hermes-Lite.
-
- 1. This procedure only works with the BeMicro SDK. BeMicro CV users must always use the [Initial or Rescue programming](#initial-or-rescue-programming) procedure until this is fixed.
- 2. You can not program a static IP address from this program yet. You must [edit the RTL](#configuration).
- 3. You must power cycle or reset your Hermes-Lite for this firmware to take effect.
-
 ## Advanced Programming
 
-It is safest to never connect your Hermes-Lite to the BeMicro if the BeMicro is connected to USB. This ensures that only one power supply (USB or Hermes-Lite) is active at a time. The previous two recommended procedures follow this guideline. The following advanced programming procedure is not required for normal use and should only be used if you have a specific need. 
+It is safest to never connect your Hermes-Lite to the BeMicro if the BeMicro is connected to USB. This ensures that only one power supply (USB or Hermes-Lite) is active at a time. The previous recommended procedure follow this guideline. The following advanced programming procedure is not required for normal use and should only be used if you have a specific need. 
 
 It is possible to program the BeMicro's FPGA or EEPROM via USB while the Hermes-Lite is connected. To do this, think through how both the BeMicro and Hermes-Lite will be powered for both 5V and 3.3V. On the Hermes-Lite, J8 is provided to disconnect the BeMicro's 5V from the Hermes-Lite's 5V. This is usually shorted. Also, J7 connects the BeMicro's 3.3V to the Hermes-Lite. This is usually open except if you are powering the Hermes-Lite from the higher current capable BeMicro CV. Finally, J5 is provided on the Hermes-Lite to pull the BeMicro's PWREN# input low. This is usually shorted. On the BeMicro SDK, this disconnects the USB 5V from the main BeMicro 5V and disables the USB blaster. On the BeMicro CV, this has no effect. See the [hardware wiki page](Hardware) for more details.
 
@@ -67,7 +44,7 @@ Please download a copy of the RTL if you plan to compile the RTL. The easiest wa
 
 ## Open the Quartus Project
 
-The Hermes-Lite RTL is organized as a Quartus project. Start Quartus 14.1 and use *File->Open Project* to navigate to and open the `Hermes-Lite/rtl/Hermes_Lite.qpf` project file. Within the Quartus project, variations to target different BeMicro boards (SDK or CV) and Hermes-Lite boards (v0.9 and v1.2) are organized as revisions. Use *Project->Revisions* to open the "Revisions" selection window and *select* and *Set Current* the revision you would like to work on. If you plan to make major changes or use an experimental Hermes-Lite board, you can create your own revision based on one of these provided revisions.
+The Hermes-Lite RTL is organized as a Quartus project. Start Quartus 14.1 and use *File->Open Project* to navigate to and open the `Hermes-Lite/rtl/Hermes_Lite.qpf` project file. Within the Quartus project, variations to target different BeMicro boards, SDK, CV or CVC8. Note that there are two variations of the BeMicro CV and the CVC8 refers to the part number ending in C8 rather than I7. Use *Project->Revisions* to open the "Revisions" selection window and *select* and *Set Current* the revision you would like to work on. If you plan to make major changes or use an experimental Hermes-Lite board, you can create your own revision based on one of these provided revisions.
 
 ![QuartusRevisions](pictures/revisions1.png)
 
@@ -90,7 +67,7 @@ parameter CLK_FREQ = 61440000;
 parameter NR = 2; // number of receivers to implement
 ```
 
-This is where you can change your MAC address (6 hexadecimal values) or specify a fixed IP (4 decimal values). If the IP parameter is set to all zeros as in this default case, the Hermes-Lite will obtain an IP address via DHCP. You can also specify the Hermes-Lite onboard clock frequency. This is to support older versions and should normally be left to 61440000 Hz. Finally, you can specify the number of receivers, currently 1 or 2. One receiver is useful to shorten the compile time if you are building the project frequently during development.
+This is where you can change your MAC address (6 hexadecimal values) or specify a fixed IP (4 decimal values). If the IP parameter is set to all zeros as in this default case, the Hermes-Lite will obtain an IP address via DHCP. You can also specify the Hermes-Lite onboard clock frequency. Set this to either 73728000 or 61440000 Hz depending on the oscillator in your kit. 73728000 is the preferred oscillator frequency as it avoids aliases in the 30 MHz range when transmitting on 10M. Finally, you can specify the number of receivers, currently 1 or 2 for the CV or 1,2 or 3 for the SDK. One receiver is useful to shorten the compile time if you are building the project frequently during development.
 
 If you add new features to the RTL, please include a parameter to enable, disable or configure it in this top section of `Hermes_Lite_CV.v` and `Hermes_Lite_SDK.v`.
 
@@ -98,7 +75,7 @@ People familiar with Quartus might wonder why the Quartus GUI is not used to set
 
 ## Pin Assignments
 
-You may need to alter the default FPGA pin assignments used. You can either edit the *.qsf file when not open in Quartus or from the Quartus GUI use *Assignments->Pin Planner*. There are several levels of name indirection to determine the final pin number you need. You will have to refer to the Hermes-Lite schematic as well as the [BeMicro CV documentation and schematics](http://www.alterawiki.com/wiki/Bemicro_cv) or the [BeMicro SDK documentation and schematics](http://www.alterawiki.com/wiki/BeMicro_SDK).
+You may need to alter the default FPGA pin assignments used. You can either edit the `*.qsf` file when not open in Quartus or from the Quartus GUI use *Assignments->Pin Planner*. There are several levels of name indirection to determine the final pin number you need. You will have to refer to the Hermes-Lite schematic as well as the [BeMicro CV documentation and schematics](http://www.alterawiki.com/wiki/Bemicro_cv) or the [BeMicro SDK documentation and schematics](http://www.alterawiki.com/wiki/BeMicro_SDK).
 
 ## Compilation
 
@@ -106,7 +83,7 @@ Once you've made your changes, save all changed files and start compilation by c
 
 ![QuartusCompilation](pictures/quartuscompilation1.png)
 
-The results of the compilation flow are in `Hermes-Lite/rtl/build`. All files in this directory are named after the revision that was built, e.g. Hermes_Lite12CV, and multiple builds may be in this directory. There are various report (`*.rpt`) and summary (`*.summary`) files. There are also FPGA programming files, `*.sof` and `*.rbf`. The `*.rbf` files can be used to program the BeMicro via the [update programming](#update-programming) procedure. Please follow the instructions in the next section if you need to create a `*.jic` programming file.
+The results of the compilation flow are in `Hermes-Lite/rtl/build`. All files in this directory are named after the revision that was built, e.g. Hermes_Lite12CV, and multiple builds may be in this directory. There are various report (`*.rpt`) and summary (`*.summary`) files. There str also FPGA programming files, `*.sof`. The .sof is used for volatile programming of the FPGA or to create a `*.jic` file. Please follow the instructions in the next section if you need to create a `*.jic` programming file.
 
 ## Convert to JIC
 
@@ -126,7 +103,7 @@ In the "Convert Programming File" window that pops up, make these settings:
  1. The last step causes the file to be listed under "SOF Data" in the "Input files to convert" area. Click on the `.sof` file name. This causes a "Properties" button to appear on the right. Click that button and check the *Compression* check box in the small pop-up window.
  1. Click *Generate* to generate your `.jic` file.
 
-This `.jic` can be used to program your BeMicro as described in [initial or rescue programming](#initial-or-rescue-programming).
+This `.jic` can be used to program your BeMicro as described in [programming](#programming).
 
 
 # BeMicro Usage
@@ -140,7 +117,12 @@ One your BeMicro CV or SDK is programmed, it can be used in test mode even witho
  * **LED5:** Ethernet RX for this MAC
  * **LED6:** Ethernet TX active
  * **LED7:** Hermes-Lite in Sync
- * **LED8:** Heartbeat with period just over 1 second
+ * **LED8:** Heartbeat with period of approximately 1 second
+
+The DIP switch controls the following.
+
+ * **1** On to identify as Hermes, Off to identify as Hermes-Lite
+ * **2** Select alternate MAC address
 
 ## BeMicro SDK
 
