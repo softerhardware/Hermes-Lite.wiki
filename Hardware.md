@@ -16,6 +16,8 @@ Below is a picture of what comes in a partially assembled kit. All parts except 
 
 The Hermes-Lite is completely open hardware and open source. All the information you need to make a Hermes-Lite is available on this [github site](https://github.com/softerhardware/Hermes-Lite/). Beware that there are some fine pitched SMT components that can be difficult for a hobbyist to solder. 
 
+If you already have some parts, perhaps samples from Analog Devices and SamTec, and would like help with assembly, see [this post](https://groups.google.com/forum/#!searchin/hermes-lite/duane$20brantely$20cell/hermes-lite/uugZjDmR1m8/NFh6HoQwijIJ) from Duane Brantley. He does this type of assembly regularly and is willing to help out. You can contact him at dbrantley @@ gmail.com. (Replace @@ with one @.)
+
 ### BeMicro CV or SDK
 
 The Hermes-Lite requires an [Altera](http://www.altera.com/) [FPGA](http://en.wikipedia.org/wiki/Field-programmable_gate_array) [BeMicro CV or SDK](http://www.arrow.com/bemicro/) card for digital signal processing and ethernet interface. These cards are heavily subsidized by Altera and Arrow and are currently the most cost effective solution. They can be purchased directly from [Arrow](http://www.arrow.com/bemicro/) and found sometimes on [ebay](http://www.ebay.com).
