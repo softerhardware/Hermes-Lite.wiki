@@ -1,7 +1,7 @@
 
 # Test Mode
 
-You can run any of the software listed below with only a BeMicro CV or SDK (no connected Hermes-Lite) in test mode. The BeMicro CV or SDK senses when there is no Hermes-Lite connected and automatically enters test mode. In test mode, you should see a pure CW tone at approximately 3.840 MHz and all multiples of 3.840 MHz. This is a good way to debug and test your setup in pieces.
+You can run any of the software listed below with only a BeMicro CV or SDK (no connected Hermes-Lite) in test mode. The BeMicro CV or SDK senses when there is no Hermes-Lite connected and automatically enters test mode. In test mode, you should see a pure CW tone at approximately 4.608 MHz with the 73.728 MHz oscillator installed or 3.840 MHz with the 61.440 MHz oscillator installed. This is a good way to debug and test your setup in pieces.
 
 
 # PowerSDR
@@ -18,16 +18,16 @@ Open PowerSDR once it is installed and navigate to the *Setup->General->Hardware
 
 ## HPSDR
 
-Switch to the next tab, *Setup->General->HPSDR*. As shown below, adjust the "MaxRXFreq" to 30.72 MHz, half of the 61.44 MHz Hermes-Lite sampling rate. The "Dither" and "Random" Hermes options have been repurposed for the Hermes-Lite as they are specific to the LTC2208 found only on the Hermes.
+Switch to the next tab, *Setup->General->HPSDR*. As shown below, adjust the "MaxRXFreq" to 36.864 MHz, half of the 73.728 MHz Hermes-Lite sampling rate. (Use 30.72 with a 61.440 MHz oscillaotr.) The "Dither" and "Random" Hermes options have been repurposed for the Hermes-Lite as they are specific to the LTC2208 found only on the Hermes.
 
  * Dither enabled reduces the Hermes-Lite's LNA gain by 32dB. The default is to have this enabled. This option works in conjuction with the step attenuator control described later.
- * Random enabled turns on the Hermes-Lite's AGC. The AGC increases the gain until ADC clipping just starts or a maximum of +28 dB. All other gain settings are ignored when the AGC is enabled. Uncheck this box to turn off the AGC and then control the gain manually via Dither and the step attenuator.
+ * Random enabled turns on the Hermes-Lite's AGC. The AGC increases the gain until ADC clipping just starts or the gain setting matches your step attenuator and Dither settings. Uncheck this box to turn off the AGC and then control the gain manually via Dither and the step attenuator.
 
 ![PowerSDR2](pictures/hpsdr.png)
 
 ## Options
 
-Switch to the next tab, *Setup->General->Options*. Make sure that "Enable Attenuator" is checked under "Hermes Step Attenuator" seen on the right below. This enables you to adjust the Hermes-Lite's LNA from -12dB to +48dB in 1dB increments as described later.
+Switch to the next tab, *Setup->General->Options*. Make sure that "Enable Attenuator" is checked under "Hermes Step Attenuator" seen on the right below. This enables you to adjust the Hermes-Lite's low noise amplifier from -12dB to +48dB in 1dB increments as described later.
 
 ![PowerSDR3](pictures/options.png)
 
@@ -39,14 +39,15 @@ Next, open the *Setup->Audio->Primary* tab. This is where you can change the ban
 
 ## Main Single RX Display
 
-Apply all your setup changes and close the setup window so that just the main window is displayed. Turn the radio on by clicking on the power button identified by a red arrow in the upper left corner as shown below. Your Hermes-Lite should be discovered on the network and you should see spectrum displayed. If not, check that you have DHCP on your network or the Hermes-Lite fixed IP is setup correctly. Next, to hear audio, enable VAC1 as identified by a red arrow near the bottom as shown below. Unlike the Hermes, the Hermes-Lite has no onboard audio DAC so virtual audio must always be used. Next, to see the full spectrum from RX1, slide the zoom control in the middle of the screen completely to the left. Finally, if the AGC is off, "Random" unchecked in *Setup->General->HPSDR*, you can control the Hermes-Lite's LNA gain by using the step attenuator, "S-ATT", identified on the bottom left with a red arrow. A table containing all possible LNA gain settings appears next.
+Apply all your setup changes and close the setup window so that just the main window is displayed. Turn the radio on by clicking on the power button identified by a red arrow in the upper left corner as shown below. Your Hermes-Lite should be discovered on the network and you should see spectrum displayed. If not, check that you have DHCP on your network or the Hermes-Lite fixed IP is setup correctly. Next, to hear audio, enable VAC1 as identified by a red arrow near the bottom as shown below. Unlike the Hermes, the Hermes-Lite has no onboard audio DAC so virtual audio must always be used. Next, to see the full spectrum from RX1, slide the zoom control in the middle of the screen completely to the left. Finally, you can control the Hermes-Lite's LNA gain by using the step attenuator, "S-ATT", identified on the bottom left with a red arrow. A table containing all possible LNA gain settings appears next.
 
 ![PowerSDR5](pictures/main1.png)
 
 ## Step Attenuator (S-ATT) to LNA Gain Mapping
 
-If the AGC is off, "Random" unchecked in *Setup->General->HPSDR*, you can control the Hermes-Lite's LNA gain by using the step attenuator, 
-"S-ATT" on main screen, in combination with "Dither" found in *Setup->General->HPSDR* as seen in the table below. The default setting is +19dB, which matches closely the default +20dB gain block in the Hermes. In typical use, Dither is kept checked and S-ATT is used to adjust gain from -12dB to + 19dB. 
+You can control the Hermes-Lite's LNA gain by using the step attenuator, "S-ATT" on main screen, in combination with "Dither" found in *Setup->General->HPSDR* as seen in the table below. The default setting is +19dB, which matches closely the default +20dB gain block in the Hermes. In typical use, the sweet spot is between +16 to +28 dB gain depending on your antenna. If the AGC is on, "Random" checked in *Setup->General->HPSDR*, you can control the Hermes-Lite's maximum LNA gain by using the step attenuator. The AGC will automatically increase your gain to where clipping starts or your specified gain setting is reached, whichever is lower. The AGC will decrease the gain if clipping starts to occur. This allows you to maximize the overall gain your are using, a plus for a 12-bit ADC. 
+
+
 
 | LNA Gain | S-ATT | Dither |
 | -------- | ----- | ------ |
@@ -125,11 +126,19 @@ To enable the second receiver, click on the "RX2" button in the top left corner.
 
 ## S-Meter Calibration 
 
+### With Signal Generator
+
  * Set main screen attenuator, S-ATT, to 0, enable Dither and disable AGC (Random)
  * Go to *Setup->General->Calibration*
  * Connect and set signal generator to 10MHZ @-70 (for s9)
  * Click start under "Level Cal."
  * Display gives bar graph to indicate status
+
+### With Test Signal
+
+The test signal at 4.608 MHz or 3.840 MHz is of a known amplitude and can be used to calibrate your S-meter. With a 73.728 MHz oscillator, the test signal at 4.608 MHz is -46 dBm. With a 61.440 MHz oscillator, the test signal at 3.840 MHz is -40 dBm. You can follow the procedure above with these values to calibrate your S-meter. This calibrates your receiver for the -12 to +19 dB range with Dither on.
+
+For the +20 to _48 dB range with Dither off, use the values 4.608 MHz and -78 dBm or 3.840 MHz and -72 dBm. Unfortunately, you can not calibrate for both Dither on and off with the PowerSDR. 
 
 
 ## TX Debug
@@ -155,7 +164,7 @@ The TX drive slider is now enabled. Use it to control transmitter drive. 100% gi
 PowerSDR can be used with WSPR, PSK, JT-65 and JT-9 via virtual audio cables. [VB-Audio](http://vb-audio.pagesperso-orange.fr/Cable/index.htm) is a source of free virtual audio cables. 
 
 
-# OpenHPSDR Android Application
+# OpenHPSDR Applications
 
 It is also possible to use your Hermes-Lite with the OpenHPSDR Android application. John Melton describes this application in his [January 7, 2015 blog entry](http://g0orx.blogspot.com/). You can find this free application at the Google Play Store if you search for openHPSDR. 
 
@@ -176,11 +185,17 @@ Discovery should find your Hermes-Lite and list a Hermes. As the instructions sa
 
 It is possible to run this Android application within a virtual machine on a regular Windows or Linux PC. You must install [VirtualBox](https://www.virtualbox.org/) and then install x86/Android as a guest OS in a virtual disk partition. Follow [this tutorial](http://www.fixedbyvonnie.com/2014/02/install-android-4-4-kitkat-windows-using-virtualbox/) to install Android KitKat.
 
+## Desktop Version
+
+The [April 11, 2015 blog entry](http://g0orx.blogspot.com/2015/04/java-desktop-application-based-on.html) describe desktop port of this code base. This works with RX but has not been tested with TX. It supports bandscope and has custom controls and settings for the Hermes-Lite if the Hermes-Lite is setup to identify as a Hermes-Lite. (Dip switch 1 off.) 
+
 
 
 # Ghpsdr3-Alex
 
 [Ghpsdr3-alex](http://napan.ca/ghpsdr3/index.php/Main_Page) allows you to use your Hermes-Lite locally as well as share it with others over the internet. It is a client-server model where a client GUI application (QtRadio for Windows or Linux, glSDR for Android) connects to servers (hpsdr-server and dspserver) running on a Linux machine. This software can be a challenge to setup and configure, but once done, it can be very satisfying to use and share your Hermes-Lite over the internet. This page only covers Hermes-Lite specific information. Please refer to [Ghpsdr3-alex](http://napan.ca/ghpsdr3/index.php/Main_Page) for installation instructions.
+
+Recently, the original ghpsdr has been revived. See the [May 05 2015 blog entry](http://g0orx.blogspot.com/). This should work with the Hermes-Lite. 
 
 ## hpsdr-server
 
@@ -242,10 +257,18 @@ You can see the other receivers that you can connect to via *Receiver->Quick Ser
 
 ![QtRadio1](pictures/qtradio4.png)
 
+# GNURadio 
 
-# Other Software
+N5EG maintains code to use a Hermes with GNURadio on the [TAPR svn server](http://svn.tapr.org/repos_sdr_hpsdr/trunk/N5EG/). This should work with the Hermes-Lite. 
 
-There is other software that will work with the Hermes such as KissKonsole and cuSDR, but these send all audio over ethernet to the Hermes. You will need to add direct audio out hardware to your Hermes-Lite to use this software.
+
+# cudaSDR
+
+N1GP maintains a port of the cuSDR that support host audio on [github](https://github.com/n1gp/cudaSDR). This software has a very slick interface, bandscope and supports multiple receivers. Currently it supports only RX on Linux.
+
+# Software with Built-In WSPR
+
+M6NNB has written software specifically for the Hermes-Lite with built-in support for WSPR. This Windows-only software can be found [here](http://www.ihopper.org/radio/hlradio_0_101.zip). This software is under active development so check the [Google Group](https://groups.google.com/forum/#!forum/hermes-lite) for the latest version and other details.
 
 
 
