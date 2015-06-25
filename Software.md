@@ -268,7 +268,7 @@ N1GP maintains a port of the cuSDR that support host audio on [github](https://g
 
 # Software with Built-In WSPR
 
-M6NNB has written software specifically for the Hermes-Lite with built-in support for WSPR. This Windows-only software can be found [here](http://www.ihopper.org/radio/hlradio_0_101.zip). This software is under active development so check the [Google Group](https://groups.google.com/forum/#!forum/hermes-lite) for the latest version and other details.
+M6NNB has written software specifically for the Hermes-Lite with built-in support for WSPR. This Windows-only software can be found [here](http://www.ihopper.org/radio/). This software is under active development so check the [Google Group](https://groups.google.com/forum/#!forum/hermes-lite) for the latest version and other details.
 
 
 
