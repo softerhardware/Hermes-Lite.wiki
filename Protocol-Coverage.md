@@ -32,9 +32,9 @@ Starting with hardware revision 1.22, the Hermes-Lite supports VNA operation.
  * Current VNA software leaves VNA mode on. This should be turned off when not taking a measurement to conserve power in the AD9866.
  * Current VNA software has no adjustment of TX power level or RX LNA gain. These should be made adjustable, and perhaps automatically adjusted by the software. The AD9866's dynamic range can be extended by clever use of the LNA.
 
- ### Software References
-  * [OpenHPSDR VNA Software](http://svn.tapr.org/filedetails.php?repname=OpenHPSDR+Main&path=%2Ftrunk%2FHermes%2FVNA%2FSource%2FVNA.zip) is well commented. Basic ethernet interfacing can be reused. 
-  * [Ham VNA](https://github.com/VE3NEA/HamVNA) uses the least significant bit to speed up frequency change detection.
+### Software References
+ * [OpenHPSDR VNA Software](http://svn.tapr.org/filedetails.php?repname=OpenHPSDR+Main&path=%2Ftrunk%2FHermes%2FVNA%2FSource%2FVNA.zip) is well commented. Basic ethernet interfacing can be reused. 
+ * [Ham VNA](https://github.com/VE3NEA/HamVNA) uses the least significant bit to speed up frequency change detection.
 
 
 # Hermes-Lite Protocol Coverage
