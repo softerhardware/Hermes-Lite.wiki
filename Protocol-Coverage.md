@@ -1,25 +1,40 @@
 
 # Hermes-Lite Software Development
 
-If software is developed or customized for the Hermes-Lite, it should strive to implement the [Hermes data protocol](http://openhpsdr.org/support/Ozy/USB_protocol_V1.57.pdf) and the [Metis protcol](http://svn.tapr.org/filedetails.php?repname=OpenHPSDR+Main&path=%2Ftrunk%2FMetis%2FDocumentation%2FMetis-+How+it+works_V1.31.pdf). Not all functionality of the Hermes is covered. Please refer to the protocol coverage section below for more details. There are plans to cover more of the Hermes protocol captured on [github issues](https://github.com/softerhardware/Hermes-Lite/issues). The short list of planned additions is as follows:
-
- * TX gain
- * ADC overflow
- * AD9866 LPF adjustment J16 and/or alex band selection
- * ALEX header as a parameterized option
- * Direct audio as a parameterized option
-
- All of these planned options fit in with the Hermes protocol without change. Some planned additions will change the behavior of the Hermes-Lite:
-
- * DIP switch to send different BOARD_ID or watermark to differentiate Hermes from Hermes-Lite
- * DIP switch to select half duplex or full duplex
-  * The full duplex selection exists in the protocol but software defaults to full duplex without user choice
+If software is developed or customized for the Hermes-Lite, it should strive to implement the [Hermes data protocol](http://svn.tapr.org/filedetails.php?repname=OpenHPSDR+Main&path=%2Ftrunk%2FDocumentation%2FUSB_protocol_V1.58.doc) and the [Metis protcol](http://svn.tapr.org/filedetails.php?repname=OpenHPSDR+Main&path=%2Ftrunk%2FMetis%2FDocumentation%2FMetis-+How+it+works_V1.31.pdf). Not all functionality of the Hermes is covered. Please refer to the protocol coverage section below for more details. 
 
 Since the Hermes-Lite uses a different hardware platform, AD9866, some of the Hermes LTC2208 features are repurposed for the Hermes-Lite. Software that is aware of the Hermes-Lite can use the differentiating feature described above to implement these Hermes-Lite specific features.
 
  * Step attenuator and Dither is used to control the LNA in 1 dB increments as seen in the table on the [Software](Software) wiki page
  * Random is used to control the AGC as described on the [Software](Software) wiki page
 
+ The Hermes-Lite identifies itself as 0x06 instead of 0x01 in discovery to support Hermes-Lite specific software.
+
+## VNA Software Development
+
+Starting with hardware revision 1.22, the Hermes-Lite supports VNA operation. 
+
+### Basic VNA Operation
+ * Hermes-Lite is placed into VNA mode by setting bit 7 of C2.
+ * When in VNA mode, the following are true:
+  * The RX phase word is used for TX thus forcing RX and TX to have an established phase difference.
+  * A CW is transmitted at the selected frequency. No tone data must be sent, and no need to turn MOX on.
+  * The returned audio, Tx_IQ_mic_data, uses the least significant bit to signal frequency change.
+
+### Basic VNA Software Flow
+ * Turn VNA mode on
+ * Set frequency.
+ * Detect frequency change in least significant bit.
+ * Collect and average N number of IQ samples from RX0. Since RX and TX are in lock step, these represent a phase difference between RX and TX, as well as magnitude.
+ * Repeat for all frequencies of interest.
+
+### Hermes-Lite Considerations
+ * Current VNA software leaves VNA mode on. This should be turned off when not taking a measurement to conserve power in the AD9866.
+ * Current VNA software has no adjustment of TX power level or RX LNA gain. These should be made adjustable, and perhaps automatically adjusted by the software. The AD9866's dynamic range can be extended by clever use of the LNA.
+
+ ### Software References
+  * [OpenHPSDR VNA Software](http://svn.tapr.org/filedetails.php?repname=OpenHPSDR+Main&path=%2Ftrunk%2FHermes%2FVNA%2FSource%2FVNA.zip) is well commented. Basic ethernet interfacing can be reused. 
+  * [Ham VNA](https://github.com/VE3NEA/HamVNA) uses the least significant bit to speed up frequency change detection.
 
 
 # Hermes-Lite Protocol Coverage
@@ -30,7 +45,7 @@ This page describes what portions of [Hermes data protocol](http://openhpsdr.org
 
 ### EP4
 
-Bandscope data is not generated in the Hermes-Lite.
+Bandscope data from the Hermes-Lite is sent in blocks of 2048 16-bit words where only 12 bis of each word are used. This is 4096 bytes. The actual UDP packets break this down further into chunks of 1024 bytes, so 4 UDP pacekts for a complete contiguous block. This differs from the Hermes in the size of the block, 2048 for the Hermes-Lite, either 8192 or 16384 for the Hermes. This is because the RAM is limited in the BeMicro SDK's Cyclone IV. Software has successfully supported bandscope on the Hermes-Lite.
 
 ### EP6
 
@@ -47,7 +62,7 @@ PTT, DASH and DOT read 0
  * C1 - LT2208 overload is 0, IO1 through IO4 are 1
  * C2 - Mercuy software serial number set to 0 as in Hermes
  * C3 - Penelope software serial number set to 0 as in Hermes
- * C4 - Hermes software serial number set to 25
+ * C4 - Hermes software serial number set to 31
 
 #### C0[7:3]==0001
 
@@ -113,11 +128,11 @@ Frequency selection as in Hermes
 
 ##### C1
 
- * [7:0] Drive level ignored
+ * [7:0] Drive level sets TX output
 
 ##### C2
 
- * [7] VNA has stub implementation but needs full duplex
+ * [7] VNA is implemented starting from hardware v1.22 on
  * [6] Alex ignored
  * [5:2] Hermes filter and tuner select ignored
  * [1] Mic/Line ignored
