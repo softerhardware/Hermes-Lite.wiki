@@ -268,7 +268,36 @@ N1GP maintains a port of the cuSDR that support host audio on [github](https://g
 
 # Software with Built-In WSPR
 
-M6NNB has written software specifically for the Hermes-Lite with built-in support for WSPR. This Windows-only software can be found [here](http://www.ihopper.org/radio/hlradio_0_101.zip). This software is under active development so check the [Google Group](https://groups.google.com/forum/#!forum/hermes-lite) for the latest version and other details.
+M6NNB has written software specifically for the Hermes-Lite with built-in support for WSPR. This Windows-only software can be found [here](http://www.ihopper.org/radio/). This software is under active development so check the [Google Group](https://groups.google.com/forum/#!forum/hermes-lite) for the latest version and other details.
+
+# VNA Software
+
+Starting with hardware version 1.22, the Hermes-Lite can operate in full-duplex mode which supports VNA funtionality. There are two VNA programs known to work with the Hermes-Lite:
+
+ * [Hermes VNA](http://svn.tapr.org/repos_sdr_hpsdr/trunk/Hermes/VNA/Release/HermesVNASetup.msi)
+ * [Ham VNA](http://www.dxatlas.com/HamVNA/)
+
+Both programs offer similar basic VNA reflection and transmission measurements. Ham VNA will sweep through the selected frequencies faster. 
+
+You will need test fixtures to make VNA measurements. A wealth of information can be found on [this page](http://www.wetterlin.org/sam/). For transmission testing, the series fixture described at the top of page 5 of [this document](http://www.wetterlin.org/sam/SA/Operation/VNA_Guide.pdf) was used. A reflection bridge has yet to be tested.
+
+When in VNA mode as activated by these two programs, the Hermes-Lite does the following:
+
+ * Reduces and limits power output to about 1 dBm.
+ * Synchronizes RX0 and TX and continously transmits a CW signal. This is the same as what happens with the Hermes in VNA mode, and both programs leave VNA mode on. Please power cycle your radio after using VNA mode and don't leave it on in VNA mode for too long.
+ * Reduces the RX LNA gain to -6 dB if the 20 dB attenuator is selected, otherwise the gains is +6 dB. A gain of +6 dB worked well for the transmission tests with the specified fixture. 
+
+Below is a plot of the [QRP Labs] 40M LPF. Note the frequency sweep up to 35 MHz, or just under half the 73.728 MHz sampling frequency of the Hermes-Lite. Also note that at about -65dB the Hermes-Lite runs out of dynamic range and readings above 16 MHz are questionable. 
+
+![Filter40M](pictures/40M.png)
+
+Below is a plot of the [QRP Labs] 20M LPF. Note that dynamic range appears to bottom out early here at -52dB. This may be due to the test fixture, the filter, variation in TX levels across the sweep range or variation in RX LNA gain across the sweep range. More testing and tweaking is required. Clever use of the AD9866's built-in LNA should help extend the 12-bit dynamic range. 
+
+![Filter20M](pictures/20M.png)
+
+
+
+
 
 
 
