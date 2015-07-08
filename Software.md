@@ -1,8 +1,9 @@
 
 # Test Mode
 
-You can run any of the software listed below with only a BeMicro CV or SDK (no connected Hermes-Lite) in test mode. The BeMicro CV or SDK senses when there is no Hermes-Lite connected and automatically enters test mode. In test mode, you should see a pure CW tone at approximately 4.608 MHz with the 73.728 MHz oscillator installed or 3.840 MHz with the 61.440 MHz oscillator installed. This is a good way to debug and test your setup in pieces.
+You can run any of the software listed below with only a BeMicro CV or SDK (no connected Hermes-Lite) in test mode. The BeMicro CV or SDK senses when there is no Hermes-Lite connected and automatically enters test mode. In test mode, you should see a pure CW tone at approximately 4.608 MHz with the 73.728 MHz firwmare (_71) or 3.840 MHz with the 61.440 MHz firmware (_61). This is a good way to test that your CV or SDK is funtioning properly.
 
+In test mode there is no accurate clock since the Hermes-Lite is disconnected. Instead, a PLL is used to recreate the clock expected from the Hermes-Lite. On the SDK this synthetic clock is 61.39 MHz and on the CV it is 61.71 MHz. This misses the target of 61.44 MHz or 73.728 MHz so the sample rate is not guaranteed in test mode. Most software can still deal with this rate mismatch and a CW tone is present for testing and s-meter calibration.
 
 # PowerSDR
 
