@@ -293,6 +293,8 @@ The WaveShare ethernet board and CN1 (included in kit) are soldered to the swizz
 
 ![HL460](pictures/IMG_0460.JPG)
 
+The VCIO jumper in this picture is for 2.5V. The [CV manual](http://download.siliconexpert.com/pdfs/2014/2/11/1/54/10/366/arrowd_/manual/hardware_reference_guide_for_bemicro_cv_1.1.pdf) is incorrect and has the 2.5V and 3.3V settings reversed for J11. Please use a volt meter and measure that 3.3V is being connected by J11.  
+
 
 # Debug
 
