@@ -134,4 +134,6 @@ The *User* button on the BeMicro SDK will trigger an AD9866 reset when pressed.
 
 The LEDs are not numbered on the BeMicro CV, but follow the same order as the BeMicro SDK. The BeMicro CV also has a jumper to select between 2.5V and 3.3V IO. When connected to the Hermes-Lite, it should be in the 3.3V position as shown.
 
+The VCCIO jumper in this picture is for 2.5V. The CV manual is incorrect and has the 2.5V and 3.3V settings reversed for J11. Please use a volt meter and measure that 3.3V is being connected by J11.
+
 ![BeMicroCV1](pictures/bemicrocv1.png)
