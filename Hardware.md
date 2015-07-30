@@ -295,6 +295,24 @@ The WaveShare ethernet board and CN1 (included in kit) are soldered to the swizz
 
 The VCIO jumper in this picture is for 2.5V. The [CV manual](http://download.siliconexpert.com/pdfs/2014/2/11/1/54/10/366/arrowd_/manual/hardware_reference_guide_for_bemicro_cv_1.1.pdf) is incorrect and has the 2.5V and 3.3V settings reversed for J11. Please use a volt meter and measure that 3.3V is being connected by J11.  
 
+# CW Key Connection
+
+To reduce latency, the Hermes-Lite has a CW key input pin on connector CN3. When grounded, this pin will cause the Hermes-Lite to transmit without need of any processing by the PC. The Hermes-Lite will shape the transmission (3 ms rise to and fall from full power) and engage the transmitter at the selected frequency. There is also a CW key output provided to drive a LED or external sidetone generator. 
+
+Shown below is a possible wiring for a CW key connection. Pin 1 is ground, pin 3 is the CW input pin. Note that a pull-up resistor of 6K-10K to 3.3V may be required on this input. The FPGA is set to have a weak pull-up which may be sufficient. VCC is 3.3V on the Hermes-Lite and all connections must work with 3.3V. When the CW key is pressed, pin 3 should be connected to pin 1. 
+
+![CWBACK](pictures/cwback.jpg)
+
+You may also choose to put the pull-up resistor on your key or keyer. If you need 3.3V, note that pins 9, 10 and 12 of CN3 are S1, S2 and S3 respectively. S1, S2 and S3 are through-hole pads that you can configure to powerk ground or other signals via jumpers.
+
+Pin 5 is a CW key output indicator. It is high (3.3V) when the key is pressed and can be used to drive a LED or external sidetone generator.  
+
+# Hermes ADC78H90CIMT Support
+
+The Hermes includes an ADC78H90CIMT 8-input general purpose A/D converter for various measurements. For experimentation, the Hermes-Lite incudes the SPI interface to connect to this A/D converter externally on connector CN3. Shown below are the required four connections. Please refer to the [Hermes schematic](http://openhpsdr.org/support/Hermes/Hermes_Final_Changes.pdf) for more details.
+
+![CWFRONT](pictures/cwfront.jpg)
+
 
 # Debug
 
