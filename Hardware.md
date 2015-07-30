@@ -301,7 +301,7 @@ To reduce latency, the Hermes-Lite has a CW key input pin on connector CN3. When
 
 Shown below is a possible wiring for a CW key connection. Pin 1 is ground, pin 3 is the CW input pin. Note that a pull-up resistor of 6K-10K to 3.3V may be required on this input. The FPGA is set to have a weak pull-up which may be sufficient. VCC is 3.3V on the Hermes-Lite and all connections must work with 3.3V. When the CW key is pressed, pin 3 should be connected to pin 1. 
 
-![CWBACK](pictures/cwback.jpg)
+![CWBACK](pictures/backcw.jpg)
 
 You may also choose to put the pull-up resistor on your key or keyer. If you need 3.3V, note that pins 9, 10 and 12 of CN3 are S1, S2 and S3 respectively. S1, S2 and S3 are through-hole pads that you can configure to powerk ground or other signals via jumpers.
 
@@ -311,7 +311,7 @@ Pin 5 is a CW key output indicator. It is high (3.3V) when the key is pressed an
 
 The Hermes includes an ADC78H90CIMT 8-input general purpose A/D converter for various measurements. For experimentation, the Hermes-Lite incudes the SPI interface to connect to this A/D converter externally on connector CN3. Shown below are the required four connections. Please refer to the [Hermes schematic](http://openhpsdr.org/support/Hermes/Hermes_Final_Changes.pdf) for more details.
 
-![CWFRONT](pictures/cwfront.jpg)
+![CWFRONT](pictures/frontcw.jpg)
 
 
 # Debug
