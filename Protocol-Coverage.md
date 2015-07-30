@@ -87,7 +87,7 @@ PTT, DASH and DOT read 0
 
 For software compatibility, the Hermes-Lite uses the same packet structure as the Hermes to receive data from the PC. IQ samples are the same as the Hermes. Left and right audio samples are present in the packet but ignored.
 
-The Hermes-Lite does not currently support programming of a static IP address. The intent is to use a different eeprom in version 2.0.
+The Hermes-Lite does not currently support programming of a static IP address into an eeprom. The intent is to use a different eeprom in version 2.0 and eventually support this. Starting with firmversion 20150729, the Hermes-Lite will respond to the set IP command and dynamically set the current IP address.
 
 ### Command & Control
 
