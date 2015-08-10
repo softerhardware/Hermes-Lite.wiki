@@ -16,13 +16,15 @@ This document describes the architecture planned for Hermes-Lite 2.0, subsequent
 
 ## Block Diagram
 
-Pictured below and available here as a PDF is the v2 architecture block diagram. Subsequent sections in this document will refer to and describe the various blocks.
+Pictured below and available here as a [PDF](pictures/hermeslite2.pdf) is the v2 architecture block diagram. Subsequent sections in this document will refer to and describe the various blocks.
+
+![hermeslite2](pictures/hermeslite2.png)
 
 ## AD9866
 
-At the core of v2 is still the AD9866 cable modem chip. This continues with the low cost solution is at the heart of previous Hermes-Lites. 
+At the core of v2 is still the AD9866 cable modem chip. This continues with the same low cost solution at the heart of previous Hermes-Lites. 
 
-All three CFG pins will be connected to the FPGA. This will allow to run in full-duplex mode always yet achieve half-duplex savings by powering down internal blocks to emulate half-duplex. Supporting only one interface (full-duplex) simplifies what is currently done in v1.2. Besides these CFG pin changes, TX config changes described in the RF Frontend section, clocking changes described next, use of the AD9866 will be as proven in v1.2, including board layout.
+All three CFG pins will be connected to the FPGA. This will allow to run in full-duplex mode always yet achieve half-duplex savings by powering down internal blocks to emulate half-duplex. Supporting only one interface (full-duplex) simplifies what is currently done in v1.2. Besides these CFG pin changes, TX config changes described in the RF Frontend section and clocking changes described next, the use of the AD9866 will be as proven in v1.2.
 
  * 31 pin estimated FPGA pin budget
  * $27-$33 estimated cost
@@ -41,12 +43,12 @@ V2 will use an onboard Altera MAX 10 FPGA instead of a BeMicro card. V2 will use
  * Devices ranging in size from 2K to 50K FPGA LE (logic elements) exist with the same footprint. This allows for future cost reduction by reducing the size of the FPGA. The cost ranges from under $10 to $57. Currently, the Hermes-Lite uses a 25K LE FPGA. This range allows for firmware with 5-7 and possibly more receivers at the 50K size down to 1 receiver and SPI interface at the 2K-4K size. 
  * The "S" MAX 10s support use of a single power supply of 3.3V. This reduces voltage regulation costs and simplifies board layout.
  * The "C" MAX 10s have embedded flash and do not require an external configuration EEPROM. This reduces cost and simplifies layout.
- * The EQFP package has all pins exposed to permit assembly by hobbyist and require only a 4 layer board. A BGA package would require more layers. A BGA package does have a reduced footprint but PCB area costs are insignificant. Currently, the EQFP MAX 10 parts are less expensive than BGA counterparts. Also, the EQFP package is the only one common for device sizes from 2K LE to 50K LE.
+ * The EQFP package has all pins exposed to permit assembly by hobbyist and requires only a 4 layer board. A BGA package would require more layers. A BGA package does have a reduced footprint but PCB area costs are insignificant ($0.045 per square centimeter). Currently, the EQFP MAX 10 parts are less expensive than BGA counterparts. Also, the EQFP package is the only one common for device sizes from 2K LE to 50K LE.
  * This choice eliminates dependency on BeMicro. MAX 10 devices are available from DigiKey. Several contacts at Altera and Altera distributors have said the 50K part will be available in 2015Q4.
 
- There will be no dedicated oscillator for the MAX 10. Instead, the Si510 and/or KSZ9031 will provide clocks to the MAX 10.
+There will be no dedicated oscillator for the MAX 10. Instead, the Si510 and/or KSZ9031 will provide clocks to the MAX 10.
 
-  * $10-$57 estimated cost
+ * $10-$57 estimated cost
 
 ## ByteBlaster Connector
 
@@ -54,7 +56,7 @@ V2 will not have an onboard byteblaster programmer for the FPGA due to copyright
 
 Later iterations of v2 firmware will have the option to program over ethernet. Two images will be stored in the MAX 10 flash: rescue for programming and the current SDR image. The rescue image will be difficult if not impossible to overwrite so that the user can always rely on ethernet programming of the flash.
 
-Some rough cost analysis of a BeMicro CV with 25K LE and SamTec connector is pretty much equivalent to a MAX 10 25K LE device plus ByteBlaster clone. The cost savings comes when the size of the FPGA is reduced. The MAX 10 alternative also provies 50K LE at only about $10 more, option for gigabit which is not available on the CV, and reduction in complexity by eliminated the SamTec connector.
+Some rough cost analysis of a BeMicro CV with 25K LE and SamTec connector shows that cost is pretty much equivalent to a MAX 10 25K LE device plus ByteBlaster clone. The cost savings comes when the size of the FPGA is reduced. The MAX 10 alternative also provides 50K LE at only about $10 more, option for gigabit which is not available on the CV, and reduction in complexity by eliminating the SamTec connector.
 
  * $0-$10 estimated cost
 
@@ -64,7 +66,7 @@ The V2 power connection consist of power connector, protection, 3.3V regulation 
 
 ### Power Connector
 
-This will be a simple screwdriver-friendly two connection terminal block as discussed in [this thread](https://groups.google.com/forum/#!searchin/hermes-lite/W9RAN/hermes-lite/ausYHdKJdRE/nZPHVnGp4hoJ). The power connector is intended to be used when no PA board is plugged into the rear IO. When a PA board is plugged in, it will supply 12-17V via the rear IO connector. Since a PA board demands significant and unpredictable current, v2 will not provide the power supply for a PA.
+This will be a simple screwdriver-friendly two connection terminal block as discussed in [this thread](https://groups.google.com/forum/#!searchin/hermes-lite/W9RAN/hermes-lite/ausYHdKJdRE/nZPHVnGp4hoJ). The power connector is intended to be used when no PA board is plugged into the rear IO. When a PA board is plugged in, the PA will supply 7 to 36 volts via the rear IO connector. Since a PA board demands significant and unpredictable current, v2 will not provide the power supply for a PA.
  
  * <$1 estimated cost
 
@@ -76,7 +78,7 @@ Since the power connector is unkeyed, protection will be provided by a FET devic
 
 ### 3.3V Regulator
 
-Voltage regulation will be done in similar fashion to what is described in [this thread](https://groups.google.com/forum/#!searchin/hermes-lite/dave$20miller/hermes-lite/zuzSbPytOEM/ugO0FpQNpZcJ). The part is available from [DigiKey](http://www.digikey.com/product-detail/en/OKI-78SR-3.3%2F1.5-W36-C/811-2195-5-ND/2259780). The cost is a bit high, and we need to explore using the components that are used on this small PCB directly on the v2 pcb. Also, we need to investigate if any less expensive yet nearly identical alternatives are available. I use this power supply regularly and have noticed no increase in noise when compared to earlier LDO regulators. Support for input voltages ranging from 7V to 36V should allow for some interesting external power supply options. 
+Voltage regulation will be done in similar fashion to what is described in [this thread](https://groups.google.com/forum/#!searchin/hermes-lite/dave$20miller/hermes-lite/zuzSbPytOEM/ugO0FpQNpZcJ). The part is available from [DigiKey](http://www.digikey.com/product-detail/en/OKI-78SR-3.3%2F1.5-W36-C/811-2195-5-ND/2259780). The cost is a bit high, and we need to explore using the components that are used on this small PCB directly on the v2 pcb. Also, we need to investigate if any less expensive yet nearly identical alternatives are available. I use this power supply regularly and have noticed no increase in noise when compared to earlier LDO regulators. Support for input voltages ranging from 7V to 36V should allow for some interesting external power supply options and PAs with higher output.
 
  * $2-$4 estimated cost
 
@@ -84,17 +86,17 @@ Voltage regulation will be done in similar fashion to what is described in [this
 
 When required, the 5V requlator will be the same as the 3.3V regulator. See [this part](http://www.digikey.com/product-detail/en/OKI-78SR-5%2F1.5-W36-C/811-2196-5-ND/2259781). In QRPp or test instrument use, v2 only requires 5V and 3.3V. The 5V regulator will have a bypass mod (jumper wire) that can be done so that a QRPp or test instrument user can use an inexpensive 5V power supply. 
 
- * $2-$4 estimated cost
+ * $0-$4 estimated cost
 
 ## Rear IO
 
-V2 will provide onboard relay drivers for J16-style relay switching, PTT buffer, as well as a few additional IO signals on the rear IO connector. These additional IO will be for slow signal switching and come directly from the FPGA. They are intended only for v2-specific PAs.
+V2 will provide onboard relay drivers for J16-style relay switching, PTT buffer, as well as a few additional IO signals on the rear IO connector. These additional IO will be for slow signal switching and come directly from the FPGA. They are intended only for v2-specific companion PAs.
 
  * 4 pin estimated FPGA pin budget for additional IO
 
 ### Rear IO Connector
 
-The rear IO connector will be a common right angle DIL 0.1 inch type, either header or plug. This selection is for easy interfacing to custom PA boards, or easy wiring to an external PA.
+The rear IO connector will be a common right angle DIL 0.1 inch type, either header or receptacle. This selection is for easy interfacing to custom companion PA boards, or easy wiring to an external PA.
 
  * $1 estimated cost 
 
@@ -114,7 +116,7 @@ This will be similar to the Hermes and provide external PTT output for a PA.
 
 ## Gigabit Ethernet
 
-To support interesting new SDR applications requiring a fat pipe, v2 will include gigabit ethernet. The basic ideas and RTL have been proven on a BeMicro CVA9 with a v1.22. The extra cost for gigabit over dp8378-based megabit ethernet is $5-$6.
+To support interesting new SDR applications requiring a fat pipe, v2 will include gigabit ethernet. The basic ideas and RTL have been proven on a BeMicro CVA9 with a v1.22. The extra cost for gigabit over dp83848-based megabit ethernet is $5-$6.
 
  * 17 pin estimated FPGA pin budget
 
@@ -126,7 +128,7 @@ The ethernet PHY requires a precise 25 MHz reference oscillator. [This part](htt
 
 ### KSZ9031
 
-The Hermes and BeMicro CVA9 use the KSZ9021. V2 will use the newer and less expensive brother, the (KSZ9031)[http://www.digikey.com/product-detail/en/KSZ9031RNXCA/576-4040-ND/3642000]. As far as I can tell, they are identical. 
+The Hermes and BeMicro CVA9 use the KSZ9021. V2 will use the newer and less expensive brother, the [KSZ9031](http://www.digikey.com/product-detail/en/KSZ9031RNXCA/576-4040-ND/3642000). As far as I can tell, they are identical. 
 
  * $6-$7 estimated cost
 
@@ -138,7 +140,7 @@ V2 will use an ethernet jack with required magnetics and LEDs. [This part](http:
 
 ### SPI Option
 
-For experimental use, the gigabit ethernet block may be left off. In this case, the slow pins from the FPGA can be reused as an additional SPI interface. Layout allowing, these pins will be routed to a 4 to 6 pin 0.1 header to support this option.
+For experimental use, the gigabit ethernet block may be left off. In this case, the FPGA pins feeding slow KSZ9031 signals can be reused as an additional SPI interface. Layout allowing, these pins will be routed to a 4 to 6 pin 0.1 header to support this option.
 
  * $0 estimated cost
 
@@ -169,11 +171,11 @@ For some configuration outside of the firmware, 4 to 8 dip switches will be on t
 
 ### LVDS IO and Power Connector
 
-As general purpose IO, V2 will run out 8 to 16 signals to a common 0.1 connector. This connector will be edge mounted as seen on v1.22 for power. Any inexpensive 0.1 inch straight through hole connector can be edge mounted in this fashion. This connector will also provide 3.3V and GND to expansion cards or cables.
+As general purpose IO, V2 will run out 8 to 16 signals to a common 0.1 connector. This connector will be edge mounted as seen on v1.2 for power. Any inexpensive 0.1 inch straight through-hole connector can be edge mounted in this fashion. This connector will also provide 3.3V and GND to expansion cards or cables.
 
 The IO will be run as 4 to 8 low voltage differential signaling (LVDS) pairs. This will enable relatively high-speed connection to expansion boards. This is how the [BeScope](http://www.arrownac.com/solutions/bescope/) is able to do high-speed communication over a 0.1 inch header. Uses for this LVDS IO are as follows:
 
- * Synchronize clocks among multiple v2 or v1.22 units. Several years ago, I synchronized two SoftRocks to experiment with beamforming. One can create a "virtual beam" that simultaneously points in several directions by adding the two IQ streams while rotating one stream by a fixed angle before each addition. I created such a beam and decoded WSPR with 8 WSPR instances for all 8 directions. I noticed difference in WSPR spots of 3 dB. I would like to continue these beamforming experiments. Since the BeMicro CV has LVDS IO (sorry SDK owners), existing v1.22 can be resused as synchronous receivers and send the data to v2. No waveshare will be required.
+ * Synchronize clocks among multiple v2 or v1.22 units. Several years ago, I synchronized two SoftRocks to experiment with beamforming. One can create a "virtual beam" that simultaneously points in several directions by adding the two IQ streams while rotating one stream by a fixed angle before each addition. I created such a beam and decoded WSPR with 8 WSPR instances for all 8 directions. I noticed difference in WSPR spots of 3 dB. I would like to continue these beamforming experiments. Since the BeMicro CV has LVDS IO (sorry SDK owners), existing v1.2 boards can be resused as synchronous receivers and send the data to v2. No waveshare will be required.
  * Provide an external clock reference. Differential clocks and buffers are readily available.
 
 The LVDS IO can also be used single ended for SPI and more traditional IO.
@@ -184,7 +186,7 @@ The LVDS IO can also be used single ended for SPI and more traditional IO.
 
 ## RF Frontend
 
-The V2 RF frontend will include LPF for TX reconstruction and optional RF filtering, as well as optional simple reflection measurments. 
+The V2 RF frontend will include a LPF for TX reconstruction and optional RF filtering, as well as an optional tap/dridge for simple reflection measurments. 
 
 ### RX Config
 
@@ -194,12 +196,12 @@ RX config is the same as on v1.2. There is simply an optional place for a surfac
 
 TX config includes a footprint for an optional termination resistor. It also will attempt to include the following build-time configs, highest priority first and given layout constraints. 
 
- 1. Choose between low power high linear IOUT_P or medium power IOUT_N. V1.2 uses IOUT_N which will be the default in V1.2. Modification will be via 0 Ohm surface mount resistors. Unlike V1.2, IOUT_P will not be run out to a connector as both IOUT_N and IOUT_P can not be used at the same time.
+ 1. Choose between low power high linear IOUT_P or medium power IOUT_N. V1.2 uses IOUT_N which will be the default in v2 as well. Modification will be via 0 Ohm surface mount resistors. Unlike v1.2, IOUT_P will not be run out to a connector as both IOUT_N and IOUT_P can not be used at the same time.
  2. Increase power by using IOUT_G with IOUT_N. Again, this is done by adding 0 Ohm resistors. V1.2 has the mod althouh it has never been used. The power budget for the AD9866 can be exceeded if this is higher power mode is enabled in full-duplex.
 
 ### Balun
 
-Both TX and RX baluns will be included on the main V2 PCB. These will be the same as V1.2. Providing layout allows, the footprint for these baluns will be increased to permit larger baluns as discussed in [this thread](https://groups.google.com/forum/#!searchin/hermes-lite/balun/hermes-lite/nKg25MU0KNA/Ld3fR8R0_l8J).
+Both TX and RX baluns will be included on the main v2 PCB. These will be the same as v1.2. Providing layout allows, the footprint for these baluns will be increased to permit larger baluns as discussed in [this thread](https://groups.google.com/forum/#!searchin/hermes-lite/balun/hermes-lite/nKg25MU0KNA/Ld3fR8R0_l8J).
 
 ### LPF 
 
@@ -209,7 +211,7 @@ The plan is for a simple 5 pole Chebyshev low pass filter as seen in the [softro
 
 ### Tap or Bridge
 
-This is an attenuated feedback path from TX to RX to make power measurements and do simple VNA reflection measurements for SWR and antenna analysis as done in [pysdrvna](https://code.google.com/p/pysdrvna/) with the softrock rxtx ensemble. This will either be a tap similar to the one discussed in [this thread](https://groups.google.com/forum/#!searchin/hermes-lite/zl2apv%7Csort:date/hermes-lite/nxLlqTnt-ns/JiLd-1z3BQAJ) or a variation on a the [3-bead bridge](http://www.wetterlin.org/sam/SA/Operation/3BeadBalunBridge.pdf). More investigation is required.
+This is an attenuated feedback path from TX to RX to make power measurements and do simple VNA reflection measurements for SWR and antenna analysis as done in [pysdrvna](https://code.google.com/p/pysdrvna/) with the softrock rxtx ensemble. This will either be a tap similar to the one discussed in [this thread](https://groups.google.com/forum/#!searchin/hermes-lite/zl2apv%7Csort:date/hermes-lite/nxLlqTnt-ns/JiLd-1z3BQAJ) or a variation on a [3-bead bridge](http://www.wetterlin.org/sam/SA/Operation/3BeadBalunBridge.pdf). More investigation is required.
 
 This is not intended to be the best instrument for VNA measurements, and an external bridge with RF frontend set up for RX on RX antenna should be used for the most accurate measurements.
 
@@ -232,7 +234,12 @@ Note that as a build option, the TR switch may be left out and wired directly to
 
 These also use the [PE4259](http://www.digikey.com/product-detail/en/4259-63/1046-1011-1-ND/2614515) in the select style as seen in the  [KX3](http://www.elecraft.com/manual/KX3SchematicDiagramDec2012.pdf).
 
-With the TR switch and RF selects, there are 3 paths for RX: TX/RX antenna through LPF, TX output through tap, or RX antenna. On the two paths where minimal RF attenuation is desired (TX/RX and RX antenna), only one switch is ever traversed. 
+With the TR switch and RF selects, there are 3 paths for RX: 
+ 1. TX/RX antenna through LPF
+ 1. Attenuated TX output through tap
+ 1. RX antenna 
+
+On the two paths where minimal RF attenuation is desired (1 and 3), only one switch is ever traversed. 
 
 Note that all RF selects can be left off and paths hard wired as a build option to save cost.
 
@@ -256,16 +263,25 @@ You must decide at build time what connector to use. As an option, I will invest
 
 The PCB will be 4 layer and 100mm by 80mm. This allows for inexpensive PCB houses to manufacture the board. The PCB will only have connectors on the front and back, and the 80mm side edges will be free to slide into an extruded aluminum enclosure. For the stand alone v2, [this enclosure](http://www.newark.com/box-enclosures/b2-080bk/enclosure-instrument-aluminium/dp/26K9019) may be used. The PCB will also have 4 mounting holes at each corner for standoffs and alternate mounting.
 
-Shown below is a mock image of v2 boad with possible gigabit jack placement and rear IO and RF connectors.
+Shown below is a mock image of a v2 board with possible gigabit jack placement and rear IO and RF connectors.
+
+![hl2](pictures/hl2.png)
 
 ### PA Companion Board in Flat Orientation
 
 V2 will have a companion QRP PA board based on [this work](https://github.com/W9JSW/Hermes-Lite/tree/Amplifiers). This board must also be 100mm by 80mm. Shown below is a mock image of how this PA companion board will interface via 0.1 connectors to the v2 Hermes-Lite. In this configuration, a 100mm wide by 160mm deep extruded aluminum enclosure is required.
 
 
+
+![hl2flat](pictures/hl2flat.png)
+
+
 ### PA Compaion Board in Sandwich Orientation
 
-The PA companion board must also have 4 holes, one at each corner, that align with a v2 Hermes-Lite hole. This allows for a tall sandwich configuration as seen below. Note that components such as the gigabit ethernet jack and filters will be facing out on each board. No large components in the middle of the sandwich. Either the PA or v2 Hermes-Lite can be considered the top. Standoffs can be used to keep the board from resting on components. 
+The PA companion board must also have 4 holes, one at each corner, that align with a v2 Hermes-Lite hole. This allows for a tall sandwich configuration as seen below. Note that components such as the gigabit ethernet jack and filters will be facing out on each board. There can be no large components in the middle of the sandwich. Either the PA or v2 Hermes-Lite can be considered the top. Standoffs can be used to keep the board from resting on components. 
+
+
+![hl2sandwich](pictures/hl2sandwich.png)
 
 
 
