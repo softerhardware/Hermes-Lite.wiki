@@ -10,10 +10,13 @@ This project currently targets experimenters. About 50 Hermes-Lites have been su
   * Basic RF front end [schematic](https://github.com/softerhardware/Hermes-Lite/raw/master/frontend/basic/frontend.pdf), [BOM](https://github.com/softerhardware/Hermes-Lite/raw/master/frontend/basic/bom.xls) and [PCB](https://www.oshpark.com/profiles/SofterHardware).
   * [Power Amplifiers](https://github.com/W9JSW/Hermes-Lite/tree/Amplifiers).
  * [GitHub Issues](https://github.com/softerhardware/Hermes-Lite/issues) to track all bugs, feature requests and planning.
+ * [Version 2.0 Architecture](https://github.com/softerhardware/Hermes-Lite/wiki/Hermes-Lite-2.0)
 
 ## [Hardware](Hardware)
 
 The [Hardware](Hardware) page describes how to procure parts and build your own Hermes-Lite.
+
+### [Version 2.0 Architecture](Hermes-Lite-2.0)
 
 ### Revision Notes
  * [1.20](Hardware-v1.20-Notes)
