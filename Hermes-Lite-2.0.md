@@ -271,6 +271,8 @@ Shown below is a mock image of a v2 board with possible gigabit jack placement a
 
 V2 will have a companion QRP PA board based on [this work](https://github.com/W9JSW/Hermes-Lite/tree/Amplifiers). This board must also be 100mm by 80mm. Shown below is a mock image of how this PA companion board will interface via 0.1 connectors to the v2 Hermes-Lite. In this configuration, a 100mm wide by 160mm deep extruded aluminum enclosure is required.
 
+For v2 plus PA in flat orientation, [this enclosure](http://www.newark.com/box-enclosures/b2-160bl/enclosure-instrument-aluminium/dp/26K9008) may be used.
+
 
 
 ![hl2flat](pictures/hl2flat.png)
@@ -279,6 +281,8 @@ V2 will have a companion QRP PA board based on [this work](https://github.com/W9
 ### PA Compaion Board in Sandwich Orientation
 
 The PA companion board must also have 4 holes, one at each corner, that align with a v2 Hermes-Lite hole. This allows for a tall sandwich configuration as seen below. Note that components such as the gigabit ethernet jack and filters will be facing out on each board. There can be no large components in the middle of the sandwich. Either the PA or v2 Hermes-Lite can be considered the top. Standoffs can be used to keep the board from resting on components. 
+
+For v2 plus PA in sandwich orientation, [this enclousre](http://www.newark.com/box-enclosures/b3-080bl/enclosure-instrument-aluminium/dp/26K9038) will be the target.
 
 
 ![hl2sandwich](pictures/hl2sandwich.png)
