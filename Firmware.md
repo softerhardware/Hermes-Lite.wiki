@@ -94,10 +94,10 @@ To create a `.jic` programming file, select *File->Convert Programming Files* fr
 In the "Convert Programming File" window that pops up, make these settings:
 
  1. Set *Programming file type:* to "JTAG Indirect Configuration File (.jic)."
- 1. Set *Configuration device:* to "EPCS16."
+ 1. Set *Configuration device:* to "EPCS16." and "active serial" or "EPCQ256" and "active serial x4" if you have a CVA9.
  1. Set *File name:* to whatever name and location you like, or leave the default `output_file.jic`.
  1. In the "Input files to convert" section near the bottom, click on the *Flash Loader* line. This causes an "Add Device..." button to appear on the right. Click that and select *Device family* "Cyclone V" if you have a BeMicro CV or "Cyclone IV E" if you have a BeMicro SDK. The device family checkbox may not appear checked yet.
- 1. Next, set *Device name* to "5CEFA2" if you have a BeMicro CV or "EP4CE22" if you have a BeMicro SDK. Shown below is the selection for a BeMicro CV.
+ 1. Next, set *Device name* to "5CEFA2" if you have a BeMicro CV , "EP4CE22" if you have a BeMicro SDK or "5CEBA9" if you have a CVA9. Shown below is the selection for a BeMicro CV.
  ![QuartusSelectDevice](pictures/quartusselectdevices1.png)
  1. Click on the *SOF Data* line in the "Input files to convert" area. This causes an "Add File..." button to appear on the right. Click that and select the `.sof` file you built in the `Hermes-Lite/rtl/build` subdirectory.
  1. The last step causes the file to be listed under "SOF Data" in the "Input files to convert" area. Click on the `.sof` file name. This causes a "Properties" button to appear on the right. Click that button and check the *Compression* check box in the small pop-up window.
