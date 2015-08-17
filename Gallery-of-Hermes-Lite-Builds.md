@@ -38,10 +38,6 @@ This is the Hermes-Lite setup at KF7O. There is a small table in my second story
 
 ![](gallery/cu2ed1.jpg)
 
-## PASCAL
-
-![](gallery/pascal1.jpg)
-
 ## VE7PKE
 
 ![](gallery/ve7pke1.jpg)
