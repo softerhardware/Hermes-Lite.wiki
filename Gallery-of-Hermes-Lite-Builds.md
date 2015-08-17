@@ -16,3 +16,35 @@ Just a basic 1.21 with Bemicro CV. Now working on adding an amp, lpf and box it 
 ![](http://james.ahlstrom.name/HermesLite201508.jpg)
 
 This is a 1.22 with a BeMicro SDK mounted on an aluminum plate.  The two TO-220 linear regulators supply 5.0 and 3.3V, and are powered from an 8 volt bench supply.  There is a rubber bumper under the BeMicro to keep the boards level.  The wires in the front are for the key.
+
+## KF7O
+
+![](gallery/kf7o1.jpg)
+
+This is the Hermes-Lite setup at KF7O. There is a small table in my second story bedroom closet with various Hermes-Lites under test. I use Dave Miller's power supply and a modified version of John Williams' superband PA with QRP Labs LPFs. My antenna is a 20/15/10M attic dipole.
+
+## WA9CGZ 
+
+![](gallery/wa9cgz1.jpg)
+![](gallery/wa9cgz2.jpg)
+![](gallery/wa9cgz3.jpg)
+
+## W3DRK
+
+![](gallery/w3drk1.jpg)
+![](gallery/w3drk2.jpg)
+
+## CU2ED
+
+![](gallery/cu2ed1.jpg)
+
+## PASCAL
+
+![](gallery/pascal1.jpg)
+
+## VE7PKE
+
+![](gallery/ve7pke1.jpg)
+
+
+
