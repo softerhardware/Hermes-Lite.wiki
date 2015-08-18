@@ -42,5 +42,12 @@ This is the Hermes-Lite setup at KF7O. There is a small table in my second story
 
 ![](gallery/ve7pke1.jpg)
 
+## M6NNB
+
+![](gallery/m6nnb1.jpg)
+![](gallery/m6nnb2.jpg)
+![](gallery/m6nnb3.jpg)
+
+Here is an alternative way to mount the waveshare board. I cut the power connectors off the adapter board and mounted it upside down on the connector.  I cut off the reset pins from the waveshare as they got a bit close to the cv header pins. I would be simple to make a new adapter board to do the same thing. It seems to work perfectly.
 
 
