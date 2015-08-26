@@ -56,6 +56,8 @@ Place C5, C6, C8, C9, C10, C11, C13, C14 according to the selected bands per the
 
 ![Board](pictures/Superband-Top-XFMR.jpg)
 
+Note - This is a picture of the 1.2 board. The T2 and T3 orientation is the same. T1 has been removed on v1.3.
+
 Wind T2 using a BN-43-2402 with 4 turns of #32 wire for the primary, and 6 turns bifilar for the secondaries. Separate them out in 3 pair groups, with primary as one, one of the secondaries in the middle and the other secondary on the other side. Place the transformer in the T2 position with the primary in hole 1 and 2. Hole 1 is the square hole and hole 2 is to the left (see picture below). Place the secondary pairs in corresponding next holes. See the Basic Frontend build instructions for more details. 
 
 Wind T3 with 6 turns of #32 wire for the primary, and 4 turns bifilar for the secondaries. Separate them out in 3 pair groups, with primary as one pair, one of the secondaries in the middle pair and the other secondary on the other side. Place the transformer in the T3 position with the primary in hole 1 and 2, the secondaries in corresponding next holes. See the Basic Frontend build instructions for more details.  
