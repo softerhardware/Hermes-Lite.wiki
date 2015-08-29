@@ -13,9 +13,9 @@ More information in this [PDF](http://www.lbp.fr/ham/telech/F6EHP-HL-Doc.pdf).
 Just a basic 1.21 with Bemicro CV. Now working on adding an amp, lpf and box it up. Also have a 1.22 to build.
 
 ## N2ADR
-![](http://james.ahlstrom.name/HermesLite201508.jpg)
+![](http://james.ahlstrom.name/HermesLite201509.jpg)
 
-This is a 1.22 with a BeMicro SDK mounted on an aluminum plate.  The two TO-220 linear regulators supply 5.0 and 3.3V, and are powered from an 8 volt bench supply.  There is a rubber bumper under the BeMicro to keep the boards level.  The wires in the front are for the key.
+This is a 1.22 with a BeMicro SDK mounted on an aluminum plate.  The two TO-220 linear regulators supply 5.0 and 3.3V, and are powered from an 8 volt bench supply.  There is a rubber bumper under the BeMicro to keep the boards level.  The wires in the front are for the key.  I am designing a filter for the AD9866 and you can see the leaded parts version on the front end board.
 
 ## KF7O
 
