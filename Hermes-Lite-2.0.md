@@ -78,13 +78,25 @@ Since the power connector is unkeyed, protection will be provided by a FET devic
 
 ### 3.3V Regulator
 
-Voltage regulation will be done in similar fashion to what is described in [this thread](https://groups.google.com/forum/#!searchin/hermes-lite/dave$20miller/hermes-lite/zuzSbPytOEM/ugO0FpQNpZcJ). The part is available from [DigiKey](http://www.digikey.com/product-detail/en/OKI-78SR-3.3%2F1.5-W36-C/811-2195-5-ND/2259780). The cost is a bit high, and we need to explore using the components that are used on this small PCB directly on the v2 pcb. Also, we need to investigate if any less expensive yet nearly identical alternatives are available. I use this power supply regularly and have noticed no increase in noise when compared to earlier LDO regulators. Support for input voltages ranging from 7V to 36V should allow for some interesting external power supply options and PAs with higher output.
+Voltage regulation will be done in similar fashion to what is described in [this thread](https://groups.google.com/forum/#!searchin/hermes-lite/dave$20miller/hermes-lite/zuzSbPytOEM/ugO0FpQNpZcJ). The part is available from [DigiKey](http://www.digikey.com/product-detail/en/OKI-78SR-3.3%2F1.5-W36-C/811-2195-5-ND/2259780). This power supply was used in [these tests](http://www.ab4oj.com/sdr/hermes_lite/hl_notes.pdf) without impact on noise.
+
+The discrete components used in this power supply will be used on the v2 PCB rather than the current miniature PCB. This allows for a wider selection of devices, setting of the switching frequency and better control over the critical inductor. With the largest FPGA, the Hermes-Lite (AD9866, FPGA, Ethernet, IO) will need at least a 2.5A power supply. The switching regulators have been narrowed down to:
+
+ * [MP2467](http://www.mouser.com/ProductDetail/Monolithic-Power-Systems-MPS/MP2467DN-LF/?qs=sGAEpiMZZMtitjHzVIkrqYaz3CPoGGafkr8ZbpDAty8%3d) as used in original power supply
+ * [MP1584](http://www.mouser.com/ProductDetail/Monolithic-Power-Systems-MPS/MP1584EN-LF/?qs=sGAEpiMZZMtitjHzVIkrqYaz3CPoGGafriQ8NeEPDqM%3d) with 1.5 MHz adjustable switching frequency
+ * [MP2560](http://www.mouser.com/ProductDetail/Monolithic-Power-Systems-MPS/MP2560DN-LF/?qs=sGAEpiMZZMtitjHzVIkrqYaz3CPoGGafaT5RUZ5Z53o%3d) with 4 MHz adjustable switching frequency
+
+ These (and other device not listed) share the same footprint and support circuitry. We can use the MP2467 as the most conservative choice which matches what has been proven already. The other two device offer different and adjustable switching frequencies. Although noise expected from switching should be low, we can pick a frequency such that it and all harmonics fall outside of amateur radio bands.
+
+Inductor choice is important in minimizing switching noise. See [this](http://www.analog.com/media/cn/technical-documentation/technical-articles/Powering_High_Speed_ADCs.pdf) and [this](http://www.ti.com/lit/an/slyt366a/slyt366a.pdf).
+
+Support for input voltages ranging from 7V to 28V should allow for some interesting external power supply options and PAs with higher output.
 
  * $2-$4 estimated cost
 
 ### 5V Regulator
 
-When required, the 5V requlator will be the same as the 3.3V regulator. See [this part](http://www.digikey.com/product-detail/en/OKI-78SR-5%2F1.5-W36-C/811-2196-5-ND/2259781). In QRPp or test instrument use, v2 only requires 5V and 3.3V. The 5V regulator will have a bypass mod (jumper wire) that can be done so that a QRPp or test instrument user can use an inexpensive 5V power supply. 
+When required, the 5V requlator will be similar to the 3.3V regulator but support lower current, 200mA or less. See [this part](http://www.digikey.com/product-detail/en/OKI-78SR-5%2F1.5-W36-C/811-2196-5-ND/2259781). In QRPp or test instrument use, v2 only requires 5V and 3.3V. The 5V regulator will have a bypass mod (jumper wire) that can be done so that a QRPp or test instrument user can use an inexpensive 5V power supply. 
 
  * $0-$4 estimated cost
 
