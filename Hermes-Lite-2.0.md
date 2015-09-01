@@ -96,9 +96,7 @@ Support for input voltages ranging from 7V to 28V should allow for some interest
 
 ### 5V Regulator
 
-When required, the 5V requlator will be similar to the 3.3V regulator but support lower current, 200mA or less. See [this part](http://www.digikey.com/product-detail/en/OKI-78SR-5%2F1.5-W36-C/811-2196-5-ND/2259781). In QRPp or test instrument use, v2 only requires 5V and 3.3V. The 5V regulator will have a bypass mod (jumper wire) that can be done so that a QRPp or test instrument user can use an inexpensive 5V power supply. 
-
- * $0-$4 estimated cost
+As described and tested in [this thread](https://groups.google.com/forum/#!topic/hermes-lite/CQAs7LGt4kM%5B101-125%5D), 5V is no longer required and will be eliminated.
 
 ## Rear IO
 
