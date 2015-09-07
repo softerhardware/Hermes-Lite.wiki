@@ -271,6 +271,27 @@ N1GP maintains a port of the cuSDR that support host audio on [github](https://g
 
 M6NNB has written software specifically for the Hermes-Lite with built-in support for WSPR. This Windows-only software can be found [here](http://www.ihopper.org/radio/). This software is under active development so check the [Google Group](https://groups.google.com/forum/#!forum/hermes-lite) for the latest version and other details.
 
+# Quisk
+
+[Quisk](http://james.ahlstrom.name/quisk/) provides native support for the Hermes-Lite (LNA gain, RF AGC) and is one of the easiest SDR programs to use with the Hermes-Lite.
+
+# Zeus Radio
+
+Zeus Radio is reported to work with the Hermes-Lite.
+
+ * [The b58 version](https://cloud.mail.ru/public/82j4/3s4odHgbZ) 
+ * [B58 discussion thread](https://groups.yahoo.com/neo/groups/n2adr-sdr/conversations/messages/1651) 
+ * [The b53 version](https://cloud.mail.ru/public/JnUj/uAwaA5aYH)
+ * [B53 discussion thread](https://groups.yahoo.com/neo/groups/KC9XG-SDR/conversations/messages/1025) 
+ * [Hardware documentation](http://ssb.de/download/zs-1_manual_en_v2.8.pdf)
+ 
+## Videos
+ * [ZeusRadio with Digi modes](https://www.youtube.com/watch?v=Dwa8e2hvA20)
+ * [Use of MIDI controller](https://www.youtube.com/watch?v=GvVbu-BN708)
+ * [Digital Phosphor Mode (P3D)](https://www.youtube.com/watch?v=QT6vCGjwduE)
+ * [CW and panadaptor](https://www.youtube.com/watch?v=GXqevyHcAuI)
+ * [Signal Rewinding ("Time machine") on ZeusSDR](https://www.youtube.com/watch?v=HCCBN7NxAvU)
+
 # VNA Software
 
 Starting with hardware version 1.22, the Hermes-Lite can operate in full-duplex mode which supports VNA funtionality. There are two VNA programs known to work with the Hermes-Lite:
