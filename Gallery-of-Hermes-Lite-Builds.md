@@ -55,3 +55,8 @@ Here is an alternative way to mount the waveshare board. I cut the power connect
 ![] (https://cloud.githubusercontent.com/assets/10553388/9320504/77ceeaaa-4520-11e5-8317-eb4962e5b327.JPG)
 
 Here's KC9OJV's version 1.21.  It has 3 pin linear regulators (lots'O heat) and copious amounts of connectors for ease of disassembly. John William's amplifier is off to the right and doing a yeoman's job.
+
+## DL9LJ
+Hermes-Lite connected to an old FT-707 with simple modifications. PC with ASUS Xonar D2 Soundcard. Mike is Turner Plus Three connected to Mic in. Works well - good reports ...
+
+ 
