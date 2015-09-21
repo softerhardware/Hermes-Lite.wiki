@@ -59,4 +59,6 @@ Here's KC9OJV's version 1.21.  It has 3 pin linear regulators (lots'O heat) and 
 ## DL9LJ
 Hermes-Lite connected to an old FT-707 with simple modifications. PC with ASUS Xonar D2 Soundcard. Mike is Turner Plus Three connected to Mic in. Works well - good reports ...
 
+![] (https://s3.amazonaws.com/files.qrz.com/j/dl9lj/IMG_0929.JPG)
+
  
