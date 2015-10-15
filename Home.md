@@ -17,7 +17,7 @@ This project currently targets experimenters. About 50 Hermes-Lites have been su
 The [Hardware](Hardware) page describes how to procure parts and build your own Hermes-Lite.
 
 ### Hardware Measurements
- * [SpectrumAnalysisIntro](TX Spectrum Analysis Introduction)
+ * [Spectrum Analysis Introduction](SpectrumAnalysisIntro)
 
 ### [Version 2.0 Architecture](Hermes-Lite-2.0)
 

@@ -1,6 +1,6 @@
-# TX Spectrum Analysis
+# TX Spectrum Analysis Methodology Introduction
 
-I am using [Rigol DS1054Z](http://www.rigolna.com/products/digital-oscilloscopes/ds1000Z/ds1054z/) with some [Python scripts](https://github.com/softerhardware/Hermes-Lite/tree/master/scripts/spectrumanalysis) to do spectrum analysis of the Hermes-Lite TX. The github repository also contains captured data files so you can view the spectrums discussed below on your own computer. You are encouraged to add your own measurements to this page to improve understanding and validate/invalidate these results.
+A [Rigol DS1054Z](http://www.rigolna.com/products/digital-oscilloscopes/ds1000Z/ds1054z/) with some [Python scripts](https://github.com/softerhardware/Hermes-Lite/tree/master/scripts/spectrumanalysis) is being used to do spectrum analysis of the Hermes-Lite TX. This page introduces the methodology used. Please right click on an image and open in a new tab for a detailed view.
 
 Unless otherwise noted, all experiments on this page are with a Hermes-Lite v1.22 with 73.728 oscillator, built in the standard way, unfiltered, unamplified and operating at full power of ~20 dBm. The tone was generated with Quisk's spot function. Tones generated with PowerSDR Tune or Quisk with CW input did not show any difference. Measurements were made of the voltage across a 50 Ohm resistor (Z) on the antenna output. The scripts accept a value for Z, and the power measurements were validated by other means.
 
