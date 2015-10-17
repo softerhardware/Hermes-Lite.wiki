@@ -29,9 +29,9 @@ We can eliminate these harmonics except for the fundamental from the plot as see
 
 ![sh160_1000CWc](pictures/sa/sh160_1000CWc.png)
 
-Of the remaining emission, note the 498.190 MHz. This is the expected image of the fundamental from the next Nyquist zone given the 1 GHz sampling rate of the scope. It is diminished in amplitude given the LPF effects of the scope and probes. Power above ~200 MHz is probably not accurate although emissions are still quite visible.
+Of the remaining emissions, note the 498.190 MHz. This is the expected image of the fundamental from the next Nyquist zone given the 1 GHz sampling rate of the scope. It is diminished in amplitude given the LPF effects of the scope and probes. Power above ~200 MHz is probably not accurate although emissions are still quite visible.
 
-The scope appears to be sensitive at frequencies of 62.5, 125, 250, and 375 MHz. These mix with the Ftx fundamental to produce artifacts at +/- Ftx. This is a price to be paid for using an oscilloscope as a spectrum analyzer. These artifacts and the the alias at 498.190 MHz are isolated below.
+The scope appears to be sensitive at frequencies of 62.5, 125, 250, and 375 MHz. These mix with the Ftx fundamental to produce artifacts at plus or minus Ftx. This is a price to be paid for using an oscilloscope as a spectrum analyzer. These artifacts and the the alias at 498.190 MHz are isolated below.
 
 ![sh160_1000CWd](pictures/sa/sh160_1000CWd.png)
 
@@ -97,3 +97,5 @@ Below is a table of the remaining emissions down to 80 dBc. Note that there appe
 | 432.764422 |  -79.63 |
 | 436.384464 |  -79.08 |
 | 440.004463 |  -79.70 |
+
+
