@@ -63,6 +63,9 @@ Hermes-Lite connected to an old FT-707 with simple modifications. PC with ASUS X
 
 ## OH2LZI
 
-To be added soon
+Pse image here
 
+My current Hermes-Lite setup in a fairly large box to allow further experimentation. Top right: 5V input with a 3.3 V regulator. Bottom: PreV2-amp assembled in a homemade PCB with an adequate heatsink. Top left: 20V input with a 15V regulator and T/R switch. In between the 30/20 mb LPF. RX with broadband input, bandpass filter bank is available but not tried yet.
+
+Output abt 4 W in 30 mb, < 3 W in 20 mb  => lowpass filter needs some adjustment ! A few qsos accomplished in JT65-mode.
  
