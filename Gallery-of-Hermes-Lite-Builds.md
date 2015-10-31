@@ -61,4 +61,8 @@ Hermes-Lite connected to an old FT-707 with simple modifications. PC with ASUS X
 
 ![] (https://s3.amazonaws.com/files.qrz.com/j/dl9lj/IMG_0929.JPG)
 
+## OH2LZI
+
+To be added soon
+
  
