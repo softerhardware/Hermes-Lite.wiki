@@ -1,3 +1,0 @@
-TBD soon
-
-Image here
