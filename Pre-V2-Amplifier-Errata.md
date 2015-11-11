@@ -35,7 +35,7 @@ As a result the bias on the PZT2222A is now a little high. Change R9 from 1k to 
 
 ## Transformer Options for T1
 
-There are 3 options for T1. The first option is described in the wiki for the superband build. 
+There are 3 options for T1. The first option is described in the wiki for the superband build. We recommend not using this single core design. The dual core transformer yields 250-500mW more power.
 
 <<< Insert pics here >>>>
 
