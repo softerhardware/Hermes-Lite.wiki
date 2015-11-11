@@ -2,7 +2,7 @@
 
 This document pertains to the V1.0 amplifier board only. 
 
-<<< Insert pics here >>>>
+![Board](pictures/v1_0-board.jpg)
 
 ## General Comments
 
@@ -16,7 +16,7 @@ At this point, we are not firm on the 17/15 filter values. We may do away with b
 
 Easy modification to P3 where you cut the trace from K1 pin 1 that goes to P3 pin 1. Then run a short jumper from P3 Pin 1 to the ground side of C14 that is right next to P3.
 
-<<< Insert pic here >>>>
+![Board](pictures/tap.jpg)
 
 ## Regulator Bias Voltage (From Glenn VK3PE)
 
@@ -31,29 +31,25 @@ This then forms a feedback circuit which allows the LP2951 regulator to output 6
 
 As a result the bias on the PZT2222A is now a little high. Change R9 from 1k to 1k2. 
 
-<<< Insert pic here >>>>
+![Board](pictures/glenn-bias.jpg)
 
 ## Transformer Options for T1
 
 There are 3 options for T1. The first option is described in the wiki for the superband build. We recommend not using this single core design. The dual core transformer yields 250-500mW more power.
 
-<<< Insert pics here >>>>
+![Board](pictures/single-core.jpg)
 
-The second option uses 2 binocs stacked with the coax that was tested by Stew and noted more consistent output power.
+The second option uses 2 binocs stacked with the coax that was tested by Stew and noted more consistent output power. Jacinto has this pic of the implementation.
 
-<<< Insert pics here >>>>
-
-Jacinto also had a pic of the implementation recently. 
-
-<<< Insert pics here >>>>
+![Board](pictures/jacinto-xfmr.jpg)
 
 Third is one using turns of enameled wire proposed by Claudio. I am going to try that one. 
 
-<<< Insert pics here >>>>
+![Board](pictures/claudio-xfmr.jpg)
 
 ## Test RF Frontend Build Notes
 
-On my v2 frontend board, I did the following -
+On my v2 frontend board, I implemented the following -
 
 * I plan to not use the T/R relays U1 and U5. I wired it straight from T1 to L1. T/R is handled by my amp.
 * Wire the TX reconstruction filter as 100p,330uh,200p,390uH,200p,330uH,100p using AIML-1206 inductors. 
@@ -66,4 +62,4 @@ On my v2 frontend board, I did the following -
 * I used 2 pin molex headers for P1 and P3.
 * I placed a leaded 100 ohm resistor across the input side of T1, per the suggestion of Jim Ahlstrom. This will limit the outout of the frontend to around +10dbm max.
 
-<<< Insert pics here >>>>
+![Board](pictures/test-v2-frontend.jpg)
