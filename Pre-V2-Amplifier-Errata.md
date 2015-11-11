@@ -56,13 +56,13 @@ Third is one using turns of enameled wire proposed by Claudio. I am going to try
 On my v2 frontend board, I did the following -
 
 * I plan to not use the T/R relays U1 and U5. I wired it straight from T1 to L1. T/R is handled by my amp.
-* I wired the TX reconstruction filter as 100p, 330uh,220p,390uH,220p,330uH,100p using AIML-1206 inductors. Fit nice.
+* Wire the TX reconstruction filter as 100p,330uh,200p,390uH,200p,330uH,100p using AIML-1206 inductors. 
 * I plan to eventually populate U2,U3 and U4 but for now I have bypassed them, feeding T2 to P3. RX filter not populated.
-* P2 will be used for a power tap from the V2 amp board, but now left unpopulated.
-* I left P5 and P6 unpopulated
+* P2 will be used for a power tap from the V2 amp board, but now left un-populated.
+* I left P5 and P6 un-populated.
 * I have a header for CN3 but do not plan to connect it until Steve has his logic implemented for it.
-* I put a 2x6 header in CN2 and will use a 12 conductor ribbon cable to connect to the same style connector on the V2 amp board. The pinouts are compatible.
-* I used BN-43-2402 hand wound transformers for T1 and T2. T1 was wound according to the prior frontend. T2 was wound per Steve's note with T2 (8:1 with no centertap, 14 turns on PCI-E side, 5 turns on antenna side). Jim Ahlstrom has been using some commercial transformers. See his notes. I listed some that Steve suggested in the BOM attached.
+* I put a 2x6 header in CN2 and will use a 12 conductor ribbon cable to connect to the same style connector on the V2 amp board. The pin-outs are compatible.
+* I used BN-43-2402 hand wound transformers for T1 and T2. T1 was wound according to the prior frontend. T2 was wound per Steve's note with T2 (8:1 with no centertap, 14 turns on PCI-E side, 5 turns on antenna side). Jim Ahlstrom has been using some commercial transformers. See his notes. I listed some that Steve suggested in the Frontend BOM.
 * I used 2 pin molex headers for P1 and P3.
 * I placed a leaded 100 ohm resistor across the input side of T1, per the suggestion of Jim Ahlstrom. This will limit the outout of the frontend to around +10dbm max.
 
