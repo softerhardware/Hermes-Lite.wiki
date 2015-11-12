@@ -41,7 +41,7 @@ There are 3 options for T1. The first option is described in the wiki for the su
 
 The second option uses 2 binocs stacked with the coax that was tested by Stew and noted more consistent output power. Jacinto has this pic of the implementation.
 
-![Board](pictures/jacinto-xfmr.jpg)
+![Board](pictures/Jacinto-xfmr.jpg)
 
 Third is one using turns of enameled wire proposed by Claudio. I am going to try that one. 
 
