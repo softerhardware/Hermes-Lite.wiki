@@ -63,3 +63,19 @@ On my v2 frontend board, I implemented the following -
 * I placed a leaded 100 ohm resistor across the input side of T1, per the suggestion of Jim Ahlstrom. This will limit the outout of the frontend to around +10dbm max.
 
 ![Board](pictures/test-v2-frontend.jpg)
+
+## PTT In Opto-Isolated Input
+
+My test setup mounted on a piece of pcb material. Also fitted an opto coupler on the PTT input line to the AD9866 for protection hopefully.
+ 
+Used a 4N35 opto.
+ 
+Pin 1 to 3v3 on H-L
+Pin 2 goes via a 180R to PTT input active low of course.
+ 
+Pin 4 is ground
+Pin 5 is opto coupled output to H-L PTT input of the AD9866 with the pullup resistor per wiki.
+
+![Board](pictures/ptt-in-opto.jpg)
+ 
+My H-L has been spotting last day or so and hearing  Europe, UK, USA using 1/2 wave end fed antenna 10' high with ferrite toroid 'matching' 50:1 ratio
