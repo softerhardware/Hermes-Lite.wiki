@@ -18,13 +18,14 @@ The Hermes-Lite is completely open hardware and open source. All the information
 
 If you already have some parts, perhaps samples from Analog Devices and SamTec, and would like help with assembly, see [this post](https://groups.google.com/forum/#!searchin/hermes-lite/duane$20brantely$20cell/hermes-lite/uugZjDmR1m8/NFh6HoQwijIJ) from Duane Brantley. He does this type of assembly regularly and is willing to help out. You can contact him at dbrantley @@ gmail.com. (Replace @@ with one @.)
 
-### BeMicro CV or SDK
+### BeMicro CV, SDK or CV A9
 
-The Hermes-Lite requires an [Altera](http://www.altera.com/) [FPGA](http://en.wikipedia.org/wiki/Field-programmable_gate_array) [BeMicro CV or SDK](http://www.arrow.com/bemicro/) card for digital signal processing and ethernet interface. These cards are heavily subsidized by Altera and Arrow and are currently the most cost effective solution. They can be purchased directly from [Arrow](http://www.arrow.com/bemicro/) and found sometimes on [ebay](http://www.ebay.com).
+The Hermes-Lite requires an [Altera](http://www.altera.com/) [FPGA](http://en.wikipedia.org/wiki/Field-programmable_gate_array) [BeMicro CV, BeMicro SDK or BeMicro CV A9](http://company.arrow.com/bemicro/) card for digital signal processing and ethernet interface. These cards are heavily subsidized by Altera and Arrow and are currently the most cost effective solution. They can be purchased directly from [Arrow](https://www.arrow.com/en/products/search?q=BeMicro) and found sometimes on [ebay](http://www.ebay.com).
 
-Unlike the BeMicro SDK, the BeMicro CV does not have a built-in ethernet interface. The BeMicro CV is less expensive, utilizes a newer Cyclone part and has additional IO. To use a BeMicro CV with the Hermes-Lite, you must also purchase a [Waveshare DP83848 Ethernet Board](http://www.wvshare.com/product/DP83848-Ethernet-Board.htm). These are available directly from the manufacturer or on [amazon](http://www.amazon.com) or [ebay](http://www.ebay.com). If you need this board quickly, check where it will be shipped from. To connect the ethernet interface to the BeMicro CV, you will need a [WaveShare2BeMicroCV swizzle board](https://www.oshpark.com/shared_projects/7bWrHa38). This board is included in the partially assembled kit.
+Unlike the BeMicro SDK and the BeMicro CV A9, the BeMicro CV does not have a built-in ethernet interface. Compared to the SDK, the BeMicro CV is less expensive, utilizes a newer Cyclone part and has additional IO. To use a BeMicro CV with the Hermes-Lite, you must also purchase a [Waveshare DP83848 Ethernet Board](http://www.wvshare.com/product/DP83848-Ethernet-Board.htm). These are available directly from the manufacturer or on [amazon](http://www.amazon.com) or [ebay](http://www.ebay.com). If you need this board quickly, check where it will be shipped from. To connect the ethernet interface to the BeMicro CV, you will need a [WaveShare2BeMicroCV swizzle board](https://www.oshpark.com/shared_projects/7bWrHa38). This board is included in the partially assembled kit.
+The CV A9 is more expensive and more powerful than the CV, allowing a larger number of receivers.
 
-Note that there are other members in the BeMicro family. Currently, only the CV and SDK are tested to work with the Hermes-Lite. The MAX10 does not have enough programmable resources. The CVA9 is more expensive and more powerful but not yet available for purchase.
+Note that there are other members in the BeMicro family. Currently, the CV, SDK and CV A9 are tested to work with the Hermes-Lite. The MAX10 does not have enough programmable resources. 
 
 ### Printed Circuit Boards
 
@@ -118,19 +119,23 @@ You may have noticed that resistor R1 is already soldered. The wiki assembly ord
 
 ## J5 and J8
 
-At the top of the last picture, you can see two copper wire jumpers. These can be used for J5 and J8 or standard 0.1 inch jumpers will fit. J5 connects `PWREN#` to ground which signals the BeMicro SDK to disable the USB and take power from the Hermes-Lite. It has no effect on the BeMicro CV. J8 connects the Hermes-Lite 5V to the BeMicro 5V. This is the typical configuration. 
+At the top of the last picture, you can see two copper wire jumpers. These can be used for J5 and J8 or standard 0.1 inch jumpers will fit. J5 connects `PWREN#` to ground which signals the BeMicro SDK to disable the USB and take power from the Hermes-Lite. It has no effect on the BeMicro CV or CV A9. J8 connects the Hermes-Lite 5V to the BeMicro 5V. This is the typical configuration if you would like to supply the FPGA board thru the Hermes-Lite. 
 
 ![HL379](pictures/IMG_0379.JPG) 
 
 ## J4 or J3 and J6
 
-At the top of the last picture, you can see the size 0805 0 Ohm resistors used for jumpers. They are in white paper tape with a yellow stripe. At this point, you must decide whether your Hermes-Lite will connect to a BeMicro CV or SDK. These jumpers route clocks to different dedicated clock pins on the CV and SDK. Unfortunately, the CV and SDK do not share all dedicated clock pins. For a BeMicro CV, only J4 must be soldered as shown below.
+At the top of the last picture, you can see the size 0805 0 Ohm resistors used for jumpers. They are in white paper tape with a yellow stripe. At this point, you must decide whether your Hermes-Lite will connect to a BeMicro CV, SDK or CV A9. These jumpers route clocks to different dedicated clock pins on the CV, SDK and CV A9. Unfortunately, they do not share all dedicated clock pins.
+
+- for a BeMicro CV, only J4 must be soldered as shown below.
 
 ![HL385](pictures/IMG_0385.JPG)
 
-For a BeMicro SDK, jumpers J3 and J6 but not J4 must be installed. The example board is built for a BeMicro CV, but the locations for J3 and J6 are identified in the picture below. 
+- for a BeMicro SDK, jumpers J3 and J6 but not J4 must be installed. The example board is built for a BeMicro CV, but the locations for J3 and J6 are identified in the picture below. 
 
 ![HL386](pictures/IMG_0386.JPG)
+
+- for a BeMicro CV A9, only J3 must be installed.
 
 ### v1.2 Builders
 
@@ -182,9 +187,9 @@ The picture belows shows the top pads and placement of FB1, FB2, FB3 and FB4.
 
 To power the Hermes-Lite, you must supply 3.3V. If you are powering the BeMicro from the Hermes-Lite, you must also supply 5V. Future power amplifiers will use the 12V. Here are three common ways to power your Hermes-Lite.
 
-### Power Hermes-Lite from BeMicro CV
+### Power Hermes-Lite from BeMicro CV or BeMicro CV A9
 
-The BeMicro CV has a 5V barrel connector and onboard switching regulator for 3.3V. This can be used to power both the BeMicro CV and Hermes-Lite as the BeMicro CV is designed to power peripherals via the GPIO expansion headers. (Unfortunately, the BeMicro SDK does not supply enough current to power itself and the Hermes-Lite.) To power the Hermes-Lite from the BeMicro CV, add J7 as shown below.
+The BeMicro CV and CV A9 have a 5V barrel connector and onboard switching regulator for 3.3V. This can be used to power both the BeMicro and Hermes-Lite as the BeMicro CV and CV A9 are designed to power peripherals via the GPIO expansion headers. (Unfortunately, the BeMicro SDK does not supply enough current to power itself and the Hermes-Lite.) To power the Hermes-Lite from the BeMicro CV or CV A9, add J7 as shown below.
 
 ![HL418](pictures/IMG_0418.JPG)
 
@@ -207,7 +212,7 @@ The following components should be left unpopulated in a standard Hermes-Lite bu
  * R2 and R3 are termination resistors for the AD9866's balanced RX and TX respectively. 200 Ohm resistors are supplied with the kit.
  * J1 and J2 are 0805 0 Ohm jumpers to experiment with a higher power but linearly degraded TX mode of the AD9866. See the [AD9866 datasheet](http://www.analog.com/en/broadband-products/broadband-codecs/ad9866/products/product.html) for details. 
  * R4 and R5 are termination resistors for the AD9866's digital clocks. 47 Ohm resistors are supplied with the kit. 
- * J3 and J6 or J4 select clocking for the BeMicro CV or BeMicro SDK. Either J3 and J6 (BeMicro SDK) or J4 (BeMicro CV) should be shorted but never all.
+ * J3 and J6 or J4 select clocking for the BeMicro CV, SDK or CV A9. Either J3 and J6 (BeMicro SDK) or J4 (BeMicro CV) or J3 (BeMicro CV A9) should be shorted but never all.
  * C33 and U2 are an extra serial EEPROM to support IP address storage. This is included as a backup in case the IP can not be stored on the main BeMicro EEPROM. Currently the firmware does not support C33 and U2. They are included with the kit.
 
 
@@ -318,7 +323,7 @@ The Hermes includes an ADC78H90CIMT 8-input general purpose A/D converter for va
 
 ## No Heartbeat 
 
-No heartbeat LED flashing when the Hermes-Lite is connected to your BeMicro and the firmware is installed indicates that the Hermes-Lite is not supplying a clock to the BeMicro. (When no Hermes-Lite is present, the BeMicro switches to a synthetic clock.) Use an osilliscope or even a voltmeter to check that there is a clock at pin 3 of X1 and the common pad for J3 and J4. A DC voltage of ~1.6V on a voltmeter indicates a reasonable clock. If you do not see a clock, check the soldering of the AD9866 and X1.
+No heartbeat LED flashing when the Hermes-Lite is connected to your BeMicro and the firmware is installed indicates that the Hermes-Lite is not supplying a clock to the BeMicro. (When no Hermes-Lite is present, the BeMicro SDK and CV switch onto a synthetic clock, see [here] (https://github.com/softerhardware/Hermes-Lite/wiki/Software#test-mode) for the BeMicro CV A9.) Use an oscilloscope or even a voltmeter to check that there is a clock at pin 3 of X1 and the common pad for J3 and J4. A DC voltage of ~1.6V on a voltmeter indicates a reasonable clock. If you do not see a clock, check the soldering of the AD9866 and X1.
 
 ## No DHCP
 
