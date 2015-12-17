@@ -71,11 +71,12 @@ Output about 4 W in 30 mb, < 3 W in 20 mb  => lowpass filter needs some adjustme
 
 # **VK3PE**
 This is my Hermes-Lite, built as a result of a gift of a CV8 demo board from Jim (in UK). I never actually meant to get so involved as I am also a big fan of the Picastar transceiver originally by G3XJP, having built 7 of them (yes its additive)
-I guess it looks much like any of the builds on this page, as all the hardware so far, is the basic board set.  One addition is a 4N35 opto coupler for the PTT input line which some builders have found is prone to damaging the FPGA input pin with static voltages. I have also built up the Pre-V2 5W board although not yet fully tested it.
 
-Eventual 'plan' is to use a 150W PA  I have from ex commercial SSB service but in meantime it will use the Pre-V2 5W board.  
+I guess it looks much like any of the builds on this page, as all the hardware so far, is the basic board set.  One addition is a 4N35 opto coupler on perf board, for the PTT input line which some builders have found is prone to damaging the FPGA input pin with static voltages. I have also built up the Pre-V2 5W board although not yet fully tested it.
 
-In the meantime I have been using Allan Hoppers program to run my set-up in WSPR Rx mode and been surprised to see how I can hear spots from all over the world, Europe, UK, NZ, USA and of course Australia.
+Eventual 'plan' is to use a 150W PA  I have from ex commercial SSB service but in meantime it will use the Pre-V2 5W board.  Or, use the Picastar PA board set, either 20W or 140W output.(by G6ALU)
+
+In the meantime I have been using Alan, M6NNB, program to run my set-up in WSPR Rx mode and been surprised to see how I can hear spots from all over the world, Europe, UK, NZ, USA and of course Australia. Prior to Hermes-Lite, I must have been living under a mushroom as I had never heard of WSPR mode !
 
 glenn
 
