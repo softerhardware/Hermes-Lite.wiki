@@ -68,4 +68,15 @@ Hermes-Lite connected to an old FT-707 with simple modifications. PC with ASUS X
 My current Hermes-Lite setup in a fairly large box to allow further experimentation. Top right: 5V input with a 3.3 V regulator. Bottom: PreV2-amp assembled in a homemade PCB with an adequate heatsink. Top left: 20V input with a 15V regulator and T/R switch. In between the 30/20 mb LPF. RX with broadband input, bandpass filter bank is available but not tried yet.
 
 Output abt 4 W in 30 mb, < 3 W in 20 mb  => lowpass filter needs some adjustment ! A few qsos accomplished in JT65-mode.
+
+# **VK3PE**
+This is my Hermes-Lite, built as a result of a gift of a CV8 demo board from Jim (in UK). I never actually meant to get so involved as I am also a big fan of the Picastar transceiver originally by G3XJP, having built 7 of them (yes its additive)
+I guess it looks much like any of the builds on this page, as all the hardware so far, is the basic board set.  One addition is a 4N35 opto coupler for the PTT input line which some builders have found is prone to damaging the FPGA input pin with static voltages. I have also built up the Pre-V2 5W board although not yet fully tested it.
+
+Eventual 'plan' is to use a 150W PA  I have from ex commercial SSB service but in meantime it will use the Pre-V2 5W board.  
+
+In the meantime I have been using Allan Hoppers program to run my set-up in WSPR mode and been surprised to see how I can hear spots from all over the world, Europe, UK, NZ, USA and of course Australia.
+
+glenn
+
  
