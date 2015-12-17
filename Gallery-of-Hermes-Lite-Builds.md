@@ -79,5 +79,5 @@ In the meantime I have been using Allan Hoppers program to run my set-up in WSPR
 
 glenn
 
- ![](http://www.carnut.info/vk3pe_1.jpg)
-![](http://www.carnut.info/vk3pe_2.jpg)
+ ![](http://www.carnut.info/vk3pe_1.JPG)
+![](http://www.carnut.info/vk3pe_2.JPG)
