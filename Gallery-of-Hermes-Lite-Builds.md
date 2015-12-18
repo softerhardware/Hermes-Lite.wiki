@@ -80,6 +80,5 @@ In the meantime I have been using Alan, M6NNB, program to run my set-up in WSPR 
 
 glenn
 
- ![](http://www.carnut.info/vk3pe_1.JPG)
 ![](http://www.carnut.info/vk3pe_2.JPG)
 ![](http://www.carnut.info/vk3pe_3.JPG)
