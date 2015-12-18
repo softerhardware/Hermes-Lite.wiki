@@ -76,7 +76,7 @@ I guess it looks much like any of the builds on this page, as all the hardware s
 
 Eventual 'plan' is to use a 150W PA  I have from ex commercial SSB service but in meantime it will use the Pre-V2 5W board.  Or, use the Picastar PA board set, either 20W or 140W output.(by G6ALU)
 
-In the meantime I have been using Alan, M6NNB, program to run my set-up in WSPR Rx mode and been surprised to see how I can hear spots from all over the world, Europe, UK, NZ, USA and of course Australia. Prior to Hermes-Lite, I must have been living under a mushroom as I had never heard of WSPR mode !
+In the meantime I have been using Alan, M6NNB's, program to run my set-up in WSPR Rx mode and been surprised to see how I can hear spots from all over the world, Europe, UK, NZ, USA and of course Australia. Prior to Hermes-Lite, I must have been living under a mushroom as I had never heard of WSPR mode !
 
 glenn
 
