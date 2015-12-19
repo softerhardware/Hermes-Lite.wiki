@@ -70,7 +70,7 @@ My current Hermes-Lite setup in a fairly large box to allow further experimentat
 Output about 4 W in 30 mb, < 3 W in 20 mb  => lowpass filter needs some adjustment ! A few qsos accomplished in JT65-mode.
 
 # **VK3PE**
-This is my Hermes-Lite, built as a result of a gift of a CV8 demo board from Jim (in UK). I never actually meant to get so involved as I am also a big fan of the Picastar transceiver originally by G3XJP, having built 7 of them (yes its additive)
+This is my Hermes-Lite, built as a result of a gift of a CV8 demo board from Jim (in UK). I never actually meant to get so involved as I am also a big fan of the Picastar transceiver originally by G3XJP, having built 7 of them (yes its additive) See QRZ.COM
 
 I guess it looks much like any of the builds on this page, as all the hardware so far, is the basic board set.  One addition is a 4N35 opto coupler on perf board, for the PTT input line which some builders have found is prone to damaging the FPGA input pin with static voltages. I have also built up the Pre-V2 5W board although not yet fully tested it.
 
