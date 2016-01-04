@@ -66,7 +66,7 @@ On my v2 frontend board, I implemented the following -
 
 ## PTT In Opto-Isolated Input
 
-Glenn's test setup mounted on a piece of pcb material is pictured below. He has also fitted an opto coupler on the PTT input line to the AD9866 for protection hopefully.
+Glenn's test setup mounted on a piece of pcb material is pictured below. He has also fitted an opto coupler on the PTT input line to the AD9866 for protection.
  
 Used a 4N35 opto.
  
