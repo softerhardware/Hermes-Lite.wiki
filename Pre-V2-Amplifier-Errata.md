@@ -77,3 +77,4 @@ Pin 4 is ground
 Pin 5 is opto coupled output to H-L PTT input of the AD9866 with the pullup resistor per wiki.
 
 ![Board](pictures/ptt-in-opto.jpg)
+![](http://www.carnut.info/vk3pe_3.JPG)
