@@ -23,6 +23,7 @@ The [Hardware](Hardware) page describes how to procure parts and build your own 
 
 ### Hardware Measurements
  * [Spectrum Analysis Introduction](SpectrumAnalysisIntro)
+ * [Clock Phase Noise](ClockPhaseNoise)
 
 ### [Version 2.0 Architecture](Hermes-Lite-2.0)
 
