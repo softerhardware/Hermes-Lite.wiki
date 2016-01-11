@@ -39,7 +39,7 @@ You can assume the spurs are real, at these levels.  Most sources other than sim
  
 Beyond 1 kHz, these parts don't look too bad next to some higher-quality sources:
 
-![pjohn](pictures/pn/pjohn.png)
+![pjohn](pictures/pn/pjohn.jpg)
 
 Most of the noise is probably due to the onboard crystal oscillator rather than the synthesizer chip itself.  The spurs likely originate within the chip.
  
