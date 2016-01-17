@@ -82,3 +82,9 @@ glenn
 
 ![](http://www.carnut.info/vk3pe_2.JPG)
 ![](http://www.carnut.info/vk3pe_3.JPG)
+
+## RV3APM
+
+![](gallery/rv3apm.jpg)
+
+Serge's setup with a complete v1.2 frontend and a powerful CVA9. All boards from OshPark.
