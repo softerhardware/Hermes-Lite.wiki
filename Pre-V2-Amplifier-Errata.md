@@ -44,7 +44,7 @@ The second option uses 2 binocs stacked with the coax that was tested by Stew an
 ![Board](pictures/Jacinto-xfmr.jpg)
 
 Third is one using turns of enameled wire proposed by Claudio. I am going to try that one. 
-<<edit vk3pe,  TWO turns bifilar, lightly twisted. Gives improved power output.>>
+*edit vk3pe, Info missing:- TWO turns bifilar, lightly twisted. Gives improved power output.
 
 ![Board](pictures/claudio-xfmr.jpg)
 
