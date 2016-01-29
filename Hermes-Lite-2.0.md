@@ -128,7 +128,16 @@ This will be similar to the Hermes and provide external PTT output for a PA.
 
 To support interesting new SDR applications requiring a fat pipe, v2 will include gigabit ethernet. The basic ideas and RTL have been proven on a BeMicro CVA9 with a v1.22. The extra cost for gigabit over dp83848-based megabit ethernet is $5-$6.
 
- * 17 pin estimated FPGA pin budget
+Draft schematic and BOM can be found on [Google Drive](https://drive.google.com/drive/u/0/folders/0BykwqDPZF0aTaXU1Z2dKTUp2Wmc).
+
+The gigabit ethernet block is a straight-forward implementation following the datasheet recommendations as well as the Hermes and BeMicro CVA9 designs. Noteworthy differences and design decisions are described below.
+
+ * The Hermes and BeMicro CVA9 use the KSZ9021. V2 will use the KSZ9031. This is essentially a newer version of the part with lower current requirements. It is also available with less expensive copper bonding.
+ * The Hermes uses a 64 pin version, the BeMicro CVA9 a 48 pin version. V2 will use a 48 pin version to save space.
+ * This PHY chip requires a low current 1.2V supply. It includes an LDO controller for an external FET to save costs. After investigating costs in dollars and area, I chose to go with a small switching regulator as it had comparable costs but did not waste 650 mW of power. The Hermes uses an LDO, the BeMicro CVA9 a different switching regulator. Micrel publishes app notes describing 3 variations to provide power, and small switching regulator is one option.
+ * The PHY chip requires a 25 MHz clock. In standard builds, this will be supplied by the VersaClock generator to save the cost of the oscillator. There is also the option to connect a local oscillator. This oscillator was picked for its small size, relatively low cost and acceptable specs.
+ * The PHY chip can provide the MAC (FPGA in V2) with a 125 MHz clock. This will be used in V2 as PLL resources on the FPGA may be in short supply. Hermes uses this clock, but the BeMicro CVA9 does not.
+ * The higher cost of gigabit is due to higher cost of these three items: the gigabit-capable jack with magnetics, the KSZ9031 rather than a DP83848, the 1.2V power supply.
 
 ### Oscillator
 
@@ -140,19 +149,11 @@ The ethernet PHY requires a precise 25 MHz reference oscillator. [This part](htt
 
 The Hermes and BeMicro CVA9 use the KSZ9021. V2 will use the newer and less expensive brother, the [KSZ9031](http://www.digikey.com/product-detail/en/KSZ9031RNXCA/576-4040-ND/3642000). As far as I can tell, they are identical. 
 
- * $6-$7 estimated cost
 
 ### MagJack
 
 V2 will use an ethernet jack with required magnetics and LEDs. [This part](http://www.digikey.com/product-search/en?KeyWords=380-1110-ND&WT.z_header=search_go) is used on the BeMicro CVA9 and is sufficient. Lower cost alternatives will be investigated.
 
- * $6 estimated cost
-
-### SPI Option
-
-For experimental use, the gigabit ethernet block may be left off. In this case, the FPGA pins feeding slow KSZ9031 signals can be reused as an additional SPI interface. Layout allowing, these pins will be routed to a 4 to 6 pin 0.1 header to support this option.
-
- * $0 estimated cost
 
 ## Front IO
 
