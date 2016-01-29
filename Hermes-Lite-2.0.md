@@ -139,22 +139,6 @@ The gigabit ethernet block is a straight-forward implementation following the da
  * The PHY chip can provide the MAC (FPGA in V2) with a 125 MHz clock. This will be used in V2 as PLL resources on the FPGA may be in short supply. Hermes uses this clock, but the BeMicro CVA9 does not.
  * The higher cost of gigabit is due to higher cost of these three items: the gigabit-capable jack with magnetics, the KSZ9031 rather than a DP83848, the 1.2V power supply.
 
-### Oscillator
-
-The ethernet PHY requires a precise 25 MHz reference oscillator. [This part](http://www.digikey.com/product-detail/en/ASTX-H12-25.000MHZ-T/535-12041-1-ND/3906603) is used on the BeMicro CVA9 and is at least sufficient. Lower cost alternatives will be explored.
-
- * $3.50 estimated cost
-
-### KSZ9031
-
-The Hermes and BeMicro CVA9 use the KSZ9021. V2 will use the newer and less expensive brother, the [KSZ9031](http://www.digikey.com/product-detail/en/KSZ9031RNXCA/576-4040-ND/3642000). As far as I can tell, they are identical. 
-
-
-### MagJack
-
-V2 will use an ethernet jack with required magnetics and LEDs. [This part](http://www.digikey.com/product-search/en?KeyWords=380-1110-ND&WT.z_header=search_go) is used on the BeMicro CVA9 and is sufficient. Lower cost alternatives will be investigated.
-
-
 ## Front IO
 
 The front IO will provide LEDs, DIP switch access, a CW/PTT jack and LVDS IO connections.
