@@ -64,6 +64,8 @@ Hermes-Lite connected to an old FT-707 with simple modifications. PC with ASUS X
 ## OH2LZI
 
 ![](http://www.elisanet.fi/oh2lzi/hermes_lite_v122_Feb2016.JPG)
+
+
 My improved Hermes-Lite setup in a fairly large box to allow further experimentation. Top right: 5V input with a 3.3 V regulator. Bottom: PreV2-amp assembled in a homemade PCB with an adequate heatsink. Next to the amp, the official PreV2 amp board with 5 LPF's assembled.  Top left: 20V input with a 15V regulator, T/R switch and the 30 MHz low-pass or reconstruction filter. In the front plate, metering for voltage and PA current plus manual LPF selection switches.
 
 Works OK with PowerSDR in digital mode JT65 and also in JT9, with WSPR considerable drift during TX and RX after each TX period. WSPR usable in 160 and 80 mb only. Tried small heatsinks (barely visible in the photo) both on AD9866 and the Si510 osc but with little success. SSB with PowerSDR also OK, received good audio reports during several domestic contacts in 80 mb. 
