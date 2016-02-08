@@ -69,6 +69,7 @@ My improved Hermes-Lite setup in a fairly large box to allow further experimenta
 
 Works OK with PowerSDR in digital mode JT65 and also in JT9, with WSPR considerable drift during TX and RX after each TX period. WSPR usable in 160 and 80 mb only. Tried small heatsinks (barely visible in the photo) both on AD9866 and the Si510 osc but with little success. SSB with PowerSDR also OK, received good audio reports during several domestic contacts in 80 mb. 
 
+Heikki (OH2LZI)
 
 # **VK3PE**
 This is my Hermes-Lite, built as a result of a gift of a CV8 demo board from Jim (in UK). I never actually meant to get so involved as I am also a big fan of the Picastar transceiver originally by G3XJP, having built 7 of them (yes its additive) See QRZ.COM
