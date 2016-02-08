@@ -65,9 +65,10 @@ Hermes-Lite connected to an old FT-707 with simple modifications. PC with ASUS X
 
 ![](gallery/oh2lzi1.jpg)
 
-My current Hermes-Lite setup in a fairly large box to allow further experimentation. Top right: 5V input with a 3.3 V regulator. Bottom: PreV2-amp assembled in a homemade PCB with an adequate heatsink. Top left: 20V input with a 15V regulator and T/R switch. In between the 30/20 mb LPF. RX with broadband input, bandpass filter bank is available but not tried yet.
+My improved Hermes-Lite setup in a fairly large box to allow further experimentation. Top right: 5V input with a 3.3 V regulator. Bottom: PreV2-amp assembled in a homemade PCB with an adequate heatsink. Next to the amp, the official PreV2 amp board with 5 LPF's assembled.  Top left: 20V input with a 15V regulator, T/R switch and the 30 MHz low-pass or reconstruction filter. In the front plate, metering for voltage and PA current plus manual LPF selection switches.
 
-Output about 4 W in 30 mb, < 3 W in 20 mb  => lowpass filter needs some adjustment ! A few qsos accomplished in JT65-mode.
+Works OK with PowerSDR in digital mode JT65 and also in JT9, with WSPR considerable drift during TX and RX after each TX period. WSPR usable in 160 and 80 mb only. Tried small heatsinks (barely visible in the photo) both on AD9866 and the Si510 osc but with little success. SSB with PowerSDR also OK, received good audio reports during several domestic contacts in 80 mb. 
+
 
 # **VK3PE**
 This is my Hermes-Lite, built as a result of a gift of a CV8 demo board from Jim (in UK). I never actually meant to get so involved as I am also a big fan of the Picastar transceiver originally by G3XJP, having built 7 of them (yes its additive) See QRZ.COM
