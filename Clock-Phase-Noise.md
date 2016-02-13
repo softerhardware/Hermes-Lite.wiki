@@ -116,7 +116,7 @@ You can clearly see that the Hermes-Lite using the AD9866 PLL is seeing more pha
 
 The baseline readings are stil almost identical. As before, there is a spur at 26.8 MHz even with no TX signal present. This may be an issue with the firmware DSP for the new 76.8 MHz clock frequency and requires more investigation.
 
-![interpolate2](pictures/pn/interpolate.png)
+![interpolate2](pictures/pn/interpolate2.png)
 
 ## VersaClock 5 vs AD9866 PLL with Rigol Signal Source
 
