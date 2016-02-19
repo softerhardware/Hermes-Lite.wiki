@@ -81,6 +81,7 @@ N2ADR has designed a new frontend card based on an inexpensivce repurposed video
  * No balun required
  * Well defined impedance for filter in and out
  * Isolates AD9866 from load variations
+ * 50 ohm output impedance
 
 ## Cons
 
