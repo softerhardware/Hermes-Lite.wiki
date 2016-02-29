@@ -95,7 +95,7 @@ Serge's setup with a complete v1.2 frontend and a powerful CVA9. All boards from
 
 ## VE7VIB
 
-Hermes Lite with Hercules DJ MIDI controller.jpg
+![](/Users/radio/Desktop/Hermes Lite with Hercules DJ.jpg)
 
 This is my starter HL project with the BeMicro SDK and the linear PS from my old HPSDR Atlas board project.
 DJ Hercules MIDI controller on the right works very well with different SDR projects. Forget about the mouse... The tuning knob on the VFO A is the adder on from the old one out of service Kenwood radio. It feels much better than the plastic wheel....
