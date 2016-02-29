@@ -95,7 +95,7 @@ Serge's setup with a complete v1.2 frontend and a powerful CVA9. All boards from
 
 ## VE7VIB
 
-
+![ve7vib](https://lh3.googleusercontent.com/-QyDgdiPrTMU/VtEcJKg5z1I/AAAAAAAAD0c/8HtBW3g_b4A/s800-Ic42/20160223_225555.jpg)
 
 This is my starter HL project with the BeMicro SDK and the linear PS from my old HPSDR Atlas board project.
 DJ Hercules MIDI controller on the right works very well with different SDR projects. Forget about the mouse... The tuning knob on the VFO A is the adder on from the old one out of service Kenwood radio. It feels much better than the plastic wheel....
