@@ -21,8 +21,13 @@ The Hermes-Lite project currently uses [Altera's Quartus II Web Edition 14.1](ht
 
  1. Make sure you have the desired firmware in the .jic format, JTAG indirect configuration file. You can find .jic files [on github](https://github.com/softerhardware/Hermes-Lite/tree/master/rtl/bitfiles) or you can [create your own](#convert-to-jic). With the precompiled .jic files found on github, start with the most recent release. **{ensure you download using "RAW" in Github} **
 All releases are coded by release date. For example, 20150729 was released on July 29, 2015. If for some reason a release does not work for you, try an earlier release. 
-Also, make sure you choose a release that matches your hardware. Releases for the BeMicro SDK are in the SDK subdirectory. Releases for the BeMicro CV are in the CV and CVC8 subdirectory. You have a CV with a C8 part if the part number ends with C8N and should use the CVC8 release. 
+
+Also, make sure you choose a release that matches your hardware. Releases for the BeMicro SDK are in the SDK subdirectory.
+
+ Releases for the BeMicro CV are in the CV and CVC8 subdirectory. You have a CV with a C8 part if the part number ends with C8N and should use the CVC8 release. 
+
 If you part number ends with I7NFA, use the CV release. The 61 (61.440) or 73 (73.728) in the filename refers to the oscillator frequency. The _FD_ in the filename indicates full-duplex support and will only work on v1.22 or later boards.  
+
  1. Connect your BeMicro with **no Hermes-Lite attached** to your computer via USB. 
  1. Open the Quartus programmer, *Tools->Programmer* and make sure it says "USB-Blaster" by the Hardware Setup button. If it doesn't, click the *Hardware Setup* button and select a USB-Blaster from the "Available hardware items" list. If there are no USB-Blaster available, verify that you have installed the required drivers.
  ![Quartus Programmer](pictures/quartus1.png)
