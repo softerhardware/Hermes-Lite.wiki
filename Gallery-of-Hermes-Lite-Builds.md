@@ -63,7 +63,7 @@ Hermes-Lite connected to an old FT-707 with simple modifications. PC with ASUS X
 
 ## OH2LZI
 
-![](http://www.elisanet.fi/oh2lzi/hermes_lite_v122_Feb2016.JPG.JPG)
+![](http://www.elisanet.fi/oh2lzi/hermes_lite_v122_Feb2016.JPG)
 
 
 My improved Hermes-Lite setup in a fairly large box to allow further experimentation. Top right: 5V input with a 3.3 V regulator. Bottom: PreV2-amp assembled in a homemade PCB with an adequate heatsink. Next to the amp, the official PreV2 amp board with 5 LPF's assembled.  Top left: 20V input with a 15V regulator, T/R switch and the 30 MHz low-pass or reconstruction filter. In the front plate, metering for voltage and PA current plus manual LPF selection switches.
