@@ -101,3 +101,13 @@ This is my starter HL project with the BeMicro SDK and the linear PS from my old
 DJ Hercules MIDI controller on the right works very well with different SDR projects supporting MIDI devices. Forget about the mouse... The tuning knob on the VFO A is the adder from the old, out of service Kenwood radio. It feels much better than the plastic wheel....
 
  Ted VE7VIB
+
+## NO1D
+
+![](https://github.com/dtheriault/WikiImages/blob/master/SpotBox-v1.0.JPG)
+
+Here is photo of 3 HL's I mounted into a 2U 19" chassis.  These receivers are being used for CW, RTTY, WSPR and JT9/JT65 skimming operation here at my QTH in Prescott Valley Az.  You can find additional info on my QRZ.com page:  http://qrz.com/db/NO1D     I have a 4th HL just installed in a 1U chassis I hope to get Tx working on it soon for some QRP operation.  Thanks to Steve, Alan and everyone on this project contributing to success of v1.x and soon to be v2.x.  
+
+73,
+Doug - NO1D
+  
