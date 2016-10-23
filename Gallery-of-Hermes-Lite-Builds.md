@@ -111,3 +111,13 @@ Here is photo of 3 HL's I mounted into a 2U 19" chassis.  These receivers are be
 73,
 Doug - NO1D
   
+
+## VU3DES
+
+![Hermes-Lite v1.22 build by VU3DES](https://amoghdesai.com/wp-content/uploads/2016/10/Hermes-Lite_v1.22_VU3DES.jpg)
+
+Here's a picture of my Hermes-Lite v1.22 board. It's a work in progress project. Rx and TX works and waiting for the v1.42 frontend to complete a 5w Transceiver.
+
+73,
+[Amogh Desai](www.amoghdesai.com)
+VU3DES
