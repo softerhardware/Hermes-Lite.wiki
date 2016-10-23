@@ -119,5 +119,5 @@ Doug - NO1D
 Here's a picture of my Hermes-Lite v1.22 board. It's a work in progress project. Rx and TX works and waiting for the v1.42 frontend to complete a 5w Transceiver.
 
 73,
-[Amogh Desai](www.amoghdesai.com)
-VU3DES
+[Amogh Desai - VU3DES](www.amoghdesai.com)
+
