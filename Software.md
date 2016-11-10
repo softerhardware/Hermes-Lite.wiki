@@ -269,9 +269,9 @@ N5EG maintains code to use a Hermes with GNURadio on the [TAPR svn server](http:
 
 N1GP maintains a port of the cuSDR that support host audio on [github](https://github.com/n1gp/cudaSDR). This software has a very slick interface, bandscope and supports multiple receivers. Currently it supports only RX on Linux.
 
-# Software with Built-In WSPR
+# Spark SDR
 
-M6NNB has written software specifically for the Hermes-Lite with built-in support for WSPR. This Windows-only software can be found [here](http://www.ihopper.org/radio/). This software is under active development so check the [Google Group](https://groups.google.com/forum/#!forum/hermes-lite) for the latest version and other details.
+M0NNB has written software specifically for the Hermes-Lite with built-in support for WSPR, JT65/9 and psk. This Windows-only software can be found [here](http://www.ihopper.org/radio/). This software is under active development so check the [Google Group](https://groups.google.com/forum/#!forum/hermes-lite) for the latest version and other details.
 
 # Quisk
 
