@@ -69,6 +69,8 @@ My improved Hermes-Lite setup in a fairly large box to allow further experimenta
 
 Works OK with PowerSDR in the digital modes JT65 and JT9. Alsö tested in some RTTY contests  SSB with PowerSDR seems to be fine, received good audio reports during domestic rag chewing in 80 mb. 
 
+There is a currently unsolved problem with the H-L image download from my home page web site. For the complete image plus other homemade stuff see www.elisanet.fi/oh2lzi
+
 Heikki (OH2LZI)
 
 ## **VK3PE**
