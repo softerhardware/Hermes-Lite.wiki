@@ -121,3 +121,16 @@ Here's a picture of my Hermes-Lite v1.22 board. It's a work in progress project.
 73,
 [Amogh Desai - VU3DES](http://www.amoghdesai.com)
 
+## **F6ITU**
+I use my Hermes Lite probably more often than my other rigs (a Picastar, a “mobo 6.3” softrock based, a UHFSDR…. ), thanks to Steve K7FO.
+This built is using a 1 W OPA2677 driver, 
+![OPA2677 in it’s shielded case]( https://f6itu.files.wordpress.com/2016/11/amp-recto.jpg)
+a 10-15 W Pennywhistle amplifier and, from time to time, a G6ALU 150W amp or a commercial 300 W linear followed by a G4TZR LPF.
+The main case contains the Hermes Lite “chain” (BeMicro, H.L. board, front end board),  the two amps -1W and the Pennywhistle- and the main “big filter board” originally designed for the Softrock Mobo 6.3 project. This filter (bpf configuration) is only used during TX. Absolutely no differences have been measured between a “full filtered config” and a “barefoot Hermes  Lite”. 
+![H.L. Top view]( https://f6itu.files.wordpress.com/2016/11/cote-hermes.jpg)
+The other side of the case contains the power supply -I know, lot of heat using conventional linear regulators, but a nice radial fan- an old CW keyer board and the command board for the filters (ULN2803)
+![Hermes Lite, the “B” side ]( https://f6itu.files.wordpress.com/2016/11/img_20161124_104027.jpg)
+73’
+[Marc – f6itu]( https://f6itu.wordpress.com/)
+
+
