@@ -1,6 +1,11 @@
+Deprecated Project!!!
+=====================
+
+This project is deprecated. Current development is now focussed on the [Hermes-Lite 2.x](https://github.com/softerhardware/Hermes-Lite2).  
+
 # Hermes-Lite Wiki
  
-This project currently targets experimenters. About 50 Hermes-Lites have been successfully built.
+This project currently targets experimenters. About 100 Hermes-Lites have been successfully built.
 
  * [Wiki](https://github.com/softerhardware/Hermes-Lite/wiki) for documentation.
  * [Google Groups](https://groups.google.com/forum/#!forum/hermes-lite) for discussion.
