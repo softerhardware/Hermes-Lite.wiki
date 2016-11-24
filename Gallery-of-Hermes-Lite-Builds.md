@@ -67,9 +67,8 @@ Hermes-Lite connected to an old FT-707 with simple modifications. PC with ASUS X
 
 My improved Hermes-Lite setup in a fairly large box to allow further experimentation. Top right: 5V input with a 3.3 V regulator. Bottom: PreV2-amp assembled in a homemade PCB with an adequate heatsink. Next to the amp, the official PreV2 amp board with 5 LPF's assembled.  Top left: 20V input with a 15V regulator, T/R switch and the 30 MHz low-pass or reconstruction filter. In the front plate, metering for voltage and PA current plus manual LPF selection switches.
 
-Works OK with PowerSDR in the digital modes JT65 and JT9. Alsö tested in some RTTY contests  SSB with PowerSDR seems to be fine, received good audio reports during domestic rag chewing in 80 mb. 
+Works OK with PowerSDR in the digital modes JT65 and JT9. Also tested/used in RTTY contests (CQ WW RTTY, JATRS, WAE) with good performance. 200 Hz filter really makes a difference !. SSB with PowerSDR seems to be fine, received good audio reports during domestic rag chewing in 80 mb. 
 
-There is a currently unsolved problem with the H-L image download from my home page web site. For the complete image plus other homemade stuff see www.elisanet.fi/oh2lzi
 
 Heikki (OH2LZI)
 
