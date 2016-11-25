@@ -15,22 +15,31 @@ Since the Hermes-Lite uses a different hardware platform, AD9866, some of the He
 Starting with hardware revision 1.22, the Hermes-Lite supports VNA operation. 
 
 ### Basic VNA Operation
- * Hermes-Lite is placed into VNA mode by setting bit 7 of C2.
- * When in VNA mode, the following are true:
-  * The RX phase word is used for TX thus forcing RX and TX to have an established phase difference.
-  * A CW is transmitted at the selected frequency. No tone data must be sent, and no need to turn MOX on.
-  * The returned audio, Tx_IQ_mic_data, uses the least significant bit to signal frequency change.
+Hermes is placed into VNA mode by setting
+* the VNA bit (`C0 0b0001001x`, `C2[7]`) to one
+* the Duplex bit (`C0 0b00000000`, `C4[2]`) to zero
+* the number of receivers to one
+* the speed to 48 ksps. 
+
+change the VNA frequency by sending the new Tx frequency (`C0 0b0000001x`).  
+
+When in VNA mode, the following are true
+* The Tx phase word is used for Rx.
+* A sine wave is transmitted at the selected frequency. Do not send Tx samples, and do not turn the MOX bit on.
+* Hermes returns microphone samples with the I/Q receiver samples, and VNA mode uses the least significant Mic bit to signal a frequency change.  This bit is always zero except at the time a frequency change command is received.
 
 ### Basic VNA Software Flow
- * Turn VNA mode on
- * Set frequency.
- * Detect frequency change in least significant bit.
- * Collect and average N number of IQ samples from RX0. Since RX and TX are in lock step, these represent a phase difference between RX and TX, as well as magnitude.
- * Repeat for all frequencies of interest.
+* Turn VNA mode on.
+* Set the frequency.
+* Detect the frequency change in the least significant bit of the Mic samples.
+* Wait for the frequency change to take effect, and the receiver signal to stabilize.
+* Collect and average N number of IQ samples from the receiver. Since Rx and Tx are in lock step, these represent a phase difference between Rx and Tx, as well as a magnitude.
+* Repeat for all frequencies of interest.
 
 ### Hermes-Lite Considerations
  * Current VNA software leaves VNA mode on. This should be turned off when not taking a measurement to conserve power in the AD9866.
  * Current VNA software has no adjustment of TX power level or RX LNA gain. These should be made adjustable, and perhaps automatically adjusted by the software. The AD9866's dynamic range can be extended by clever use of the LNA.
+ * Currently the VNA must re-calibrated at every power on, since the phase between Rx and Tx is not defined at startup. The phase is maintained if the hardware is not powered down or used as a transceiver.
 
 ### Software References
  * [OpenHPSDR VNA Software](http://svn.tapr.org/filedetails.php?repname=OpenHPSDR+Main&path=%2Ftrunk%2FHermes%2FVNA%2FSource%2FVNA.zip) is well commented. Basic ethernet interfacing can be reused. 
