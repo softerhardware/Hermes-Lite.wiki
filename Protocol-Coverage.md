@@ -25,7 +25,7 @@ change the VNA frequency by sending the new Tx frequency (`C0 0b0000001x`).
 
 When in VNA mode, the following are true
 * The Tx phase word is used for Rx.
-* A sine wave is transmitted at the selected frequency. Do not send Tx samples, and do not turn the MOX bit on.
+* A sine wave is transmitted at the selected frequency. There is no need to send Tx samples.  Do not turn the MOX bit on as VNA mode turns on output itself.
 * Hermes returns microphone samples with the I/Q receiver samples, and VNA mode uses the least significant Mic bit to signal a frequency change.  This bit is always zero except at the time a frequency change command is received.
 
 ### Basic VNA Software Flow
