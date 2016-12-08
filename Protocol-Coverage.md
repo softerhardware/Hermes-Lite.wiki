@@ -12,23 +12,24 @@ Since the Hermes-Lite uses a different hardware platform, AD9866, some of the He
 
 ## VNA Software Development
 
-Starting with hardware revision 1.22, the Hermes-Lite supports VNA operation. 
+Starting with hardware revision 1.22, the Hermes-Lite supports the Hermes protocol VNA feature in which the PC scans a range of frequency points and the firmware returns the I/Q amplitude and phase for each. Starting from December 2016 Hermes-Lite supports a second method that scans the frequencies in the firmware (see below).
 
-### Basic VNA Operation
-Hermes is placed into VNA mode by setting
+### Basic VNA Operation for PC Scanning
+Hermes is placed into PC-scan VNA mode by setting
 * the VNA bit (`C0 0b0001001x`, `C2[7]`) to one
 * the Duplex bit (`C0 0b00000000`, `C4[2]`) to zero
 * the number of receivers to one
 * the speed to 48 ksps. 
+* the Alex data in C0 0b0001001x, C2 and C3 to zero
 
-change the VNA frequency by sending the new Tx frequency (`C0 0b0000001x`).  
+Change the VNA frequency by sending the new Tx frequency (`C0 0b0000001x`).  The samples returned are the I/Q amplitude and phase for that frequency.
 
 When in VNA mode, the following are true
 * The Tx phase word is used for Rx.
-* A sine wave is transmitted at the selected frequency. There is no need to send Tx samples.  Do not turn the MOX bit on as VNA mode turns on output itself.
-* Hermes returns microphone samples with the I/Q receiver samples, and VNA mode uses the least significant Mic bit to signal a frequency change.  This bit is always zero except at the time a frequency change command is received.
+* A sine wave is transmitted at the selected frequency. There is no need to send Tx samples.  Do not turn on the MOX bit as VNA mode turns on the output.
+* Hermes returns microphone samples with the I/Q receiver samples, and VNA mode uses the least significant Mic bit to signal a frequency change.  This bit is always zero except at the time a frequency change command is received by the firmware.
 
-### Basic VNA Software Flow
+#### Basic VNA Software Flow for PC Scanning
 * Turn VNA mode on.
 * Set the frequency.
 * Detect the frequency change in the least significant bit of the Mic samples.
@@ -36,14 +37,28 @@ When in VNA mode, the following are true
 * Collect and average N number of IQ samples from the receiver. Since Rx and Tx are in lock step, these represent a phase difference between Rx and Tx, as well as a magnitude.
 * Repeat for all frequencies of interest.
 
-### Hermes-Lite Considerations
- * Current VNA software leaves VNA mode on. This should be turned off when not taking a measurement to conserve power in the AD9866.
+#### Hermes-Lite Considerations
+ * Current VNA software leaves VNA mode on. This will prevent a subsequent connection, and you may have to cycle power to the Hermes-Lite hardware to recover.  HamVNA has a button for "Disconnect" but a disconnect is not automatic on exit.
  * Current VNA software has no adjustment of TX power level or RX LNA gain. These should be made adjustable, and perhaps automatically adjusted by the software. The AD9866's dynamic range can be extended by clever use of the LNA.
- * Currently the VNA must re-calibrated at every power on, since the phase between Rx and Tx is not defined at startup. The phase is maintained if the hardware is not powered down or used as a transceiver.
+ * Currently the VNA must be re-calibrated at every power on, since the phase between Rx and Tx is not defined at startup. The phase is maintained if the hardware is not powered down or used as a transceiver.
 
-### Software References
+#### Software References
  * [OpenHPSDR VNA Software](http://svn.tapr.org/filedetails.php?repname=OpenHPSDR+Main&path=%2Ftrunk%2FHermes%2FVNA%2FSource%2FVNA.zip) is well commented. Basic ethernet interfacing can be reused. 
  * [Ham VNA](https://github.com/VE3NEA/HamVNA) uses the least significant bit to speed up frequency change detection.
+
+### Basic VNA Operation for Firmware Scanning
+Hermes is placed into firmware VNA mode by setting
+* the VNA bit (`C0 0b0001001x`, `C2[7]`) to one
+* the Duplex bit (`C0 0b00000000`, `C4[2]`) to one
+* the number of receivers to one
+* the speed to 48 ksps
+* the Alex data in C0 0b0001001x, C2 and C3 to the number of scan frequencies desired.  The most significant byte is C2.
+* set the Tx frequency to the starting frequency of the scan
+* set the Rx frequency to the frequency delta, the amount to add to the frequency for each point
+* set the TX power level and RX LNA gain as desired
+* set the MOX bit to one to produce output
+
+When in firmware VNA mode, you must set the MOX bit to one to generate Tx output.  As in PC-scan mode, Hermes-Lite generates a sine wave as the Tx output, the Rx and Tx frequencies are equal, and the samples represent the phase difference between Rx and Tx, as well as a magnitude.  But there is no need to change the frequency.  Hermes-Lite will return a continuous series of I/Q samples with a length equal to the number of scan points requested.  There is a zero sample to separate blocks, and the sample after the zero sample is the sample corresponding to the starting frequency.  There are exactly {C2, C3} samples (number of samples requested) between zero samples.  In case there is an actual zero sample, the block length will be wrong, so discard all bad block lengths.
 
 
 # Hermes-Lite Protocol Coverage
