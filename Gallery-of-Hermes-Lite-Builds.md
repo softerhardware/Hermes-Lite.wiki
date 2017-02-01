@@ -132,7 +132,7 @@ a 10-15 W Pennywhistle amplifier and, from time to time, a G6ALU 150W amp or a c
 
 The main case contains the Hermes Lite “chain” (BeMicro, H.L. board, front end board),  the two amps -1W and a TAPR's Pennywhistle- and the main “big filter board” originally designed for the Softrock Mobo 6.3 project. This filter (Tcheb bpf configuration) is only used during TX. Absolutely no RX differences have been measured between a “full filtered config” and a “barefoot Hermes  Lite”. 
 
-![H.L. Top view](https://https://f6itu.files.wordpress.com/2016/11/cote-hermes.jpg)
+![H.L. Top view](https://f6itu.files.wordpress.com/2016/11/cote-hermes.jpg)
 
 The other side of the case contains the power supply -I know, lot of heat using conventional linear regulators, but a nice radial fan- an old CW keyer board and the command board for the filters (ULN2803)
 
