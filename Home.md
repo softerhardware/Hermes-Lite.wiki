@@ -7,6 +7,10 @@ This project is deprecated. Current development is now focussed on the Hermes-Li
  
 This wiki is for community documentation of the Hermes-Lite 1.x.
 
+## [Community Projects](Community-Projects)
+
+The [Community Projects](Community-Projects) page links to other Hermes-Lite 1.x related work.
+
 ## [Hardware](Hardware)
 
 The [Hardware](Hardware) page describes how to procure parts and build your own Hermes-Lite.
