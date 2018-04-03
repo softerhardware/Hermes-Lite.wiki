@@ -69,7 +69,7 @@ My improved Hermes-Lite setup in a fairly large box to allow further experimenta
 
 Works OK with PowerSDR in the digital modes JT65 and JT9. Also tested/used in RTTY contests (CQ WW RTTY, JATRS, WAE) with good performance. 200 Hz filter really makes a difference !. SSB with PowerSDR seems to be fine, received good audio reports during domestic rag chewing in 80 mb. 
 
-![] (http://www.elisanet.fi/oh2lzi/HL2_beta5.jpg)
+![] (https://www.qrz.com/hampages/oh2lzi/thumbs/HL2_beta5.jpg?cb=1522772823)
 
 Heikki (OH2LZI)
 
