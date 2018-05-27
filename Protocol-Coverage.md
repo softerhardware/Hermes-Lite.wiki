@@ -20,7 +20,7 @@ Hermes is placed into PC-scan VNA mode by setting
 * the Duplex bit (`C0 0b00000000`, `C4[2]`) to zero
 * the number of receivers to one
 * the speed to 48 ksps. 
-* the Alex data in C0 0b0001001x, C2 and C3 to zero
+* the Alex data in C0 0b0001001x, C3 and C4 to zero
 
 Change the VNA frequency by sending the new Tx frequency (`C0 0b0000001x`).  The samples returned are the I/Q amplitude and phase for that frequency.
 
@@ -52,7 +52,7 @@ Hermes is placed into firmware VNA mode by setting
 * the Duplex bit (`C0 0b00000000`, `C4[2]`) to one
 * the number of receivers to one
 * the speed to 48 ksps
-* the Alex data in C0 0b0001001x, C2 and C3 to the number of scan frequencies desired.  The most significant byte is C2.
+* the Alex data in C0 0b0001001x, C3 and C4 to the number of scan frequencies desired.  The most significant byte is C3.
 * set the Tx frequency to the starting frequency of the scan
 * set the Rx frequency to the frequency delta, the amount to add to the frequency for each point
 * set the TX power level and RX LNA gain as desired
