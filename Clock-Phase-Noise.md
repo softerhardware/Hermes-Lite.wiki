@@ -5,7 +5,7 @@ John Miles, [KE5FX](http://www.ke5fx.com), has kindly measured phase noise of th
 
 ## 61.440 MHz
 
-Since I had spare 61.440 MHz SI510 parts, I put together a test board and setup config files for the VersaClock evaulation board for 61.440 MHz. Below are the results. The VersClock evaluation board is using the onboard 25 MHz reference oscillator. There are two plots for the VersaClock 5. Plot 61440a in blue is the most precise divider, but may result in more spurs. Plot 61440b uses simpler fractional dividers for less spurs at the expense of frequency accuracy.
+Since I had spare 61.440 MHz SI510 parts, I put together a test board and setup config files for the VersaClock evaluation board for 61.440 MHz. Below are the results. The VersaClock evaluation board is using the onboard 25 MHz reference oscillator. There are two plots for the VersaClock 5. Plot 61440a in blue is the most precise divider, but may result in more spurs. Plot 61440b uses simpler fractional dividers for less spurs at the expense of frequency accuracy.
 
 ![p61440](pictures/pn/p61440.png)
 
