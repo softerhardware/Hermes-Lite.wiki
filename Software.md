@@ -272,6 +272,7 @@ N1GP maintains a port of the cuSDR that support host audio on [github](https://g
 # Spark SDR
 
 M0NNB has written software specifically for the Hermes-Lite with built-in support for WSPR, JT65/9 and psk. This Windows-only software can be found [here](http://www.ihopper.org/radio/). This software is under active development so check the [Google Group](https://groups.google.com/forum/#!forum/hermes-lite) for the latest version and other details.
+In 2021 it runs on Mac OSX, Linux, Windows (not only Win10), Raspberry Pi. WSPR and other digital mode decoding is based on a separate install of the WSJTx software.
 
 # Quisk
 
